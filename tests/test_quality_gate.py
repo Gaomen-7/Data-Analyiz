@@ -1,8 +1,8 @@
-"""T6 质量门禁单元测试（宿主机 .venv 与容器内均可运行，不依赖真实数仓/真实 PG）。
+"""T6/T7 质量门禁单元测试（宿主机 .venv 与容器内均可运行，不依赖真实数仓/真实 PG）。
 
-覆盖：规则清单与六维分布、阈值表达式解析、36 条规则在合成 180 天迷你数仓上的全量 PASS 集成、
+覆盖：规则清单与六维分布（T7 起 37 条）、阈值表达式解析、37 条规则在合成 180 天迷你数仓上的全量 PASS 集成、
       PASS/WARN/BLOCK 分级与退出码、--mode dt 范围过滤、PG 落库（Fake 连接验证 SQL 与隔离标记）、
-      6 类故障注入与 ADS 发布阻断/放行。
+      6 类故障注入（含 delay_spike 重度 BLOCK / 轻度 WARN 边界、零改动报错）与 ADS 发布阻断/放行。
 """
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ import pyarrow.parquet as pq
 import pytest
 import yaml
 
-from etl.quality import ads_publish, inject_fault, quality_gate
+from etl.quality import ads_publish, inject_fault, quality_gate, verify_fault_blocking
 from etl.quality.quality_gate import (
     CHECK_REGISTRY, DIMENSIONS, GateOptions, QualityGateBlockedError, RuleContext, compare_threshold,
     load_rules, parse_threshold, run_quality_gate,
@@ -229,7 +229,7 @@ def test_rules_catalog_matches_dictionary():
     cfg = load_rules(RULES_FILE)
     rules = cfg["rules"]
     ids = [r["rule_id"] for r in rules]
-    assert len(rules) == 36 and len(set(ids)) == 36
+    assert len(rules) == 37 and len(set(ids)) == 37
     documented = {
         "Q-COMP-01", "Q-COMP-02", "Q-COMP-03", "Q-COMP-04", "Q-COMP-05",
         "Q-UNIQ-01", "Q-UNIQ-02", "Q-UNIQ-03",
@@ -241,12 +241,23 @@ def test_rules_catalog_matches_dictionary():
     dims = {r["dimension"] for r in rules}
     assert dims == set(DIMENSIONS)
     dist = {d: sum(1 for r in rules if r["dimension"] == d) for d in DIMENSIONS}
-    assert dist == {"COMPLETENESS": 9, "UNIQUENESS": 6, "CONSISTENCY": 5, "ACCURACY": 8, "TIMELINESS": 6, "STABILITY": 2}
+    assert dist == {"COMPLETENESS": 9, "UNIQUENESS": 6, "CONSISTENCY": 5, "ACCURACY": 8, "TIMELINESS": 7, "STABILITY": 2}
     for r in rules:
         assert r["severity"] in ("BLOCK", "WARN")
         parse_threshold(r["threshold_expr"])
-    assert sum(1 for r in rules if r["severity"] == "BLOCK") == 32
+    assert sum(1 for r in rules if r["severity"] == "BLOCK") == 33
     assert sum(1 for r in rules if r["severity"] == "WARN") == 4
+    by_id = {r["rule_id"]: r for r in rules}
+    # T7 增补：履约延迟率严重超限红线（BLOCK <=25%），字典 Q-TIME-03（WARN <=15%）口径保持不变
+    assert by_id["Q-TIME-07"]["check"] == "delay_rate" and by_id["Q-TIME-07"]["severity"] == "BLOCK"
+    assert by_id["Q-TIME-07"]["threshold_expr"] == "<=0.25" and by_id["Q-TIME-07"]["extension"] is True
+    assert by_id["Q-TIME-03"]["severity"] == "WARN" and by_id["Q-TIME-03"]["threshold_expr"] == "<=0.15"
+    # 字典 19 条规则的 ID/级别不得被改写
+    dict_block = {"Q-COMP-01", "Q-COMP-02", "Q-COMP-03", "Q-COMP-05", "Q-UNIQ-01", "Q-UNIQ-02", "Q-UNIQ-03",
+                  "Q-CONS-01", "Q-CONS-02", "Q-CONS-03", "Q-ACC-01", "Q-ACC-02", "Q-ACC-03", "Q-TIME-01", "Q-STAB-01"}
+    dict_warn = {"Q-COMP-04", "Q-TIME-02", "Q-TIME-03", "Q-STAB-02"}
+    assert {r["rule_id"] for r in rules if r["rule_id"] in dict_block and r["severity"] == "BLOCK"} == dict_block
+    assert {r["rule_id"] for r in rules if r["rule_id"] in dict_warn and r["severity"] == "WARN"} == dict_warn
 
 
 @pytest.mark.parametrize("expr,metric,expected", [
@@ -271,8 +282,8 @@ def test_full_rules_all_pass_on_mini_warehouse(warehouse_180, tmp_path):
     )
     stats = run_quality_gate(options)
     assert stats["decision"] == "PASS" and stats["exit_code"] == 0
-    assert stats["summary"]["evaluated_rules"] == 36
-    assert stats["summary"]["passed"] == 36
+    assert stats["summary"]["evaluated_rules"] == 37
+    assert stats["summary"]["passed"] == 37
     assert stats["summary"]["block_failed"] == 0 and stats["summary"]["warn_failed"] == 0
     assert stats["summary"]["dimension_scores"] == {d: 100.0 for d in DIMENSIONS}
     assert stats["summary"]["health_score"] == 100.0
@@ -284,6 +295,7 @@ def test_full_rules_all_pass_on_mini_warehouse(warehouse_180, tmp_path):
     assert by_id["Q-CONS-04"]["metric_value"] == pytest.approx(0.0)
     assert by_id["Q-COMP-04"]["metric_value"] == pytest.approx(1.0)
     assert by_id["Q-ACC-03"]["metric_value"] == pytest.approx(0.0)
+    assert by_id["Q-TIME-07"]["metric_value"] == pytest.approx(0.0) and by_id["Q-TIME-07"]["status"] == "PASS"
     for r in stats["rules"]:
         assert isinstance(r["duration_ms"], float) and r["duration_ms"] >= 0
 
@@ -295,7 +307,7 @@ def test_dt_mode_scopes_rows_and_skips_full_only_rule(warehouse_180, tmp_path):
         source_provider="ods", etl_durations_override=ETL_OVERRIDE,
     ))
     assert stats["decision"] == "PASS" and stats["summary"]["rows_checked"] == 4
-    assert stats["summary"]["evaluated_rules"] == 35
+    assert stats["summary"]["evaluated_rules"] == 36
     assert [s["rule_id"] for s in stats["skipped_rules"]] == ["Q-ACC-05"]
     by_id = {r["rule_id"]: r for r in stats["rules"]}
     assert by_id["Q-CONS-01"]["detail"]["dwd_total"] == pytest.approx(48.0)
@@ -420,6 +432,8 @@ FAULT_RULES = [
      "params": {"source": "ods_orders", "detail": "dwd_order_wide", "quarantine": "dwd_order_quarantine"}},
     {"rule_id": "F-TIME-03", "dimension": "TIMELINESS", "target_table": "dwd_order_wide",
      "check": "delay_rate", "threshold_expr": "<=0.15", "severity": "WARN", "params": {"table": "dwd_order_wide"}},
+    {"rule_id": "F-TIME-07", "dimension": "TIMELINESS", "target_table": "dwd_order_wide",
+     "check": "delay_rate", "threshold_expr": "<=0.25", "severity": "BLOCK", "params": {"table": "dwd_order_wide"}},
     {"rule_id": "F-STAB-01", "dimension": "STABILITY", "target_table": "dwd_order_wide",
      "check": "row_wobble_prev7", "threshold_expr": "[-0.20,0.20]", "severity": "BLOCK",
      "params": {"table": "dwd_order_wide"}},
@@ -432,7 +446,7 @@ FAULT_RULES = [
     ("amt_mismatch", {"rows": 3, "delta": 100}, {"F-CONS-01": "BLOCK", "F-CONS-02": "BLOCK"}),
     ("mongo_missing", {"rows": 5}, {"F-COMP-04": "WARN", "F-ACC-03": "BLOCK"}),
     ("row_drop", {"ratio": 0.5}, {"F-CONS-01": "BLOCK", "F-COMP-08": "BLOCK", "F-STAB-01": "BLOCK"}),
-    ("delay_spike", {"rows": 30}, {"F-TIME-03": "WARN"}),
+    ("delay_spike", {"rows": 30}, {"F-TIME-03": "WARN", "F-TIME-07": "BLOCK"}),
 ])
 def test_inject_faults_trigger_expected_rules(warehouse_small, tmp_path, fault_type, kwargs, expected_status):
     sandbox = tmp_path / f"sandbox_{fault_type}"
@@ -496,3 +510,101 @@ def test_ads_publish_blocked_by_gate_and_released_on_warn(warehouse_small, tmp_p
 def test_mage_gate_block_error_attributes(tmp_path):
     err = QualityGateBlockedError("blocked", {"run_id": "r1", "decision": "BLOCK"})
     assert err.exit_code == 2 and err.summary["run_id"] == "r1"
+
+
+# ---------------------------------------------------------------------------
+# T7：6 类脏数据 100% 阻断 ADS 的边界与验收矩阵
+# ---------------------------------------------------------------------------
+def test_delay_spike_mild_warn_only_released(warehouse_small, tmp_path):
+    """轻度履约延迟（18.5%，仅超 Q-TIME-03 WARN 阈值 <=15%，未超 Q-TIME-07 BLOCK 红线 <=25%）→ WARN 放行不阻断。"""
+    sandbox = tmp_path / "sandbox_delay_mild"
+    shutil.copytree(warehouse_small, sandbox)
+    report = inject_fault.inject_fault(sandbox, "delay_spike", rows=5)
+    assert report["modified_rows"] == 5
+    rules_path = write_rules(tmp_path / "fault_rules.yaml", FAULT_RULES)
+    stats = run_quality_gate(GateOptions(mode="full", data_root=str(sandbox), rules_file=str(rules_path),
+                                          record_pg=False, source_provider="ods"))
+    by_rule = {r["rule_id"]: r for r in stats["rules"]}
+    assert by_rule["F-TIME-03"]["metric_value"] == pytest.approx(5 / 27, rel=1e-4)
+    assert by_rule["F-TIME-03"]["status"] == "WARN"
+    assert by_rule["F-TIME-07"]["status"] == "PASS"
+    assert stats["decision"] == "WARN" and stats["exit_code"] == 0
+
+
+def test_inject_zero_modification_fails_loudly(warehouse_small, tmp_path):
+    """注入未命中任何行（dt 不存在 / rows=0）必须报错，禁止静默成功。"""
+    sandbox = tmp_path / "sandbox_noop"
+    shutil.copytree(warehouse_small, sandbox)
+    with pytest.raises(RuntimeError, match="未修改任何行"):
+        inject_fault.inject_fault(sandbox, "null_col", dt="2099-01-01", rows=10)
+    with pytest.raises(RuntimeError, match="未修改任何行"):
+        inject_fault.inject_fault(sandbox, "delay_spike", rows=0)
+    rc = inject_fault.main(["--fault-type", "delay_spike", "--data-root", str(sandbox), "--rows", "0"])
+    assert rc == 1
+    # 零改动失败后沙箱文件不应被改写
+    dwd = list((sandbox / "dwd" / "dwd_order_wide").glob("dt=*/*.parquet"))
+    assert sum(pq.ParquetFile(f).metadata.num_rows for f in dwd) == 36
+
+
+def test_t7_fault_matrix_covers_six_classes_with_block_rules():
+    cfg = load_rules(RULES_FILE)
+    rules = {r["rule_id"]: r for r in cfg["rules"]}
+    cases = verify_fault_blocking.FAULT_CASES
+    assert [c["fault_type"] for c in cases] == list(inject_fault.FAULT_TYPES)
+    assert len(cases) == 6 and len({c["case"] for c in cases}) == 6
+    assert verify_fault_blocking.EXPECTED_RULES_TOTAL == len(cfg["rules"]) == 37
+    for c in cases:
+        assert c["expected_block_rules"], c
+        for rid in c["expected_block_rules"]:
+            assert rules[rid]["severity"] == "BLOCK", (c["fault_type"], rid)
+        for rid in c["expected_warn_rules"]:
+            assert rules[rid]["severity"] == "WARN", (c["fault_type"], rid)
+    delay = next(c for c in cases if c["fault_type"] == "delay_spike")
+    assert delay["params"]["rows"] == inject_fault.DEFAULT_DELAY_SPIKE_ROWS == 25000
+    assert delay["expected_block_rules"] == ["Q-TIME-07"]
+    # 默认参数下 25,000 行足以把真实基线延迟率（8.02%）推过 25% 红线
+    assert (7750 + inject_fault.DEFAULT_DELAY_SPIKE_ROWS) / 96578 > 0.25
+
+
+def _passing_case_result() -> dict:
+    return {
+        "injection": {"modified_rows": 25},
+        "dwd_injection_probe": {"changed": True},
+        "expected_block_rules": ["Q-UNIQ-01"],
+        "expected_warn_rules": ["Q-COMP-04"],
+        "cli": {
+            "process_exit_code": 2, "declared_exit_code": 2, "decision": "BLOCK",
+            "rules": [{"rule_id": "Q-UNIQ-01", "status": "BLOCK"}, {"rule_id": "Q-COMP-04", "status": "WARN"}],
+        },
+        "mage_pipeline": {
+            "process_exit_code": 1,
+            "downstream": {"blocked_exception_in_log": True, "gate_block_logged": True,
+                           "publish_block_logged": False, "manifest_exists": False},
+        },
+        "ads_digest": {"before": {"sha256": "h"}, "after_gate": {"sha256": "h"},
+                       "after_mage": {"sha256": "h"}, "main_warehouse_ads": "h"},
+        "pg": {"all_new_etl_rows_drill": True, "quality_gate_drill_blocked_present": True,
+               "dwd_to_ads_rows_absent": True},
+    }
+
+
+def test_t7_case_acceptance_flags_each_failure():
+    evaluate = verify_fault_blocking.evaluate_case_acceptance
+    ok = _passing_case_result()
+    assert all(evaluate(ok).values()) and len(evaluate(ok)) == 9
+
+    mutations = {
+        "cli_exit_code_2": lambda r: r["cli"].update(process_exit_code=0, declared_exit_code=0, decision="WARN"),
+        "expected_block_rules_hit": lambda r: r["cli"]["rules"][0].update(status="PASS"),
+        "expected_warn_rules_hit": lambda r: r["cli"]["rules"][1].update(status="PASS"),
+        "mage_pipeline_blocked": lambda r: r["mage_pipeline"]["downstream"].update(publish_block_logged=True),
+        "ads_publish_not_executed": lambda r: r["mage_pipeline"]["downstream"].update(manifest_exists=True),
+        "ads_tree_unchanged_zero_pollution": lambda r: r["ads_digest"]["after_mage"].update(sha256="polluted"),
+        "pg_drill_only_records": lambda r: r["pg"].update(all_new_etl_rows_drill=False),
+        "sandbox_changed_by_injection": lambda r: r["dwd_injection_probe"].update(changed=False),
+        "inject_modified_rows": lambda r: r["injection"].update(modified_rows=0),
+    }
+    for key, mutate in mutations.items():
+        r = _passing_case_result()
+        mutate(r)
+        assert evaluate(r)[key] is False, key

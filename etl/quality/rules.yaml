@@ -1,8 +1,10 @@
-# T6 数据质量门禁规则清单（六维 36 条：19 条口径字典基线规则 + 17 条红线增补规则）
+# T6/T7 数据质量门禁规则清单（六维 37 条：19 条口径字典基线规则 + 18 条增补规则）
 # ---------------------------------------------------------------------------
 # 权威口径：docs/metrics_dictionary.md §6.2（19 条，rule_id / dimension / target_table /
 # threshold_expr / severity 与字典逐字一致，不得删改）；按其 §7「可增补规则但不得删除
 # BLOCK 规则」增补与总设计师 T6 任务书对应的红线规则（标注 extension: true）。
+# T7 增补 1 条：Q-TIME-07 履约延迟率严重超限红线（BLOCK，>25% 阻断），使 6 类脏数据
+# （含 delay_spike 履约延迟异常）100% 阻断 ADS；Q-TIME-03（>15% WARN）口径保持不变。
 #
 # 字段说明：
 #   rule_id        规则编号（写 gov_quality_results.rule_id）
@@ -374,6 +376,16 @@ rules:
     extension: true
     description: "闭区间边界时刻完整性（00:00:00 / 23:59:59 下单时间戳 DWD 相对 ODS 丢失行数）"
     params: {ods_source: ods_orders, table: dwd_order_wide}
+
+  - rule_id: Q-TIME-07
+    dimension: TIMELINESS
+    target_table: dwd_order_wide
+    check: delay_rate
+    threshold_expr: "<=0.25"
+    severity: BLOCK
+    extension: true
+    description: "履约延迟率严重超限红线（DOC-METRIC-04 口径；>25% 判定履约延迟异常并阻断 ADS；仿真基线 8.02%，Q-TIME-03 WARN 阈值 <=15% 不变）"
+    params: {table: dwd_order_wide}
 
   # ============================ STABILITY 稳定性（2 条） ============================
   - rule_id: Q-STAB-01

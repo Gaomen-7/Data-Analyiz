@@ -1,13 +1,15 @@
 """T6/T7 受控脏数据注入器（6 类故障，仅作用于沙箱副本，严禁直接修改主数仓）。
 
-故障类型（对齐 docs/functional_design.md M3 与 T7 清单）：
-  dup_pk       在 dwd_order_wide 目标 dt 分区复制若干行（order_id 重复）           → 预期 Q-UNIQ-01 等 BLOCK
-  null_col     在 dwd_order_wide 跨分区把若干行指定列置 NULL（默认 customer_id）    → 预期 Q-COMP-01/02/03 等 BLOCK
+故障类型（对齐 docs/functional_design.md M3、docs/srs.md FR-03.3 与 T7 清单，6 类全部 100% 触发 BLOCK 阻断 ADS）：
+  dup_pk       在 dwd_order_wide 目标 dt 分区复制若干行（order_id 重复）           → 预期 Q-UNIQ-01 / Q-COMP-08 等 BLOCK
+  null_col     在 dwd_order_wide 跨分区把若干行指定列置 NULL（默认 customer_id）    → 预期 Q-COMP-02 等 BLOCK
   amt_mismatch 在 dwd_order_wide 跨分区给若干行 payment_value 加 delta（默认 +500） → 预期 Q-CONS-01/02、Q-ACC-04/05 等 BLOCK
   mongo_missing 污染 ods_order_reviews.payload_json（payload_parse_ok=false）并同步
                把对应量级 DWD 评分置兜底 -1（review_score_valid=false）            → Q-COMP-04 WARN + Q-ACC-03 BLOCK
   row_drop     删除 dwd_order_wide 目标 dt 分区若干比例行（默认 40%）               → 预期 Q-STAB-01、Q-COMP-08 等 BLOCK
-  delay_spike  把 dwd_order_wide 跨分区若干已签收订单改为延迟签收（预计送达 +3 天） → 预期 Q-TIME-03 WARN（仅告警场景）
+  delay_spike  把 dwd_order_wide 跨分区若干已签收订单改为延迟签收（默认 25,000 行，延迟率约 33.9%）→ Q-TIME-03 WARN + Q-TIME-07 BLOCK
+               （轻度场景可显式 --rows 7000 约 15.3%：仅 Q-TIME-03 WARN，用于验证 WARN 放行语义）
+T7 约束：6 类故障默认参数均必须命中至少一条 BLOCK 规则；注入未修改任何行时直接报错（禁止静默成功）。
 
 安全约束：默认拒绝在真实数仓根目录（DQ_DATA_ROOT / ODS_ROOT 父目录 / 仓库 warehouse_hdfs）上执行；
          如确需覆盖（不推荐），显式设置环境变量 T6_ALLOW_MAIN_INJECT=1。
@@ -33,8 +35,18 @@ import pyarrow.parquet as pq
 from etl.quality.quality_gate import DEFAULT_RULES_FILE, default_data_root
 
 FAULT_TYPES = ("dup_pk", "null_col", "amt_mismatch", "mongo_missing", "row_drop", "delay_spike")
+DEFAULT_DELAY_SPIKE_ROWS = 25000  # 基线延迟 8.02% + 25,000/96,578 ≈ 33.9% > Q-TIME-07 25% 红线 → BLOCK
 DWD_REL = "dwd/dwd_order_wide"
 REVIEWS_REL = "ods/order_reviews"
+# 每类故障报告中代表「实际改动行数」的字段（用于零改动守卫）
+_MODIFIED_ROW_KEYS = {
+    "dup_pk": "rows_added",
+    "null_col": "rows_nulled",
+    "amt_mismatch": "rows_modified",
+    "mongo_missing": "ods_review_docs_corrupted",
+    "row_drop": "rows_dropped",
+    "delay_spike": "rows_converted_to_delayed",
+}
 
 
 class InjectGuardError(PermissionError):
@@ -270,7 +282,8 @@ def _fault_row_drop(data_root: Path, dt: Optional[str], rows: Optional[int], rat
 
 
 def _fault_delay_spike(data_root: Path, dt: Optional[str], rows: Optional[int], **_) -> dict:
-    remaining = int(rows or 7000)
+    requested = int(rows) if rows is not None else DEFAULT_DELAY_SPIKE_ROWS
+    remaining = requested
     entries = _partition_files(data_root, DWD_REL)
     if dt:
         entries = [e for e in entries if e[0] == dt]
@@ -304,8 +317,9 @@ def _fault_delay_spike(data_root: Path, dt: Optional[str], rows: Optional[int], 
             remaining -= picked
             touched.append({"dt": part_dt, "rows_delayed": picked})
     return {
-        "fault_type": "delay_spike", "rows_converted_to_delayed": modified, "partitions_touched": touched,
-        "expected_rules": ["Q-TIME-03 (WARN only)"],
+        "fault_type": "delay_spike", "rows_requested": requested, "rows_converted_to_delayed": modified,
+        "partitions_touched": touched,
+        "expected_rules": ["Q-TIME-03 (WARN, <=0.15)", "Q-TIME-07 (BLOCK, <=0.25)"],
     }
 
 
@@ -333,11 +347,17 @@ def inject_fault(
     root = _check_data_root(data_root)
     started = time.time()
     report = FAULT_HANDLERS[fault_type](root, dt, rows, column=column, delta=delta, ratio=ratio)
+    modified_rows = int(report.get(_MODIFIED_ROW_KEYS[fault_type]) or 0)
+    if modified_rows <= 0:
+        raise RuntimeError(
+            f"故障 {fault_type} 未修改任何行（可能 --dt 不存在或无匹配行，如 delay_spike 仅作用于未延迟的 delivered 订单）；拒绝静默成功"
+        )
     report.update({
         "data_root": str(root),
         "injected_at": datetime.now().astimezone().isoformat(timespec="seconds"),
         "duration_sec": round(time.time() - started, 2),
         "scope": "SANDBOX_COPY_ONLY",
+        "modified_rows": modified_rows,
     })
     return report
 

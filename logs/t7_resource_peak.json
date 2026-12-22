@@ -1,0 +1,3461 @@
+{
+  "generated_at": "2026-12-22T21:18:09+08:00",
+  "node": "T7",
+  "stage": "FAULT_INJECTION_BLOCKING_RESOURCE",
+  "source": "宿主机 docker stats --no-stream --format '{{.Name}}|{{.MemUsage}}|{{.MemPerc}}|{{.CPUPerc}}' 采样（每轮约 1s，轮间 sleep 0.3s）",
+  "sampling": {
+    "samples_rounds": 117,
+    "run_duration_sec": 236.87,
+    "exec_exit_code": 0,
+    "harness_duration_sec_in_container": 235.91,
+    "console_log": "C:\\Users\\admin\\AppData\\Local\\Temp\\t7_verify_console.log"
+  },
+  "containers_peak": {
+    "mongo-source": {
+      "peak_mem_mib": 446.8,
+      "peak_mem_bytes": 468503756.8,
+      "peak_mem_pct": 54.54,
+      "mem_limit_mib": 819.2,
+      "mem_limit_bytes": 858993459.2,
+      "peak_cpu_pct": 62.68,
+      "peak_sample_raw": "mongo-source|446.8MiB / 819.2MiB|54.54%|51.74%",
+      "peak_at_sample_sec": 198.5,
+      "samples": 117
+    },
+    "mage-etl": {
+      "peak_mem_mib": 2145.28,
+      "peak_mem_bytes": 2249489121.3,
+      "peak_mem_pct": 46.55,
+      "mem_limit_mib": 4608.0,
+      "mem_limit_bytes": 4831838208.0,
+      "peak_cpu_pct": 253.31,
+      "peak_sample_raw": "mage-etl|2.095GiB / 4.5GiB|46.55%|193.59%",
+      "peak_at_sample_sec": 214.6,
+      "samples": 117
+    },
+    "pg-meta-source": {
+      "peak_mem_mib": 134.1,
+      "peak_mem_bytes": 140614041.6,
+      "peak_mem_pct": 18.71,
+      "mem_limit_mib": 716.8,
+      "mem_limit_bytes": 751619276.8,
+      "peak_cpu_pct": 7.58,
+      "peak_sample_raw": "pg-meta-source|134.1MiB / 716.8MiB|18.71%|6.13%",
+      "peak_at_sample_sec": 135.8,
+      "samples": 117
+    },
+    "mssql-source": {
+      "peak_mem_mib": 904.1,
+      "peak_mem_bytes": 948017561.6,
+      "peak_mem_pct": 44.15,
+      "mem_limit_mib": 2048.0,
+      "mem_limit_bytes": 2147483648.0,
+      "peak_cpu_pct": 7.73,
+      "peak_sample_raw": "mssql-source|904.1MiB / 2GiB|44.15%|1.78%",
+      "peak_at_sample_sec": 192.4,
+      "samples": 117
+    }
+  },
+  "mage_etl_guard": {
+    "mem_limit_bytes": 4831838208.0,
+    "mem_limit_human": "4.5GiB",
+    "mem_limit_modified": false,
+    "container_rebuilt": false,
+    "threshold_pct": 80.0,
+    "threshold_bytes": 3865470566.4,
+    "peak_mem_mib": 2145.28,
+    "peak_mem_pct": 46.55,
+    "passed": true,
+    "headroom_pct": 33.45,
+    "note": "T7 验收全程纯 pyarrow 单进程读取 + Mage 闸门子进程，不启动 Spark/Derby；未改任何 mem_limit、未重建容器"
+  },
+  "engine_runtime": {
+    "engine": "pyarrow 23.0.0 + Python 3.10.19（容器内 CLI / Mage 子进程）",
+    "spark_started": false,
+    "derby_conflict": false,
+    "mode": "full（180 分区）"
+  },
+  "per_case": [
+    {
+      "case": "f1_dup_pk",
+      "fault_type": "dup_pk",
+      "cli_duration_sec": 0.97,
+      "cli_process_wall_sec": 1.53,
+      "cli_exit_code": 2,
+      "decision": "BLOCK",
+      "failed_block_rules": [
+        "Q-COMP-08",
+        "Q-UNIQ-01",
+        "Q-CONS-01",
+        "Q-CONS-04",
+        "Q-ACC-05"
+      ],
+      "mage_pipeline_duration_sec": 0.95,
+      "mage_process_wall_sec": 9.5,
+      "mage_process_exit_code": 1,
+      "all_passed": true
+    },
+    {
+      "case": "f2_null_col",
+      "fault_type": "null_col",
+      "cli_duration_sec": 0.97,
+      "cli_process_wall_sec": 1.55,
+      "cli_exit_code": 2,
+      "decision": "BLOCK",
+      "failed_block_rules": [
+        "Q-COMP-02"
+      ],
+      "mage_pipeline_duration_sec": 0.95,
+      "mage_process_wall_sec": 9.59,
+      "mage_process_exit_code": 1,
+      "all_passed": true
+    },
+    {
+      "case": "f3_amt_mismatch",
+      "fault_type": "amt_mismatch",
+      "cli_duration_sec": 0.96,
+      "cli_process_wall_sec": 1.51,
+      "cli_exit_code": 2,
+      "decision": "BLOCK",
+      "failed_block_rules": [
+        "Q-CONS-01",
+        "Q-CONS-02",
+        "Q-CONS-04",
+        "Q-ACC-04",
+        "Q-ACC-05"
+      ],
+      "mage_pipeline_duration_sec": 0.99,
+      "mage_process_wall_sec": 7.8,
+      "mage_process_exit_code": 1,
+      "all_passed": true
+    },
+    {
+      "case": "f4_mongo_missing",
+      "fault_type": "mongo_missing",
+      "cli_duration_sec": 0.99,
+      "cli_process_wall_sec": 1.56,
+      "cli_exit_code": 2,
+      "decision": "BLOCK",
+      "failed_block_rules": [
+        "Q-ACC-03"
+      ],
+      "mage_pipeline_duration_sec": 0.95,
+      "mage_process_wall_sec": 7.68,
+      "mage_process_exit_code": 1,
+      "all_passed": true
+    },
+    {
+      "case": "f5_row_drop",
+      "fault_type": "row_drop",
+      "cli_duration_sec": 0.98,
+      "cli_process_wall_sec": 1.49,
+      "cli_exit_code": 2,
+      "decision": "BLOCK",
+      "failed_block_rules": [
+        "Q-COMP-08",
+        "Q-CONS-01",
+        "Q-CONS-04",
+        "Q-ACC-05",
+        "Q-TIME-06",
+        "Q-STAB-01"
+      ],
+      "mage_pipeline_duration_sec": 0.96,
+      "mage_process_wall_sec": 7.75,
+      "mage_process_exit_code": 1,
+      "all_passed": true
+    },
+    {
+      "case": "f6_delay_spike",
+      "fault_type": "delay_spike",
+      "cli_duration_sec": 1.04,
+      "cli_process_wall_sec": 1.59,
+      "cli_exit_code": 2,
+      "decision": "BLOCK",
+      "failed_block_rules": [
+        "Q-TIME-07"
+      ],
+      "mage_pipeline_duration_sec": 0.95,
+      "mage_process_wall_sec": 7.58,
+      "mage_process_exit_code": 1,
+      "all_passed": true
+    }
+  ],
+  "samples": [
+    {
+      "t": 0.0,
+      "name": "mongo-source",
+      "mem_mib": 279.7,
+      "mem_pct": 34.14,
+      "cpu_pct": 0.44
+    },
+    {
+      "t": 0.0,
+      "name": "mage-etl",
+      "mem_mib": 954.6,
+      "mem_pct": 20.72,
+      "cpu_pct": 19.69
+    },
+    {
+      "t": 0.0,
+      "name": "pg-meta-source",
+      "mem_mib": 126.9,
+      "mem_pct": 17.7,
+      "cpu_pct": 5.36
+    },
+    {
+      "t": 0.0,
+      "name": "mssql-source",
+      "mem_mib": 903.4,
+      "mem_pct": 44.11,
+      "cpu_pct": 1.74
+    },
+    {
+      "t": 2.5,
+      "name": "mongo-source",
+      "mem_mib": 279.7,
+      "mem_pct": 34.14,
+      "cpu_pct": 0.4
+    },
+    {
+      "t": 2.5,
+      "name": "mage-etl",
+      "mem_mib": 954.8,
+      "mem_pct": 20.72,
+      "cpu_pct": 19.71
+    },
+    {
+      "t": 2.5,
+      "name": "pg-meta-source",
+      "mem_mib": 126.8,
+      "mem_pct": 17.69,
+      "cpu_pct": 0.0
+    },
+    {
+      "t": 2.5,
+      "name": "mssql-source",
+      "mem_mib": 903.3,
+      "mem_pct": 44.11,
+      "cpu_pct": 1.75
+    },
+    {
+      "t": 4.5,
+      "name": "mongo-source",
+      "mem_mib": 279.7,
+      "mem_pct": 34.14,
+      "cpu_pct": 0.43
+    },
+    {
+      "t": 4.5,
+      "name": "mage-etl",
+      "mem_mib": 955.3,
+      "mem_pct": 20.73,
+      "cpu_pct": 20.48
+    },
+    {
+      "t": 4.5,
+      "name": "pg-meta-source",
+      "mem_mib": 126.9,
+      "mem_pct": 17.7,
+      "cpu_pct": 5.38
+    },
+    {
+      "t": 4.5,
+      "name": "mssql-source",
+      "mem_mib": 903.3,
+      "mem_pct": 44.11,
+      "cpu_pct": 1.79
+    },
+    {
+      "t": 6.5,
+      "name": "mongo-source",
+      "mem_mib": 279.7,
+      "mem_pct": 34.14,
+      "cpu_pct": 0.44
+    },
+    {
+      "t": 6.5,
+      "name": "mage-etl",
+      "mem_mib": 954.9,
+      "mem_pct": 20.72,
+      "cpu_pct": 23.39
+    },
+    {
+      "t": 6.5,
+      "name": "pg-meta-source",
+      "mem_mib": 126.6,
+      "mem_pct": 17.66,
+      "cpu_pct": 0.0
+    },
+    {
+      "t": 6.5,
+      "name": "mssql-source",
+      "mem_mib": 903.6,
+      "mem_pct": 44.12,
+      "cpu_pct": 6.22
+    },
+    {
+      "t": 8.5,
+      "name": "mongo-source",
+      "mem_mib": 279.6,
+      "mem_pct": 34.13,
+      "cpu_pct": 45.17
+    },
+    {
+      "t": 8.5,
+      "name": "mage-etl",
+      "mem_mib": 955.9,
+      "mem_pct": 20.74,
+      "cpu_pct": 21.37
+    },
+    {
+      "t": 8.5,
+      "name": "pg-meta-source",
+      "mem_mib": 126.6,
+      "mem_pct": 17.66,
+      "cpu_pct": 0.0
+    },
+    {
+      "t": 8.5,
+      "name": "mssql-source",
+      "mem_mib": 903.5,
+      "mem_pct": 44.12,
+      "cpu_pct": 1.61
+    },
+    {
+      "t": 10.6,
+      "name": "mongo-source",
+      "mem_mib": 279.5,
+      "mem_pct": 34.12,
+      "cpu_pct": 0.62
+    },
+    {
+      "t": 10.6,
+      "name": "mage-etl",
+      "mem_mib": 955.7,
+      "mem_pct": 20.74,
+      "cpu_pct": 20.26
+    },
+    {
+      "t": 10.6,
+      "name": "pg-meta-source",
+      "mem_mib": 127.2,
+      "mem_pct": 17.75,
+      "cpu_pct": 0.0
+    },
+    {
+      "t": 10.6,
+      "name": "mssql-source",
+      "mem_mib": 903.3,
+      "mem_pct": 44.11,
+      "cpu_pct": 1.67
+    },
+    {
+      "t": 12.6,
+      "name": "mongo-source",
+      "mem_mib": 279.5,
+      "mem_pct": 34.12,
+      "cpu_pct": 0.44
+    },
+    {
+      "t": 12.6,
+      "name": "mage-etl",
+      "mem_mib": 956.4,
+      "mem_pct": 20.75,
+      "cpu_pct": 19.94
+    },
+    {
+      "t": 12.6,
+      "name": "pg-meta-source",
+      "mem_mib": 127.1,
+      "mem_pct": 17.73,
+      "cpu_pct": 0.0
+    },
+    {
+      "t": 12.6,
+      "name": "mssql-source",
+      "mem_mib": 903.3,
+      "mem_pct": 44.11,
+      "cpu_pct": 1.8
+    },
+    {
+      "t": 14.6,
+      "name": "mongo-source",
+      "mem_mib": 279.4,
+      "mem_pct": 34.11,
+      "cpu_pct": 0.63
+    },
+    {
+      "t": 14.6,
+      "name": "mage-etl",
+      "mem_mib": 956.6,
+      "mem_pct": 20.76,
+      "cpu_pct": 21.05
+    },
+    {
+      "t": 14.6,
+      "name": "pg-meta-source",
+      "mem_mib": 126.6,
+      "mem_pct": 17.66,
+      "cpu_pct": 4.89
+    },
+    {
+      "t": 14.6,
+      "name": "mssql-source",
+      "mem_mib": 903.2,
+      "mem_pct": 44.1,
+      "cpu_pct": 1.5
+    },
+    {
+      "t": 16.6,
+      "name": "mongo-source",
+      "mem_mib": 279.3,
+      "mem_pct": 34.1,
+      "cpu_pct": 0.53
+    },
+    {
+      "t": 16.6,
+      "name": "mage-etl",
+      "mem_mib": 956.7,
+      "mem_pct": 20.76,
+      "cpu_pct": 34.93
+    },
+    {
+      "t": 16.6,
+      "name": "pg-meta-source",
+      "mem_mib": 126.6,
+      "mem_pct": 17.67,
+      "cpu_pct": 0.0
+    },
+    {
+      "t": 16.6,
+      "name": "mssql-source",
+      "mem_mib": 903.3,
+      "mem_pct": 44.11,
+      "cpu_pct": 6.0
+    },
+    {
+      "t": 18.6,
+      "name": "mongo-source",
+      "mem_mib": 279.5,
+      "mem_pct": 34.12,
+      "cpu_pct": 55.44
+    },
+    {
+      "t": 18.6,
+      "name": "mage-etl",
+      "mem_mib": 956.6,
+      "mem_pct": 20.76,
+      "cpu_pct": 19.85
+    },
+    {
+      "t": 18.6,
+      "name": "pg-meta-source",
+      "mem_mib": 126.6,
+      "mem_pct": 17.67,
+      "cpu_pct": 0.0
+    },
+    {
+      "t": 18.6,
+      "name": "mssql-source",
+      "mem_mib": 903.3,
+      "mem_pct": 44.11,
+      "cpu_pct": 1.46
+    },
+    {
+      "t": 20.7,
+      "name": "mongo-source",
+      "mem_mib": 279.3,
+      "mem_pct": 34.09,
+      "cpu_pct": 0.49
+    },
+    {
+      "t": 20.7,
+      "name": "mage-etl",
+      "mem_mib": 956.6,
+      "mem_pct": 20.76,
+      "cpu_pct": 21.14
+    },
+    {
+      "t": 20.7,
+      "name": "pg-meta-source",
+      "mem_mib": 127.0,
+      "mem_pct": 17.71,
+      "cpu_pct": 0.0
+    },
+    {
+      "t": 20.7,
+      "name": "mssql-source",
+      "mem_mib": 903.2,
+      "mem_pct": 44.1,
+      "cpu_pct": 1.77
+    },
+    {
+      "t": 22.7,
+      "name": "mongo-source",
+      "mem_mib": 279.1,
+      "mem_pct": 34.07,
+      "cpu_pct": 0.45
+    },
+    {
+      "t": 22.7,
+      "name": "mage-etl",
+      "mem_mib": 1005.0,
+      "mem_pct": 21.8,
+      "cpu_pct": 24.64
+    },
+    {
+      "t": 22.7,
+      "name": "pg-meta-source",
+      "mem_mib": 127.0,
+      "mem_pct": 17.71,
+      "cpu_pct": 0.0
+    },
+    {
+      "t": 22.7,
+      "name": "mssql-source",
+      "mem_mib": 903.2,
+      "mem_pct": 44.1,
+      "cpu_pct": 1.76
+    },
+    {
+      "t": 24.7,
+      "name": "mongo-source",
+      "mem_mib": 279.1,
+      "mem_pct": 34.07,
+      "cpu_pct": 0.41
+    },
+    {
+      "t": 24.7,
+      "name": "mage-etl",
+      "mem_mib": 1089.54,
+      "mem_pct": 23.64,
+      "cpu_pct": 81.25
+    },
+    {
+      "t": 24.7,
+      "name": "pg-meta-source",
+      "mem_mib": 128.2,
+      "mem_pct": 17.89,
+      "cpu_pct": 5.46
+    },
+    {
+      "t": 24.7,
+      "name": "mssql-source",
+      "mem_mib": 903.2,
+      "mem_pct": 44.1,
+      "cpu_pct": 1.39
+    },
+    {
+      "t": 26.7,
+      "name": "mongo-source",
+      "mem_mib": 279.1,
+      "mem_pct": 34.07,
+      "cpu_pct": 0.38
+    },
+    {
+      "t": 26.7,
+      "name": "mage-etl",
+      "mem_mib": 1090.56,
+      "mem_pct": 23.67,
+      "cpu_pct": 36.46
+    },
+    {
+      "t": 26.7,
+      "name": "pg-meta-source",
+      "mem_mib": 128.1,
+      "mem_pct": 17.87,
+      "cpu_pct": 0.0
+    },
+    {
+      "t": 26.7,
+      "name": "mssql-source",
+      "mem_mib": 903.8,
+      "mem_pct": 44.13,
+      "cpu_pct": 5.76
+    },
+    {
+      "t": 28.7,
+      "name": "mongo-source",
+      "mem_mib": 422.4,
+      "mem_pct": 51.56,
+      "cpu_pct": 18.73
+    },
+    {
+      "t": 28.7,
+      "name": "mage-etl",
+      "mem_mib": 1103.87,
+      "mem_pct": 23.96,
+      "cpu_pct": 39.58
+    },
+    {
+      "t": 28.7,
+      "name": "pg-meta-source",
+      "mem_mib": 128.1,
+      "mem_pct": 17.86,
+      "cpu_pct": 0.02
+    },
+    {
+      "t": 28.7,
+      "name": "mssql-source",
+      "mem_mib": 903.5,
+      "mem_pct": 44.11,
+      "cpu_pct": 1.59
+    },
+    {
+      "t": 30.8,
+      "name": "mongo-source",
+      "mem_mib": 279.0,
+      "mem_pct": 34.05,
+      "cpu_pct": 0.52
+    },
+    {
+      "t": 30.8,
+      "name": "mage-etl",
+      "mem_mib": 1131.52,
+      "mem_pct": 24.56,
+      "cpu_pct": 40.95
+    },
+    {
+      "t": 30.8,
+      "name": "pg-meta-source",
+      "mem_mib": 128.1,
+      "mem_pct": 17.87,
+      "cpu_pct": 0.03
+    },
+    {
+      "t": 30.8,
+      "name": "mssql-source",
+      "mem_mib": 903.5,
+      "mem_pct": 44.11,
+      "cpu_pct": 1.6
+    },
+    {
+      "t": 32.8,
+      "name": "mongo-source",
+      "mem_mib": 279.0,
+      "mem_pct": 34.05,
+      "cpu_pct": 0.44
+    },
+    {
+      "t": 32.8,
+      "name": "mage-etl",
+      "mem_mib": 1179.65,
+      "mem_pct": 25.6,
+      "cpu_pct": 50.08
+    },
+    {
+      "t": 32.8,
+      "name": "pg-meta-source",
+      "mem_mib": 128.1,
+      "mem_pct": 17.87,
+      "cpu_pct": 0.02
+    },
+    {
+      "t": 32.8,
+      "name": "mssql-source",
+      "mem_mib": 903.5,
+      "mem_pct": 44.11,
+      "cpu_pct": 1.8
+    },
+    {
+      "t": 34.8,
+      "name": "mongo-source",
+      "mem_mib": 279.0,
+      "mem_pct": 34.05,
+      "cpu_pct": 0.97
+    },
+    {
+      "t": 34.8,
+      "name": "mage-etl",
+      "mem_mib": 1186.82,
+      "mem_pct": 25.75,
+      "cpu_pct": 41.1
+    },
+    {
+      "t": 34.8,
+      "name": "pg-meta-source",
+      "mem_mib": 127.9,
+      "mem_pct": 17.84,
+      "cpu_pct": 5.57
+    },
+    {
+      "t": 34.8,
+      "name": "mssql-source",
+      "mem_mib": 903.4,
+      "mem_pct": 44.11,
+      "cpu_pct": 2.38
+    },
+    {
+      "t": 36.8,
+      "name": "mongo-source",
+      "mem_mib": 279.0,
+      "mem_pct": 34.05,
+      "cpu_pct": 0.49
+    },
+    {
+      "t": 36.8,
+      "name": "mage-etl",
+      "mem_mib": 1187.84,
+      "mem_pct": 25.78,
+      "cpu_pct": 43.37
+    },
+    {
+      "t": 36.8,
+      "name": "pg-meta-source",
+      "mem_mib": 127.7,
+      "mem_pct": 17.82,
+      "cpu_pct": 0.02
+    },
+    {
+      "t": 36.8,
+      "name": "mssql-source",
+      "mem_mib": 903.4,
+      "mem_pct": 44.11,
+      "cpu_pct": 5.96
+    },
+    {
+      "t": 38.8,
+      "name": "mongo-source",
+      "mem_mib": 279.0,
+      "mem_pct": 34.05,
+      "cpu_pct": 0.4
+    },
+    {
+      "t": 38.8,
+      "name": "mage-etl",
+      "mem_mib": 1187.84,
+      "mem_pct": 25.78,
+      "cpu_pct": 23.07
+    },
+    {
+      "t": 38.8,
+      "name": "pg-meta-source",
+      "mem_mib": 127.7,
+      "mem_pct": 17.82,
+      "cpu_pct": 0.0
+    },
+    {
+      "t": 38.8,
+      "name": "mssql-source",
+      "mem_mib": 903.4,
+      "mem_pct": 44.11,
+      "cpu_pct": 1.53
+    },
+    {
+      "t": 40.9,
+      "name": "mongo-source",
+      "mem_mib": 279.4,
+      "mem_pct": 34.11,
+      "cpu_pct": 0.4
+    },
+    {
+      "t": 40.9,
+      "name": "mage-etl",
+      "mem_mib": 957.0,
+      "mem_pct": 20.77,
+      "cpu_pct": 26.36
+    },
+    {
+      "t": 40.9,
+      "name": "pg-meta-source",
+      "mem_mib": 126.7,
+      "mem_pct": 17.67,
+      "cpu_pct": 0.01
+    },
+    {
+      "t": 40.9,
+      "name": "mssql-source",
+      "mem_mib": 903.4,
+      "mem_pct": 44.11,
+      "cpu_pct": 1.55
+    },
+    {
+      "t": 42.9,
+      "name": "mongo-source",
+      "mem_mib": 279.4,
+      "mem_pct": 34.1,
+      "cpu_pct": 0.4
+    },
+    {
+      "t": 42.9,
+      "name": "mage-etl",
+      "mem_mib": 958.2,
+      "mem_pct": 20.79,
+      "cpu_pct": 25.98
+    },
+    {
+      "t": 42.9,
+      "name": "pg-meta-source",
+      "mem_mib": 126.7,
+      "mem_pct": 17.67,
+      "cpu_pct": 0.0
+    },
+    {
+      "t": 42.9,
+      "name": "mssql-source",
+      "mem_mib": 903.4,
+      "mem_pct": 44.11,
+      "cpu_pct": 1.76
+    },
+    {
+      "t": 44.9,
+      "name": "mongo-source",
+      "mem_mib": 279.4,
+      "mem_pct": 34.1,
+      "cpu_pct": 0.4
+    },
+    {
+      "t": 44.9,
+      "name": "mage-etl",
+      "mem_mib": 959.8,
+      "mem_pct": 20.83,
+      "cpu_pct": 26.45
+    },
+    {
+      "t": 44.9,
+      "name": "pg-meta-source",
+      "mem_mib": 126.6,
+      "mem_pct": 17.66,
+      "cpu_pct": 5.32
+    },
+    {
+      "t": 44.9,
+      "name": "mssql-source",
+      "mem_mib": 903.2,
+      "mem_pct": 44.1,
+      "cpu_pct": 1.49
+    },
+    {
+      "t": 46.9,
+      "name": "mongo-source",
+      "mem_mib": 279.3,
+      "mem_pct": 34.1,
+      "cpu_pct": 0.44
+    },
+    {
+      "t": 46.9,
+      "name": "mage-etl",
+      "mem_mib": 961.4,
+      "mem_pct": 20.86,
+      "cpu_pct": 35.99
+    },
+    {
+      "t": 46.9,
+      "name": "pg-meta-source",
+      "mem_mib": 126.5,
+      "mem_pct": 17.64,
+      "cpu_pct": 0.0
+    },
+    {
+      "t": 46.9,
+      "name": "mssql-source",
+      "mem_mib": 903.3,
+      "mem_pct": 44.11,
+      "cpu_pct": 5.97
+    },
+    {
+      "t": 48.9,
+      "name": "mongo-source",
+      "mem_mib": 279.3,
+      "mem_pct": 34.1,
+      "cpu_pct": 0.51
+    },
+    {
+      "t": 48.9,
+      "name": "mage-etl",
+      "mem_mib": 963.6,
+      "mem_pct": 20.91,
+      "cpu_pct": 26.28
+    },
+    {
+      "t": 48.9,
+      "name": "pg-meta-source",
+      "mem_mib": 126.5,
+      "mem_pct": 17.64,
+      "cpu_pct": 0.0
+    },
+    {
+      "t": 48.9,
+      "name": "mssql-source",
+      "mem_mib": 903.3,
+      "mem_pct": 44.11,
+      "cpu_pct": 1.56
+    },
+    {
+      "t": 51.0,
+      "name": "mongo-source",
+      "mem_mib": 279.6,
+      "mem_pct": 34.13,
+      "cpu_pct": 31.52
+    },
+    {
+      "t": 51.0,
+      "name": "mage-etl",
+      "mem_mib": 964.5,
+      "mem_pct": 20.93,
+      "cpu_pct": 25.17
+    },
+    {
+      "t": 51.0,
+      "name": "pg-meta-source",
+      "mem_mib": 126.8,
+      "mem_pct": 17.68,
+      "cpu_pct": 0.04
+    },
+    {
+      "t": 51.0,
+      "name": "mssql-source",
+      "mem_mib": 903.5,
+      "mem_pct": 44.12,
+      "cpu_pct": 1.75
+    },
+    {
+      "t": 53.0,
+      "name": "mongo-source",
+      "mem_mib": 279.6,
+      "mem_pct": 34.13,
+      "cpu_pct": 0.58
+    },
+    {
+      "t": 53.0,
+      "name": "mage-etl",
+      "mem_mib": 965.4,
+      "mem_pct": 20.95,
+      "cpu_pct": 24.91
+    },
+    {
+      "t": 53.0,
+      "name": "pg-meta-source",
+      "mem_mib": 126.8,
+      "mem_pct": 17.68,
+      "cpu_pct": 0.01
+    },
+    {
+      "t": 53.0,
+      "name": "mssql-source",
+      "mem_mib": 903.5,
+      "mem_pct": 44.11,
+      "cpu_pct": 1.61
+    },
+    {
+      "t": 55.0,
+      "name": "mongo-source",
+      "mem_mib": 279.6,
+      "mem_pct": 34.13,
+      "cpu_pct": 0.58
+    },
+    {
+      "t": 55.0,
+      "name": "mage-etl",
+      "mem_mib": 967.0,
+      "mem_pct": 20.98,
+      "cpu_pct": 25.89
+    },
+    {
+      "t": 55.0,
+      "name": "pg-meta-source",
+      "mem_mib": 127.1,
+      "mem_pct": 17.73,
+      "cpu_pct": 5.85
+    },
+    {
+      "t": 55.0,
+      "name": "mssql-source",
+      "mem_mib": 903.5,
+      "mem_pct": 44.11,
+      "cpu_pct": 1.61
+    },
+    {
+      "t": 57.0,
+      "name": "mongo-source",
+      "mem_mib": 279.6,
+      "mem_pct": 34.13,
+      "cpu_pct": 0.58
+    },
+    {
+      "t": 57.0,
+      "name": "mage-etl",
+      "mem_mib": 967.8,
+      "mem_pct": 21.0,
+      "cpu_pct": 25.14
+    },
+    {
+      "t": 57.0,
+      "name": "pg-meta-source",
+      "mem_mib": 126.8,
+      "mem_pct": 17.69,
+      "cpu_pct": 0.02
+    },
+    {
+      "t": 57.0,
+      "name": "mssql-source",
+      "mem_mib": 903.5,
+      "mem_pct": 44.11,
+      "cpu_pct": 6.04
+    },
+    {
+      "t": 59.0,
+      "name": "mongo-source",
+      "mem_mib": 279.6,
+      "mem_pct": 34.13,
+      "cpu_pct": 0.47
+    },
+    {
+      "t": 59.0,
+      "name": "mage-etl",
+      "mem_mib": 969.0,
+      "mem_pct": 21.03,
+      "cpu_pct": 24.96
+    },
+    {
+      "t": 59.0,
+      "name": "pg-meta-source",
+      "mem_mib": 126.8,
+      "mem_pct": 17.69,
+      "cpu_pct": 0.02
+    },
+    {
+      "t": 59.0,
+      "name": "mssql-source",
+      "mem_mib": 903.3,
+      "mem_pct": 44.11,
+      "cpu_pct": 1.45
+    },
+    {
+      "t": 61.1,
+      "name": "mongo-source",
+      "mem_mib": 278.8,
+      "mem_pct": 34.03,
+      "cpu_pct": 62.68
+    },
+    {
+      "t": 61.1,
+      "name": "mage-etl",
+      "mem_mib": 1303.55,
+      "mem_pct": 28.3,
+      "cpu_pct": 236.24
+    },
+    {
+      "t": 61.1,
+      "name": "pg-meta-source",
+      "mem_mib": 128.9,
+      "mem_pct": 17.99,
+      "cpu_pct": 0.56
+    },
+    {
+      "t": 61.1,
+      "name": "mssql-source",
+      "mem_mib": 903.2,
+      "mem_pct": 44.1,
+      "cpu_pct": 5.96
+    },
+    {
+      "t": 63.1,
+      "name": "mongo-source",
+      "mem_mib": 278.8,
+      "mem_pct": 34.03,
+      "cpu_pct": 0.6
+    },
+    {
+      "t": 63.1,
+      "name": "mage-etl",
+      "mem_mib": 1199.1,
+      "mem_pct": 26.02,
+      "cpu_pct": 169.4
+    },
+    {
+      "t": 63.1,
+      "name": "pg-meta-source",
+      "mem_mib": 128.6,
+      "mem_pct": 17.94,
+      "cpu_pct": 0.5
+    },
+    {
+      "t": 63.1,
+      "name": "mssql-source",
+      "mem_mib": 903.2,
+      "mem_pct": 44.1,
+      "cpu_pct": 1.83
+    },
+    {
+      "t": 65.1,
+      "name": "mongo-source",
+      "mem_mib": 278.7,
+      "mem_pct": 34.03,
+      "cpu_pct": 0.46
+    },
+    {
+      "t": 65.1,
+      "name": "mage-etl",
+      "mem_mib": 1256.45,
+      "mem_pct": 27.27,
+      "cpu_pct": 108.52
+    },
+    {
+      "t": 65.1,
+      "name": "pg-meta-source",
+      "mem_mib": 128.9,
+      "mem_pct": 17.98,
+      "cpu_pct": 5.35
+    },
+    {
+      "t": 65.1,
+      "name": "mssql-source",
+      "mem_mib": 903.5,
+      "mem_pct": 44.11,
+      "cpu_pct": 1.66
+    },
+    {
+      "t": 67.1,
+      "name": "mongo-source",
+      "mem_mib": 278.7,
+      "mem_pct": 34.03,
+      "cpu_pct": 0.46
+    },
+    {
+      "t": 67.1,
+      "name": "mage-etl",
+      "mem_mib": 1280.0,
+      "mem_pct": 27.79,
+      "cpu_pct": 7.43
+    },
+    {
+      "t": 67.1,
+      "name": "pg-meta-source",
+      "mem_mib": 128.7,
+      "mem_pct": 17.96,
+      "cpu_pct": 0.0
+    },
+    {
+      "t": 67.1,
+      "name": "mssql-source",
+      "mem_mib": 903.3,
+      "mem_pct": 44.11,
+      "cpu_pct": 6.39
+    },
+    {
+      "t": 69.2,
+      "name": "mongo-source",
+      "mem_mib": 278.7,
+      "mem_pct": 34.03,
+      "cpu_pct": 0.48
+    },
+    {
+      "t": 69.2,
+      "name": "mage-etl",
+      "mem_mib": 1534.98,
+      "mem_pct": 33.32,
+      "cpu_pct": 173.77
+    },
+    {
+      "t": 69.2,
+      "name": "pg-meta-source",
+      "mem_mib": 128.8,
+      "mem_pct": 17.97,
+      "cpu_pct": 1.01
+    },
+    {
+      "t": 69.2,
+      "name": "mssql-source",
+      "mem_mib": 903.2,
+      "mem_pct": 44.1,
+      "cpu_pct": 6.01
+    },
+    {
+      "t": 71.2,
+      "name": "mongo-source",
+      "mem_mib": 426.5,
+      "mem_pct": 52.06,
+      "cpu_pct": 24.85
+    },
+    {
+      "t": 71.2,
+      "name": "mage-etl",
+      "mem_mib": 1072.13,
+      "mem_pct": 23.27,
+      "cpu_pct": 91.65
+    },
+    {
+      "t": 71.2,
+      "name": "pg-meta-source",
+      "mem_mib": 126.5,
+      "mem_pct": 17.65,
+      "cpu_pct": 2.1
+    },
+    {
+      "t": 71.2,
+      "name": "mssql-source",
+      "mem_mib": 903.2,
+      "mem_pct": 44.1,
+      "cpu_pct": 1.5
+    },
+    {
+      "t": 73.2,
+      "name": "mongo-source",
+      "mem_mib": 280.0,
+      "mem_pct": 34.17,
+      "cpu_pct": 0.5
+    },
+    {
+      "t": 73.2,
+      "name": "mage-etl",
+      "mem_mib": 1073.15,
+      "mem_pct": 23.3,
+      "cpu_pct": 27.19
+    },
+    {
+      "t": 73.2,
+      "name": "pg-meta-source",
+      "mem_mib": 126.5,
+      "mem_pct": 17.65,
+      "cpu_pct": 0.03
+    },
+    {
+      "t": 73.2,
+      "name": "mssql-source",
+      "mem_mib": 903.2,
+      "mem_pct": 44.1,
+      "cpu_pct": 1.51
+    },
+    {
+      "t": 75.2,
+      "name": "mongo-source",
+      "mem_mib": 279.7,
+      "mem_pct": 34.15,
+      "cpu_pct": 0.89
+    },
+    {
+      "t": 75.2,
+      "name": "mage-etl",
+      "mem_mib": 1074.18,
+      "mem_pct": 23.32,
+      "cpu_pct": 28.81
+    },
+    {
+      "t": 75.2,
+      "name": "pg-meta-source",
+      "mem_mib": 126.6,
+      "mem_pct": 17.66,
+      "cpu_pct": 6.12
+    },
+    {
+      "t": 75.2,
+      "name": "mssql-source",
+      "mem_mib": 903.1,
+      "mem_pct": 44.1,
+      "cpu_pct": 1.57
+    },
+    {
+      "t": 77.2,
+      "name": "mongo-source",
+      "mem_mib": 279.6,
+      "mem_pct": 34.13,
+      "cpu_pct": 0.67
+    },
+    {
+      "t": 77.2,
+      "name": "mage-etl",
+      "mem_mib": 1077.25,
+      "mem_pct": 23.37,
+      "cpu_pct": 35.83
+    },
+    {
+      "t": 77.2,
+      "name": "pg-meta-source",
+      "mem_mib": 126.4,
+      "mem_pct": 17.63,
+      "cpu_pct": 0.02
+    },
+    {
+      "t": 77.2,
+      "name": "mssql-source",
+      "mem_mib": 903.6,
+      "mem_pct": 44.12,
+      "cpu_pct": 6.18
+    },
+    {
+      "t": 79.3,
+      "name": "mongo-source",
+      "mem_mib": 279.6,
+      "mem_pct": 34.13,
+      "cpu_pct": 0.68
+    },
+    {
+      "t": 79.3,
+      "name": "mage-etl",
+      "mem_mib": 1078.27,
+      "mem_pct": 23.41,
+      "cpu_pct": 29.28
+    },
+    {
+      "t": 79.3,
+      "name": "pg-meta-source",
+      "mem_mib": 126.4,
+      "mem_pct": 17.63,
+      "cpu_pct": 0.01
+    },
+    {
+      "t": 79.3,
+      "name": "mssql-source",
+      "mem_mib": 903.6,
+      "mem_pct": 44.12,
+      "cpu_pct": 1.71
+    },
+    {
+      "t": 81.3,
+      "name": "mongo-source",
+      "mem_mib": 279.5,
+      "mem_pct": 34.12,
+      "cpu_pct": 0.64
+    },
+    {
+      "t": 81.3,
+      "name": "mage-etl",
+      "mem_mib": 1080.32,
+      "mem_pct": 23.44,
+      "cpu_pct": 27.68
+    },
+    {
+      "t": 81.3,
+      "name": "pg-meta-source",
+      "mem_mib": 126.5,
+      "mem_pct": 17.65,
+      "cpu_pct": 0.0
+    },
+    {
+      "t": 81.3,
+      "name": "mssql-source",
+      "mem_mib": 903.5,
+      "mem_pct": 44.12,
+      "cpu_pct": 1.53
+    },
+    {
+      "t": 83.3,
+      "name": "mongo-source",
+      "mem_mib": 280.5,
+      "mem_pct": 34.24,
+      "cpu_pct": 0.61
+    },
+    {
+      "t": 83.3,
+      "name": "mage-etl",
+      "mem_mib": 1081.34,
+      "mem_pct": 23.46,
+      "cpu_pct": 27.81
+    },
+    {
+      "t": 83.3,
+      "name": "pg-meta-source",
+      "mem_mib": 126.4,
+      "mem_pct": 17.63,
+      "cpu_pct": 0.0
+    },
+    {
+      "t": 83.3,
+      "name": "mssql-source",
+      "mem_mib": 903.5,
+      "mem_pct": 44.11,
+      "cpu_pct": 1.52
+    },
+    {
+      "t": 85.3,
+      "name": "mongo-source",
+      "mem_mib": 280.4,
+      "mem_pct": 34.23,
+      "cpu_pct": 0.62
+    },
+    {
+      "t": 85.3,
+      "name": "mage-etl",
+      "mem_mib": 1082.37,
+      "mem_pct": 23.49,
+      "cpu_pct": 28.1
+    },
+    {
+      "t": 85.3,
+      "name": "pg-meta-source",
+      "mem_mib": 126.9,
+      "mem_pct": 17.71,
+      "cpu_pct": 5.45
+    },
+    {
+      "t": 85.3,
+      "name": "mssql-source",
+      "mem_mib": 903.5,
+      "mem_pct": 44.11,
+      "cpu_pct": 1.55
+    },
+    {
+      "t": 87.3,
+      "name": "mongo-source",
+      "mem_mib": 280.4,
+      "mem_pct": 34.23,
+      "cpu_pct": 0.51
+    },
+    {
+      "t": 87.3,
+      "name": "mage-etl",
+      "mem_mib": 1083.39,
+      "mem_pct": 23.52,
+      "cpu_pct": 27.02
+    },
+    {
+      "t": 87.3,
+      "name": "pg-meta-source",
+      "mem_mib": 126.7,
+      "mem_pct": 17.67,
+      "cpu_pct": 0.0
+    },
+    {
+      "t": 87.3,
+      "name": "mssql-source",
+      "mem_mib": 903.0,
+      "mem_pct": 44.09,
+      "cpu_pct": 6.47
+    },
+    {
+      "t": 89.4,
+      "name": "mongo-source",
+      "mem_mib": 280.3,
+      "mem_pct": 34.22,
+      "cpu_pct": 0.41
+    },
+    {
+      "t": 89.4,
+      "name": "mage-etl",
+      "mem_mib": 1085.44,
+      "mem_pct": 23.55,
+      "cpu_pct": 26.54
+    },
+    {
+      "t": 89.4,
+      "name": "pg-meta-source",
+      "mem_mib": 126.7,
+      "mem_pct": 17.67,
+      "cpu_pct": 0.0
+    },
+    {
+      "t": 89.4,
+      "name": "mssql-source",
+      "mem_mib": 903.0,
+      "mem_pct": 44.09,
+      "cpu_pct": 1.45
+    },
+    {
+      "t": 91.4,
+      "name": "mongo-source",
+      "mem_mib": 280.3,
+      "mem_pct": 34.21,
+      "cpu_pct": 0.49
+    },
+    {
+      "t": 91.4,
+      "name": "mage-etl",
+      "mem_mib": 1341.44,
+      "mem_pct": 29.1,
+      "cpu_pct": 253.31
+    },
+    {
+      "t": 91.4,
+      "name": "pg-meta-source",
+      "mem_mib": 127.8,
+      "mem_pct": 17.82,
+      "cpu_pct": 0.54
+    },
+    {
+      "t": 91.4,
+      "name": "mssql-source",
+      "mem_mib": 903.0,
+      "mem_pct": 44.09,
+      "cpu_pct": 1.68
+    },
+    {
+      "t": 93.4,
+      "name": "mongo-source",
+      "mem_mib": 280.1,
+      "mem_pct": 34.19,
+      "cpu_pct": 31.87
+    },
+    {
+      "t": 93.4,
+      "name": "mage-etl",
+      "mem_mib": 1277.95,
+      "mem_pct": 27.73,
+      "cpu_pct": 224.43
+    },
+    {
+      "t": 93.4,
+      "name": "pg-meta-source",
+      "mem_mib": 128.0,
+      "mem_pct": 17.86,
+      "cpu_pct": 0.63
+    },
+    {
+      "t": 93.4,
+      "name": "mssql-source",
+      "mem_mib": 903.3,
+      "mem_pct": 44.1,
+      "cpu_pct": 3.37
+    },
+    {
+      "t": 95.4,
+      "name": "mongo-source",
+      "mem_mib": 279.7,
+      "mem_pct": 34.15,
+      "cpu_pct": 0.54
+    },
+    {
+      "t": 95.4,
+      "name": "mage-etl",
+      "mem_mib": 1340.42,
+      "mem_pct": 29.09,
+      "cpu_pct": 108.67
+    },
+    {
+      "t": 95.4,
+      "name": "pg-meta-source",
+      "mem_mib": 128.7,
+      "mem_pct": 17.95,
+      "cpu_pct": 6.23
+    },
+    {
+      "t": 95.4,
+      "name": "mssql-source",
+      "mem_mib": 903.5,
+      "mem_pct": 44.12,
+      "cpu_pct": 2.41
+    },
+    {
+      "t": 97.4,
+      "name": "mongo-source",
+      "mem_mib": 279.7,
+      "mem_pct": 34.14,
+      "cpu_pct": 0.67
+    },
+    {
+      "t": 97.4,
+      "name": "mage-etl",
+      "mem_mib": 1396.74,
+      "mem_pct": 30.3,
+      "cpu_pct": 25.72
+    },
+    {
+      "t": 97.4,
+      "name": "pg-meta-source",
+      "mem_mib": 128.6,
+      "mem_pct": 17.94,
+      "cpu_pct": 0.03
+    },
+    {
+      "t": 97.4,
+      "name": "mssql-source",
+      "mem_mib": 903.4,
+      "mem_pct": 44.11,
+      "cpu_pct": 7.32
+    },
+    {
+      "t": 99.5,
+      "name": "mongo-source",
+      "mem_mib": 279.6,
+      "mem_pct": 34.12,
+      "cpu_pct": 0.89
+    },
+    {
+      "t": 99.5,
+      "name": "mage-etl",
+      "mem_mib": 1645.57,
+      "mem_pct": 35.71,
+      "cpu_pct": 216.84
+    },
+    {
+      "t": 99.5,
+      "name": "pg-meta-source",
+      "mem_mib": 130.0,
+      "mem_pct": 18.13,
+      "cpu_pct": 0.6
+    },
+    {
+      "t": 99.5,
+      "name": "mssql-source",
+      "mem_mib": 903.4,
+      "mem_pct": 44.11,
+      "cpu_pct": 6.28
+    },
+    {
+      "t": 101.5,
+      "name": "mongo-source",
+      "mem_mib": 279.5,
+      "mem_pct": 34.12,
+      "cpu_pct": 0.44
+    },
+    {
+      "t": 101.5,
+      "name": "mage-etl",
+      "mem_mib": 1655.81,
+      "mem_pct": 35.94,
+      "cpu_pct": 107.46
+    },
+    {
+      "t": 101.5,
+      "name": "pg-meta-source",
+      "mem_mib": 128.5,
+      "mem_pct": 17.93,
+      "cpu_pct": 0.0
+    },
+    {
+      "t": 101.5,
+      "name": "mssql-source",
+      "mem_mib": 903.4,
+      "mem_pct": 44.11,
+      "cpu_pct": 1.61
+    },
+    {
+      "t": 103.5,
+      "name": "mongo-source",
+      "mem_mib": 279.6,
+      "mem_pct": 34.13,
+      "cpu_pct": 57.31
+    },
+    {
+      "t": 103.5,
+      "name": "mage-etl",
+      "mem_mib": 1190.91,
+      "mem_pct": 25.83,
+      "cpu_pct": 27.09
+    },
+    {
+      "t": 103.5,
+      "name": "pg-meta-source",
+      "mem_mib": 126.4,
+      "mem_pct": 17.63,
+      "cpu_pct": 0.0
+    },
+    {
+      "t": 103.5,
+      "name": "mssql-source",
+      "mem_mib": 903.4,
+      "mem_pct": 44.11,
+      "cpu_pct": 1.42
+    },
+    {
+      "t": 105.5,
+      "name": "mongo-source",
+      "mem_mib": 279.5,
+      "mem_pct": 34.11,
+      "cpu_pct": 0.56
+    },
+    {
+      "t": 105.5,
+      "name": "mage-etl",
+      "mem_mib": 1191.94,
+      "mem_pct": 25.86,
+      "cpu_pct": 30.24
+    },
+    {
+      "t": 105.5,
+      "name": "pg-meta-source",
+      "mem_mib": 126.4,
+      "mem_pct": 17.63,
+      "cpu_pct": 5.16
+    },
+    {
+      "t": 105.5,
+      "name": "mssql-source",
+      "mem_mib": 903.3,
+      "mem_pct": 44.1,
+      "cpu_pct": 1.57
+    },
+    {
+      "t": 107.5,
+      "name": "mongo-source",
+      "mem_mib": 279.4,
+      "mem_pct": 34.1,
+      "cpu_pct": 0.57
+    },
+    {
+      "t": 107.5,
+      "name": "mage-etl",
+      "mem_mib": 1192.96,
+      "mem_pct": 25.9,
+      "cpu_pct": 36.44
+    },
+    {
+      "t": 107.5,
+      "name": "pg-meta-source",
+      "mem_mib": 126.0,
+      "mem_pct": 17.58,
+      "cpu_pct": 0.0
+    },
+    {
+      "t": 107.5,
+      "name": "mssql-source",
+      "mem_mib": 903.2,
+      "mem_pct": 44.1,
+      "cpu_pct": 6.61
+    },
+    {
+      "t": 109.6,
+      "name": "mongo-source",
+      "mem_mib": 279.3,
+      "mem_pct": 34.1,
+      "cpu_pct": 0.74
+    },
+    {
+      "t": 109.6,
+      "name": "mage-etl",
+      "mem_mib": 1196.03,
+      "mem_pct": 25.95,
+      "cpu_pct": 28.94
+    },
+    {
+      "t": 109.6,
+      "name": "pg-meta-source",
+      "mem_mib": 126.0,
+      "mem_pct": 17.57,
+      "cpu_pct": 0.0
+    },
+    {
+      "t": 109.6,
+      "name": "mssql-source",
+      "mem_mib": 903.0,
+      "mem_pct": 44.09,
+      "cpu_pct": 1.72
+    },
+    {
+      "t": 111.6,
+      "name": "mongo-source",
+      "mem_mib": 279.3,
+      "mem_pct": 34.1,
+      "cpu_pct": 0.43
+    },
+    {
+      "t": 111.6,
+      "name": "mage-etl",
+      "mem_mib": 1198.08,
+      "mem_pct": 26.0,
+      "cpu_pct": 27.17
+    },
+    {
+      "t": 111.6,
+      "name": "pg-meta-source",
+      "mem_mib": 126.7,
+      "mem_pct": 17.67,
+      "cpu_pct": 0.03
+    },
+    {
+      "t": 111.6,
+      "name": "mssql-source",
+      "mem_mib": 902.9,
+      "mem_pct": 44.09,
+      "cpu_pct": 1.49
+    },
+    {
+      "t": 113.6,
+      "name": "mongo-source",
+      "mem_mib": 427.3,
+      "mem_pct": 52.16,
+      "cpu_pct": 29.36
+    },
+    {
+      "t": 113.6,
+      "name": "mage-etl",
+      "mem_mib": 1199.1,
+      "mem_pct": 26.03,
+      "cpu_pct": 25.76
+    },
+    {
+      "t": 113.6,
+      "name": "pg-meta-source",
+      "mem_mib": 126.5,
+      "mem_pct": 17.65,
+      "cpu_pct": 0.02
+    },
+    {
+      "t": 113.6,
+      "name": "mssql-source",
+      "mem_mib": 902.9,
+      "mem_pct": 44.09,
+      "cpu_pct": 1.5
+    },
+    {
+      "t": 115.6,
+      "name": "mongo-source",
+      "mem_mib": 279.0,
+      "mem_pct": 34.06,
+      "cpu_pct": 0.43
+    },
+    {
+      "t": 115.6,
+      "name": "mage-etl",
+      "mem_mib": 1201.15,
+      "mem_pct": 26.06,
+      "cpu_pct": 28.82
+    },
+    {
+      "t": 115.6,
+      "name": "pg-meta-source",
+      "mem_mib": 126.2,
+      "mem_pct": 17.61,
+      "cpu_pct": 5.95
+    },
+    {
+      "t": 115.6,
+      "name": "mssql-source",
+      "mem_mib": 902.9,
+      "mem_pct": 44.09,
+      "cpu_pct": 1.51
+    },
+    {
+      "t": 117.6,
+      "name": "mongo-source",
+      "mem_mib": 279.0,
+      "mem_pct": 34.06,
+      "cpu_pct": 0.51
+    },
+    {
+      "t": 117.6,
+      "name": "mage-etl",
+      "mem_mib": 1202.18,
+      "mem_pct": 26.08,
+      "cpu_pct": 26.0
+    },
+    {
+      "t": 117.6,
+      "name": "pg-meta-source",
+      "mem_mib": 125.6,
+      "mem_pct": 17.52,
+      "cpu_pct": 0.01
+    },
+    {
+      "t": 117.6,
+      "name": "mssql-source",
+      "mem_mib": 903.1,
+      "mem_pct": 44.1,
+      "cpu_pct": 5.88
+    },
+    {
+      "t": 119.7,
+      "name": "mongo-source",
+      "mem_mib": 278.9,
+      "mem_pct": 34.05,
+      "cpu_pct": 1.08
+    },
+    {
+      "t": 119.7,
+      "name": "mage-etl",
+      "mem_mib": 1202.18,
+      "mem_pct": 26.09,
+      "cpu_pct": 27.37
+    },
+    {
+      "t": 119.7,
+      "name": "pg-meta-source",
+      "mem_mib": 125.6,
+      "mem_pct": 17.52,
+      "cpu_pct": 0.02
+    },
+    {
+      "t": 119.7,
+      "name": "mssql-source",
+      "mem_mib": 903.0,
+      "mem_pct": 44.09,
+      "cpu_pct": 1.5
+    },
+    {
+      "t": 121.7,
+      "name": "mongo-source",
+      "mem_mib": 278.9,
+      "mem_pct": 34.05,
+      "cpu_pct": 0.74
+    },
+    {
+      "t": 121.7,
+      "name": "mage-etl",
+      "mem_mib": 1408.0,
+      "mem_pct": 30.55,
+      "cpu_pct": 218.81
+    },
+    {
+      "t": 121.7,
+      "name": "pg-meta-source",
+      "mem_mib": 127.4,
+      "mem_pct": 17.77,
+      "cpu_pct": 0.56
+    },
+    {
+      "t": 121.7,
+      "name": "mssql-source",
+      "mem_mib": 903.2,
+      "mem_pct": 44.1,
+      "cpu_pct": 1.65
+    },
+    {
+      "t": 123.7,
+      "name": "mongo-source",
+      "mem_mib": 278.9,
+      "mem_pct": 34.05,
+      "cpu_pct": 0.64
+    },
+    {
+      "t": 123.7,
+      "name": "mage-etl",
+      "mem_mib": 1396.74,
+      "mem_pct": 30.32,
+      "cpu_pct": 182.99
+    },
+    {
+      "t": 123.7,
+      "name": "pg-meta-source",
+      "mem_mib": 128.2,
+      "mem_pct": 17.88,
+      "cpu_pct": 0.53
+    },
+    {
+      "t": 123.7,
+      "name": "mssql-source",
+      "mem_mib": 902.9,
+      "mem_pct": 44.09,
+      "cpu_pct": 1.63
+    },
+    {
+      "t": 125.7,
+      "name": "mongo-source",
+      "mem_mib": 279.2,
+      "mem_pct": 34.08,
+      "cpu_pct": 0.64
+    },
+    {
+      "t": 125.7,
+      "name": "mage-etl",
+      "mem_mib": 1459.2,
+      "mem_pct": 31.67,
+      "cpu_pct": 108.14
+    },
+    {
+      "t": 125.7,
+      "name": "pg-meta-source",
+      "mem_mib": 133.0,
+      "mem_pct": 18.55,
+      "cpu_pct": 5.83
+    },
+    {
+      "t": 125.7,
+      "name": "mssql-source",
+      "mem_mib": 902.8,
+      "mem_pct": 44.08,
+      "cpu_pct": 1.74
+    },
+    {
+      "t": 127.8,
+      "name": "mongo-source",
+      "mem_mib": 279.1,
+      "mem_pct": 34.07,
+      "cpu_pct": 0.56
+    },
+    {
+      "t": 127.8,
+      "name": "mage-etl",
+      "mem_mib": 1740.8,
+      "mem_pct": 37.77,
+      "cpu_pct": 193.62
+    },
+    {
+      "t": 127.8,
+      "name": "pg-meta-source",
+      "mem_mib": 130.4,
+      "mem_pct": 18.19,
+      "cpu_pct": 0.64
+    },
+    {
+      "t": 127.8,
+      "name": "mssql-source",
+      "mem_mib": 903.1,
+      "mem_pct": 44.1,
+      "cpu_pct": 7.67
+    },
+    {
+      "t": 129.8,
+      "name": "mongo-source",
+      "mem_mib": 279.1,
+      "mem_pct": 34.07,
+      "cpu_pct": 0.78
+    },
+    {
+      "t": 129.8,
+      "name": "mage-etl",
+      "mem_mib": 1777.66,
+      "mem_pct": 38.57,
+      "cpu_pct": 107.55
+    },
+    {
+      "t": 129.8,
+      "name": "pg-meta-source",
+      "mem_mib": 129.0,
+      "mem_pct": 18.0,
+      "cpu_pct": 0.02
+    },
+    {
+      "t": 129.8,
+      "name": "mssql-source",
+      "mem_mib": 903.4,
+      "mem_pct": 44.11,
+      "cpu_pct": 1.59
+    },
+    {
+      "t": 131.8,
+      "name": "mongo-source",
+      "mem_mib": 279.1,
+      "mem_pct": 34.07,
+      "cpu_pct": 0.41
+    },
+    {
+      "t": 131.8,
+      "name": "mage-etl",
+      "mem_mib": 1308.67,
+      "mem_pct": 28.39,
+      "cpu_pct": 27.79
+    },
+    {
+      "t": 131.8,
+      "name": "pg-meta-source",
+      "mem_mib": 127.6,
+      "mem_pct": 17.8,
+      "cpu_pct": 0.02
+    },
+    {
+      "t": 131.8,
+      "name": "mssql-source",
+      "mem_mib": 903.4,
+      "mem_pct": 44.11,
+      "cpu_pct": 1.56
+    },
+    {
+      "t": 133.8,
+      "name": "mongo-source",
+      "mem_mib": 279.1,
+      "mem_pct": 34.07,
+      "cpu_pct": 0.41
+    },
+    {
+      "t": 133.8,
+      "name": "mage-etl",
+      "mem_mib": 1309.7,
+      "mem_pct": 28.42,
+      "cpu_pct": 27.66
+    },
+    {
+      "t": 133.8,
+      "name": "pg-meta-source",
+      "mem_mib": 127.4,
+      "mem_pct": 17.77,
+      "cpu_pct": 0.02
+    },
+    {
+      "t": 133.8,
+      "name": "mssql-source",
+      "mem_mib": 903.8,
+      "mem_pct": 44.13,
+      "cpu_pct": 1.62
+    },
+    {
+      "t": 135.8,
+      "name": "mongo-source",
+      "mem_mib": 279.1,
+      "mem_pct": 34.07,
+      "cpu_pct": 18.32
+    },
+    {
+      "t": 135.8,
+      "name": "mage-etl",
+      "mem_mib": 1310.72,
+      "mem_pct": 28.44,
+      "cpu_pct": 29.23
+    },
+    {
+      "t": 135.8,
+      "name": "pg-meta-source",
+      "mem_mib": 134.1,
+      "mem_pct": 18.71,
+      "cpu_pct": 6.13
+    },
+    {
+      "t": 135.8,
+      "name": "mssql-source",
+      "mem_mib": 903.7,
+      "mem_pct": 44.13,
+      "cpu_pct": 1.55
+    },
+    {
+      "t": 137.9,
+      "name": "mongo-source",
+      "mem_mib": 279.0,
+      "mem_pct": 34.06,
+      "cpu_pct": 0.51
+    },
+    {
+      "t": 137.9,
+      "name": "mage-etl",
+      "mem_mib": 1313.79,
+      "mem_pct": 28.51,
+      "cpu_pct": 37.82
+    },
+    {
+      "t": 137.9,
+      "name": "pg-meta-source",
+      "mem_mib": 127.4,
+      "mem_pct": 17.77,
+      "cpu_pct": 0.02
+    },
+    {
+      "t": 137.9,
+      "name": "mssql-source",
+      "mem_mib": 903.0,
+      "mem_pct": 44.09,
+      "cpu_pct": 6.42
+    },
+    {
+      "t": 139.9,
+      "name": "mongo-source",
+      "mem_mib": 279.0,
+      "mem_pct": 34.06,
+      "cpu_pct": 1.02
+    },
+    {
+      "t": 139.9,
+      "name": "mage-etl",
+      "mem_mib": 1314.82,
+      "mem_pct": 28.54,
+      "cpu_pct": 27.52
+    },
+    {
+      "t": 139.9,
+      "name": "pg-meta-source",
+      "mem_mib": 127.4,
+      "mem_pct": 17.77,
+      "cpu_pct": 0.02
+    },
+    {
+      "t": 139.9,
+      "name": "mssql-source",
+      "mem_mib": 903.5,
+      "mem_pct": 44.12,
+      "cpu_pct": 1.59
+    },
+    {
+      "t": 141.9,
+      "name": "mongo-source",
+      "mem_mib": 279.0,
+      "mem_pct": 34.06,
+      "cpu_pct": 0.84
+    },
+    {
+      "t": 141.9,
+      "name": "mage-etl",
+      "mem_mib": 1315.84,
+      "mem_pct": 28.56,
+      "cpu_pct": 27.3
+    },
+    {
+      "t": 141.9,
+      "name": "pg-meta-source",
+      "mem_mib": 127.3,
+      "mem_pct": 17.76,
+      "cpu_pct": 1.72
+    },
+    {
+      "t": 141.9,
+      "name": "mssql-source",
+      "mem_mib": 903.3,
+      "mem_pct": 44.11,
+      "cpu_pct": 1.45
+    },
+    {
+      "t": 143.9,
+      "name": "mongo-source",
+      "mem_mib": 279.0,
+      "mem_pct": 34.06,
+      "cpu_pct": 0.7
+    },
+    {
+      "t": 143.9,
+      "name": "mage-etl",
+      "mem_mib": 1317.89,
+      "mem_pct": 28.61,
+      "cpu_pct": 27.93
+    },
+    {
+      "t": 143.9,
+      "name": "pg-meta-source",
+      "mem_mib": 127.2,
+      "mem_pct": 17.75,
+      "cpu_pct": 0.03
+    },
+    {
+      "t": 143.9,
+      "name": "mssql-source",
+      "mem_mib": 903.3,
+      "mem_pct": 44.11,
+      "cpu_pct": 1.38
+    },
+    {
+      "t": 145.9,
+      "name": "mongo-source",
+      "mem_mib": 279.5,
+      "mem_pct": 34.12,
+      "cpu_pct": 55.77
+    },
+    {
+      "t": 145.9,
+      "name": "mage-etl",
+      "mem_mib": 1319.94,
+      "mem_pct": 28.64,
+      "cpu_pct": 27.43
+    },
+    {
+      "t": 145.9,
+      "name": "pg-meta-source",
+      "mem_mib": 132.0,
+      "mem_pct": 18.42,
+      "cpu_pct": 2.82
+    },
+    {
+      "t": 145.9,
+      "name": "mssql-source",
+      "mem_mib": 903.3,
+      "mem_pct": 44.11,
+      "cpu_pct": 1.43
+    },
+    {
+      "t": 148.0,
+      "name": "mongo-source",
+      "mem_mib": 279.3,
+      "mem_pct": 34.1,
+      "cpu_pct": 0.65
+    },
+    {
+      "t": 148.0,
+      "name": "mage-etl",
+      "mem_mib": 1321.98,
+      "mem_pct": 28.68,
+      "cpu_pct": 27.18
+    },
+    {
+      "t": 148.0,
+      "name": "pg-meta-source",
+      "mem_mib": 127.1,
+      "mem_pct": 17.73,
+      "cpu_pct": 0.02
+    },
+    {
+      "t": 148.0,
+      "name": "mssql-source",
+      "mem_mib": 903.3,
+      "mem_pct": 44.11,
+      "cpu_pct": 6.72
+    },
+    {
+      "t": 150.0,
+      "name": "mongo-source",
+      "mem_mib": 279.5,
+      "mem_pct": 34.12,
+      "cpu_pct": 0.89
+    },
+    {
+      "t": 150.0,
+      "name": "mage-etl",
+      "mem_mib": 1387.52,
+      "mem_pct": 30.12,
+      "cpu_pct": 192.89
+    },
+    {
+      "t": 150.0,
+      "name": "pg-meta-source",
+      "mem_mib": 127.1,
+      "mem_pct": 17.73,
+      "cpu_pct": 0.03
+    },
+    {
+      "t": 150.0,
+      "name": "mssql-source",
+      "mem_mib": 903.1,
+      "mem_pct": 44.1,
+      "cpu_pct": 1.58
+    },
+    {
+      "t": 152.0,
+      "name": "mongo-source",
+      "mem_mib": 279.3,
+      "mem_pct": 34.09,
+      "cpu_pct": 0.48
+    },
+    {
+      "t": 152.0,
+      "name": "mage-etl",
+      "mem_mib": 1470.46,
+      "mem_pct": 31.91,
+      "cpu_pct": 166.65
+    },
+    {
+      "t": 152.0,
+      "name": "pg-meta-source",
+      "mem_mib": 127.2,
+      "mem_pct": 17.75,
+      "cpu_pct": 7.58
+    },
+    {
+      "t": 152.0,
+      "name": "mssql-source",
+      "mem_mib": 903.1,
+      "mem_pct": 44.1,
+      "cpu_pct": 1.62
+    },
+    {
+      "t": 154.0,
+      "name": "mongo-source",
+      "mem_mib": 279.3,
+      "mem_pct": 34.09,
+      "cpu_pct": 0.51
+    },
+    {
+      "t": 154.0,
+      "name": "mage-etl",
+      "mem_mib": 1568.77,
+      "mem_pct": 34.04,
+      "cpu_pct": 107.46
+    },
+    {
+      "t": 154.0,
+      "name": "pg-meta-source",
+      "mem_mib": 128.8,
+      "mem_pct": 17.97,
+      "cpu_pct": 0.19
+    },
+    {
+      "t": 154.0,
+      "name": "mssql-source",
+      "mem_mib": 903.1,
+      "mem_pct": 44.1,
+      "cpu_pct": 1.75
+    },
+    {
+      "t": 156.0,
+      "name": "mongo-source",
+      "mem_mib": 436.7,
+      "mem_pct": 53.31,
+      "cpu_pct": 45.45
+    },
+    {
+      "t": 156.0,
+      "name": "mage-etl",
+      "mem_mib": 1696.77,
+      "mem_pct": 36.83,
+      "cpu_pct": 110.31
+    },
+    {
+      "t": 156.0,
+      "name": "pg-meta-source",
+      "mem_mib": 128.5,
+      "mem_pct": 17.92,
+      "cpu_pct": 0.14
+    },
+    {
+      "t": 156.0,
+      "name": "mssql-source",
+      "mem_mib": 903.0,
+      "mem_pct": 44.09,
+      "cpu_pct": 1.81
+    },
+    {
+      "t": 158.1,
+      "name": "mongo-source",
+      "mem_mib": 279.5,
+      "mem_pct": 34.11,
+      "cpu_pct": 0.41
+    },
+    {
+      "t": 158.1,
+      "name": "mage-etl",
+      "mem_mib": 1898.5,
+      "mem_pct": 41.2,
+      "cpu_pct": 107.35
+    },
+    {
+      "t": 158.1,
+      "name": "pg-meta-source",
+      "mem_mib": 128.6,
+      "mem_pct": 17.94,
+      "cpu_pct": 0.15
+    },
+    {
+      "t": 158.1,
+      "name": "mssql-source",
+      "mem_mib": 903.3,
+      "mem_pct": 44.11,
+      "cpu_pct": 7.73
+    },
+    {
+      "t": 160.1,
+      "name": "mongo-source",
+      "mem_mib": 279.4,
+      "mem_pct": 34.11,
+      "cpu_pct": 0.92
+    },
+    {
+      "t": 160.1,
+      "name": "mage-etl",
+      "mem_mib": 1425.41,
+      "mem_pct": 30.94,
+      "cpu_pct": 28.35
+    },
+    {
+      "t": 160.1,
+      "name": "pg-meta-source",
+      "mem_mib": 127.2,
+      "mem_pct": 17.74,
+      "cpu_pct": 0.19
+    },
+    {
+      "t": 160.1,
+      "name": "mssql-source",
+      "mem_mib": 903.1,
+      "mem_pct": 44.1,
+      "cpu_pct": 1.62
+    },
+    {
+      "t": 162.1,
+      "name": "mongo-source",
+      "mem_mib": 279.4,
+      "mem_pct": 34.11,
+      "cpu_pct": 0.7
+    },
+    {
+      "t": 162.1,
+      "name": "mage-etl",
+      "mem_mib": 1428.48,
+      "mem_pct": 30.99,
+      "cpu_pct": 28.55
+    },
+    {
+      "t": 162.1,
+      "name": "pg-meta-source",
+      "mem_mib": 126.9,
+      "mem_pct": 17.71,
+      "cpu_pct": 4.98
+    },
+    {
+      "t": 162.1,
+      "name": "mssql-source",
+      "mem_mib": 903.2,
+      "mem_pct": 44.1,
+      "cpu_pct": 1.69
+    },
+    {
+      "t": 164.1,
+      "name": "mongo-source",
+      "mem_mib": 279.4,
+      "mem_pct": 34.11,
+      "cpu_pct": 0.75
+    },
+    {
+      "t": 164.1,
+      "name": "mage-etl",
+      "mem_mib": 1429.5,
+      "mem_pct": 31.03,
+      "cpu_pct": 28.84
+    },
+    {
+      "t": 164.1,
+      "name": "pg-meta-source",
+      "mem_mib": 126.8,
+      "mem_pct": 17.69,
+      "cpu_pct": 0.02
+    },
+    {
+      "t": 164.1,
+      "name": "mssql-source",
+      "mem_mib": 903.2,
+      "mem_pct": 44.1,
+      "cpu_pct": 1.48
+    },
+    {
+      "t": 166.1,
+      "name": "mongo-source",
+      "mem_mib": 279.4,
+      "mem_pct": 34.11,
+      "cpu_pct": 0.61
+    },
+    {
+      "t": 166.1,
+      "name": "mage-etl",
+      "mem_mib": 1432.58,
+      "mem_pct": 31.09,
+      "cpu_pct": 28.06
+    },
+    {
+      "t": 166.1,
+      "name": "pg-meta-source",
+      "mem_mib": 126.8,
+      "mem_pct": 17.68,
+      "cpu_pct": 0.05
+    },
+    {
+      "t": 166.1,
+      "name": "mssql-source",
+      "mem_mib": 903.1,
+      "mem_pct": 44.1,
+      "cpu_pct": 1.44
+    },
+    {
+      "t": 168.2,
+      "name": "mongo-source",
+      "mem_mib": 279.8,
+      "mem_pct": 34.16,
+      "cpu_pct": 0.6
+    },
+    {
+      "t": 168.2,
+      "name": "mage-etl",
+      "mem_mib": 1434.62,
+      "mem_pct": 31.14,
+      "cpu_pct": 36.85
+    },
+    {
+      "t": 168.2,
+      "name": "pg-meta-source",
+      "mem_mib": 126.9,
+      "mem_pct": 17.7,
+      "cpu_pct": 0.02
+    },
+    {
+      "t": 168.2,
+      "name": "mssql-source",
+      "mem_mib": 903.6,
+      "mem_pct": 44.12,
+      "cpu_pct": 2.84
+    },
+    {
+      "t": 170.2,
+      "name": "mongo-source",
+      "mem_mib": 279.8,
+      "mem_pct": 34.15,
+      "cpu_pct": 1.26
+    },
+    {
+      "t": 170.2,
+      "name": "mage-etl",
+      "mem_mib": 1436.67,
+      "mem_pct": 31.18,
+      "cpu_pct": 27.24
+    },
+    {
+      "t": 170.2,
+      "name": "pg-meta-source",
+      "mem_mib": 126.9,
+      "mem_pct": 17.7,
+      "cpu_pct": 0.02
+    },
+    {
+      "t": 170.2,
+      "name": "mssql-source",
+      "mem_mib": 903.5,
+      "mem_pct": 44.12,
+      "cpu_pct": 1.47
+    },
+    {
+      "t": 172.2,
+      "name": "mongo-source",
+      "mem_mib": 279.8,
+      "mem_pct": 34.15,
+      "cpu_pct": 0.56
+    },
+    {
+      "t": 172.2,
+      "name": "mage-etl",
+      "mem_mib": 1437.7,
+      "mem_pct": 31.21,
+      "cpu_pct": 26.75
+    },
+    {
+      "t": 172.2,
+      "name": "pg-meta-source",
+      "mem_mib": 127.4,
+      "mem_pct": 17.77,
+      "cpu_pct": 5.16
+    },
+    {
+      "t": 172.2,
+      "name": "mssql-source",
+      "mem_mib": 903.3,
+      "mem_pct": 44.1,
+      "cpu_pct": 1.66
+    },
+    {
+      "t": 174.2,
+      "name": "mongo-source",
+      "mem_mib": 279.8,
+      "mem_pct": 34.15,
+      "cpu_pct": 0.44
+    },
+    {
+      "t": 174.2,
+      "name": "mage-etl",
+      "mem_mib": 1439.74,
+      "mem_pct": 31.24,
+      "cpu_pct": 26.65
+    },
+    {
+      "t": 174.2,
+      "name": "pg-meta-source",
+      "mem_mib": 127.3,
+      "mem_pct": 17.75,
+      "cpu_pct": 0.02
+    },
+    {
+      "t": 174.2,
+      "name": "mssql-source",
+      "mem_mib": 903.3,
+      "mem_pct": 44.1,
+      "cpu_pct": 1.53
+    },
+    {
+      "t": 176.3,
+      "name": "mongo-source",
+      "mem_mib": 279.8,
+      "mem_pct": 34.15,
+      "cpu_pct": 0.37
+    },
+    {
+      "t": 176.3,
+      "name": "mage-etl",
+      "mem_mib": 1440.77,
+      "mem_pct": 31.26,
+      "cpu_pct": 26.72
+    },
+    {
+      "t": 176.3,
+      "name": "pg-meta-source",
+      "mem_mib": 127.0,
+      "mem_pct": 17.72,
+      "cpu_pct": 0.02
+    },
+    {
+      "t": 176.3,
+      "name": "mssql-source",
+      "mem_mib": 903.8,
+      "mem_pct": 44.13,
+      "cpu_pct": 1.87
+    },
+    {
+      "t": 178.3,
+      "name": "mongo-source",
+      "mem_mib": 279.9,
+      "mem_pct": 34.16,
+      "cpu_pct": 14.7
+    },
+    {
+      "t": 178.3,
+      "name": "mage-etl",
+      "mem_mib": 1479.68,
+      "mem_pct": 32.11,
+      "cpu_pct": 126.01
+    },
+    {
+      "t": 178.3,
+      "name": "pg-meta-source",
+      "mem_mib": 127.3,
+      "mem_pct": 17.76,
+      "cpu_pct": 0.0
+    },
+    {
+      "t": 178.3,
+      "name": "mssql-source",
+      "mem_mib": 903.5,
+      "mem_pct": 44.11,
+      "cpu_pct": 1.59
+    },
+    {
+      "t": 180.3,
+      "name": "mongo-source",
+      "mem_mib": 280.1,
+      "mem_pct": 34.19,
+      "cpu_pct": 0.8
+    },
+    {
+      "t": 180.3,
+      "name": "mage-etl",
+      "mem_mib": 1577.98,
+      "mem_pct": 34.24,
+      "cpu_pct": 161.76
+    },
+    {
+      "t": 180.3,
+      "name": "pg-meta-source",
+      "mem_mib": 127.4,
+      "mem_pct": 17.77,
+      "cpu_pct": 2.9
+    },
+    {
+      "t": 180.3,
+      "name": "mssql-source",
+      "mem_mib": 903.7,
+      "mem_pct": 44.13,
+      "cpu_pct": 1.7
+    },
+    {
+      "t": 182.3,
+      "name": "mongo-source",
+      "mem_mib": 280.1,
+      "mem_pct": 34.19,
+      "cpu_pct": 0.65
+    },
+    {
+      "t": 182.3,
+      "name": "mage-etl",
+      "mem_mib": 1686.53,
+      "mem_pct": 36.6,
+      "cpu_pct": 107.36
+    },
+    {
+      "t": 182.3,
+      "name": "pg-meta-source",
+      "mem_mib": 128.6,
+      "mem_pct": 17.95,
+      "cpu_pct": 5.2
+    },
+    {
+      "t": 182.3,
+      "name": "mssql-source",
+      "mem_mib": 903.7,
+      "mem_pct": 44.13,
+      "cpu_pct": 1.89
+    },
+    {
+      "t": 184.3,
+      "name": "mongo-source",
+      "mem_mib": 280.1,
+      "mem_pct": 34.19,
+      "cpu_pct": 0.78
+    },
+    {
+      "t": 184.3,
+      "name": "mage-etl",
+      "mem_mib": 1759.23,
+      "mem_pct": 38.17,
+      "cpu_pct": 75.65
+    },
+    {
+      "t": 184.3,
+      "name": "pg-meta-source",
+      "mem_mib": 128.6,
+      "mem_pct": 17.93,
+      "cpu_pct": 0.0
+    },
+    {
+      "t": 184.3,
+      "name": "mssql-source",
+      "mem_mib": 903.7,
+      "mem_pct": 44.13,
+      "cpu_pct": 1.8
+    },
+    {
+      "t": 186.4,
+      "name": "mongo-source",
+      "mem_mib": 280.1,
+      "mem_pct": 34.19,
+      "cpu_pct": 0.62
+    },
+    {
+      "t": 186.4,
+      "name": "mage-etl",
+      "mem_mib": 2018.3,
+      "mem_pct": 43.79,
+      "cpu_pct": 108.12
+    },
+    {
+      "t": 186.4,
+      "name": "pg-meta-source",
+      "mem_mib": 128.9,
+      "mem_pct": 17.98,
+      "cpu_pct": 0.95
+    },
+    {
+      "t": 186.4,
+      "name": "mssql-source",
+      "mem_mib": 903.6,
+      "mem_pct": 44.12,
+      "cpu_pct": 1.74
+    },
+    {
+      "t": 188.4,
+      "name": "mongo-source",
+      "mem_mib": 279.3,
+      "mem_pct": 34.1,
+      "cpu_pct": 55.65
+    },
+    {
+      "t": 188.4,
+      "name": "mage-etl",
+      "mem_mib": 1546.24,
+      "mem_pct": 33.55,
+      "cpu_pct": 40.92
+    },
+    {
+      "t": 188.4,
+      "name": "pg-meta-source",
+      "mem_mib": 127.0,
+      "mem_pct": 17.72,
+      "cpu_pct": 1.85
+    },
+    {
+      "t": 188.4,
+      "name": "mssql-source",
+      "mem_mib": 904.0,
+      "mem_pct": 44.14,
+      "cpu_pct": 1.5
+    },
+    {
+      "t": 190.4,
+      "name": "mongo-source",
+      "mem_mib": 279.1,
+      "mem_pct": 34.07,
+      "cpu_pct": 0.67
+    },
+    {
+      "t": 190.4,
+      "name": "mage-etl",
+      "mem_mib": 1547.26,
+      "mem_pct": 33.58,
+      "cpu_pct": 27.94
+    },
+    {
+      "t": 190.4,
+      "name": "pg-meta-source",
+      "mem_mib": 127.0,
+      "mem_pct": 17.72,
+      "cpu_pct": 0.03
+    },
+    {
+      "t": 190.4,
+      "name": "mssql-source",
+      "mem_mib": 903.9,
+      "mem_pct": 44.13,
+      "cpu_pct": 1.59
+    },
+    {
+      "t": 192.4,
+      "name": "mongo-source",
+      "mem_mib": 279.0,
+      "mem_pct": 34.06,
+      "cpu_pct": 0.66
+    },
+    {
+      "t": 192.4,
+      "name": "mage-etl",
+      "mem_mib": 1549.31,
+      "mem_pct": 33.63,
+      "cpu_pct": 28.83
+    },
+    {
+      "t": 192.4,
+      "name": "pg-meta-source",
+      "mem_mib": 127.1,
+      "mem_pct": 17.73,
+      "cpu_pct": 5.44
+    },
+    {
+      "t": 192.4,
+      "name": "mssql-source",
+      "mem_mib": 904.1,
+      "mem_pct": 44.15,
+      "cpu_pct": 1.78
+    },
+    {
+      "t": 194.4,
+      "name": "mongo-source",
+      "mem_mib": 279.2,
+      "mem_pct": 34.09,
+      "cpu_pct": 0.65
+    },
+    {
+      "t": 194.4,
+      "name": "mage-etl",
+      "mem_mib": 1552.38,
+      "mem_pct": 33.7,
+      "cpu_pct": 29.48
+    },
+    {
+      "t": 194.4,
+      "name": "pg-meta-source",
+      "mem_mib": 127.0,
+      "mem_pct": 17.72,
+      "cpu_pct": 0.01
+    },
+    {
+      "t": 194.4,
+      "name": "mssql-source",
+      "mem_mib": 904.0,
+      "mem_pct": 44.14,
+      "cpu_pct": 1.57
+    },
+    {
+      "t": 196.5,
+      "name": "mongo-source",
+      "mem_mib": 279.2,
+      "mem_pct": 34.09,
+      "cpu_pct": 0.4
+    },
+    {
+      "t": 196.5,
+      "name": "mage-etl",
+      "mem_mib": 1554.43,
+      "mem_pct": 33.73,
+      "cpu_pct": 27.82
+    },
+    {
+      "t": 196.5,
+      "name": "pg-meta-source",
+      "mem_mib": 127.1,
+      "mem_pct": 17.73,
+      "cpu_pct": 0.01
+    },
+    {
+      "t": 196.5,
+      "name": "mssql-source",
+      "mem_mib": 903.9,
+      "mem_pct": 44.13,
+      "cpu_pct": 1.68
+    },
+    {
+      "t": 198.5,
+      "name": "mongo-source",
+      "mem_mib": 446.8,
+      "mem_pct": 54.54,
+      "cpu_pct": 51.74
+    },
+    {
+      "t": 198.5,
+      "name": "mage-etl",
+      "mem_mib": 1556.48,
+      "mem_pct": 33.78,
+      "cpu_pct": 34.85
+    },
+    {
+      "t": 198.5,
+      "name": "pg-meta-source",
+      "mem_mib": 127.1,
+      "mem_pct": 17.73,
+      "cpu_pct": 0.0
+    },
+    {
+      "t": 198.5,
+      "name": "mssql-source",
+      "mem_mib": 903.5,
+      "mem_pct": 44.12,
+      "cpu_pct": 1.34
+    },
+    {
+      "t": 200.5,
+      "name": "mongo-source",
+      "mem_mib": 279.7,
+      "mem_pct": 34.15,
+      "cpu_pct": 0.44
+    },
+    {
+      "t": 200.5,
+      "name": "mage-etl",
+      "mem_mib": 1557.5,
+      "mem_pct": 33.81,
+      "cpu_pct": 27.0
+    },
+    {
+      "t": 200.5,
+      "name": "pg-meta-source",
+      "mem_mib": 127.1,
+      "mem_pct": 17.73,
+      "cpu_pct": 0.0
+    },
+    {
+      "t": 200.5,
+      "name": "mssql-source",
+      "mem_mib": 903.5,
+      "mem_pct": 44.12,
+      "cpu_pct": 1.56
+    },
+    {
+      "t": 202.5,
+      "name": "mongo-source",
+      "mem_mib": 279.8,
+      "mem_pct": 34.15,
+      "cpu_pct": 0.43
+    },
+    {
+      "t": 202.5,
+      "name": "mage-etl",
+      "mem_mib": 1559.55,
+      "mem_pct": 33.85,
+      "cpu_pct": 26.7
+    },
+    {
+      "t": 202.5,
+      "name": "pg-meta-source",
+      "mem_mib": 126.9,
+      "mem_pct": 17.7,
+      "cpu_pct": 5.05
+    },
+    {
+      "t": 202.5,
+      "name": "mssql-source",
+      "mem_mib": 903.3,
+      "mem_pct": 44.11,
+      "cpu_pct": 1.81
+    },
+    {
+      "t": 204.5,
+      "name": "mongo-source",
+      "mem_mib": 279.8,
+      "mem_pct": 34.15,
+      "cpu_pct": 0.68
+    },
+    {
+      "t": 204.5,
+      "name": "mage-etl",
+      "mem_mib": 1561.6,
+      "mem_pct": 33.88,
+      "cpu_pct": 27.32
+    },
+    {
+      "t": 204.5,
+      "name": "pg-meta-source",
+      "mem_mib": 126.7,
+      "mem_pct": 17.67,
+      "cpu_pct": 0.0
+    },
+    {
+      "t": 204.5,
+      "name": "mssql-source",
+      "mem_mib": 903.3,
+      "mem_pct": 44.11,
+      "cpu_pct": 1.43
+    },
+    {
+      "t": 206.6,
+      "name": "mongo-source",
+      "mem_mib": 279.7,
+      "mem_pct": 34.15,
+      "cpu_pct": 0.68
+    },
+    {
+      "t": 206.6,
+      "name": "mage-etl",
+      "mem_mib": 1591.3,
+      "mem_pct": 34.54,
+      "cpu_pct": 88.93
+    },
+    {
+      "t": 206.6,
+      "name": "pg-meta-source",
+      "mem_mib": 126.7,
+      "mem_pct": 17.67,
+      "cpu_pct": 0.04
+    },
+    {
+      "t": 206.6,
+      "name": "mssql-source",
+      "mem_mib": 903.3,
+      "mem_pct": 44.11,
+      "cpu_pct": 1.59
+    },
+    {
+      "t": 208.6,
+      "name": "mongo-source",
+      "mem_mib": 316.3,
+      "mem_pct": 38.61,
+      "cpu_pct": 6.32
+    },
+    {
+      "t": 208.6,
+      "name": "mage-etl",
+      "mem_mib": 1901.57,
+      "mem_pct": 41.27,
+      "cpu_pct": 232.08
+    },
+    {
+      "t": 208.6,
+      "name": "pg-meta-source",
+      "mem_mib": 128.7,
+      "mem_pct": 17.95,
+      "cpu_pct": 0.75
+    },
+    {
+      "t": 208.6,
+      "name": "mssql-source",
+      "mem_mib": 903.6,
+      "mem_pct": 44.12,
+      "cpu_pct": 6.27
+    },
+    {
+      "t": 210.6,
+      "name": "mongo-source",
+      "mem_mib": 279.8,
+      "mem_pct": 34.15,
+      "cpu_pct": 0.59
+    },
+    {
+      "t": 210.6,
+      "name": "mage-etl",
+      "mem_mib": 1794.05,
+      "mem_pct": 38.93,
+      "cpu_pct": 153.86
+    },
+    {
+      "t": 210.6,
+      "name": "pg-meta-source",
+      "mem_mib": 128.3,
+      "mem_pct": 17.91,
+      "cpu_pct": 0.74
+    },
+    {
+      "t": 210.6,
+      "name": "mssql-source",
+      "mem_mib": 903.6,
+      "mem_pct": 44.12,
+      "cpu_pct": 1.59
+    },
+    {
+      "t": 212.6,
+      "name": "mongo-source",
+      "mem_mib": 279.5,
+      "mem_pct": 34.12,
+      "cpu_pct": 0.48
+    },
+    {
+      "t": 212.6,
+      "name": "mage-etl",
+      "mem_mib": 1855.49,
+      "mem_pct": 40.27,
+      "cpu_pct": 106.72
+    },
+    {
+      "t": 212.6,
+      "name": "pg-meta-source",
+      "mem_mib": 128.7,
+      "mem_pct": 17.95,
+      "cpu_pct": 4.82
+    },
+    {
+      "t": 212.6,
+      "name": "mssql-source",
+      "mem_mib": 903.6,
+      "mem_pct": 44.12,
+      "cpu_pct": 1.82
+    },
+    {
+      "t": 214.6,
+      "name": "mongo-source",
+      "mem_mib": 279.4,
+      "mem_pct": 34.11,
+      "cpu_pct": 0.53
+    },
+    {
+      "t": 214.6,
+      "name": "mage-etl",
+      "mem_mib": 2145.28,
+      "mem_pct": 46.55,
+      "cpu_pct": 193.59
+    },
+    {
+      "t": 214.6,
+      "name": "pg-meta-source",
+      "mem_mib": 128.6,
+      "mem_pct": 17.93,
+      "cpu_pct": 1.27
+    },
+    {
+      "t": 214.6,
+      "name": "mssql-source",
+      "mem_mib": 903.6,
+      "mem_pct": 44.12,
+      "cpu_pct": 6.17
+    },
+    {
+      "t": 216.7,
+      "name": "mongo-source",
+      "mem_mib": 279.4,
+      "mem_pct": 34.11,
+      "cpu_pct": 0.47
+    },
+    {
+      "t": 216.7,
+      "name": "mage-etl",
+      "mem_mib": 1665.02,
+      "mem_pct": 36.14,
+      "cpu_pct": 97.68
+    },
+    {
+      "t": 216.7,
+      "name": "pg-meta-source",
+      "mem_mib": 127.0,
+      "mem_pct": 17.72,
+      "cpu_pct": 2.07
+    },
+    {
+      "t": 216.7,
+      "name": "mssql-source",
+      "mem_mib": 903.5,
+      "mem_pct": 44.12,
+      "cpu_pct": 1.59
+    },
+    {
+      "t": 218.7,
+      "name": "mongo-source",
+      "mem_mib": 279.4,
+      "mem_pct": 34.11,
+      "cpu_pct": 0.46
+    },
+    {
+      "t": 218.7,
+      "name": "mage-etl",
+      "mem_mib": 1665.02,
+      "mem_pct": 36.14,
+      "cpu_pct": 20.77
+    },
+    {
+      "t": 218.7,
+      "name": "pg-meta-source",
+      "mem_mib": 126.5,
+      "mem_pct": 17.65,
+      "cpu_pct": 0.0
+    },
+    {
+      "t": 218.7,
+      "name": "mssql-source",
+      "mem_mib": 903.8,
+      "mem_pct": 44.13,
+      "cpu_pct": 1.5
+    },
+    {
+      "t": 220.7,
+      "name": "mongo-source",
+      "mem_mib": 279.5,
+      "mem_pct": 34.11,
+      "cpu_pct": 0.86
+    },
+    {
+      "t": 220.7,
+      "name": "mage-etl",
+      "mem_mib": 1665.02,
+      "mem_pct": 36.14,
+      "cpu_pct": 21.23
+    },
+    {
+      "t": 220.7,
+      "name": "pg-meta-source",
+      "mem_mib": 126.3,
+      "mem_pct": 17.62,
+      "cpu_pct": 0.0
+    },
+    {
+      "t": 220.7,
+      "name": "mssql-source",
+      "mem_mib": 903.4,
+      "mem_pct": 44.11,
+      "cpu_pct": 1.61
+    },
+    {
+      "t": 222.7,
+      "name": "mongo-source",
+      "mem_mib": 279.1,
+      "mem_pct": 34.07,
+      "cpu_pct": 0.44
+    },
+    {
+      "t": 222.7,
+      "name": "mage-etl",
+      "mem_mib": 1672.19,
+      "mem_pct": 36.29,
+      "cpu_pct": 23.35
+    },
+    {
+      "t": 222.7,
+      "name": "pg-meta-source",
+      "mem_mib": 127.0,
+      "mem_pct": 17.72,
+      "cpu_pct": 5.19
+    },
+    {
+      "t": 222.7,
+      "name": "mssql-source",
+      "mem_mib": 903.7,
+      "mem_pct": 44.13,
+      "cpu_pct": 1.95
+    },
+    {
+      "t": 224.7,
+      "name": "mongo-source",
+      "mem_mib": 279.1,
+      "mem_pct": 34.07,
+      "cpu_pct": 0.51
+    },
+    {
+      "t": 224.7,
+      "name": "mage-etl",
+      "mem_mib": 1674.24,
+      "mem_pct": 36.33,
+      "cpu_pct": 23.55
+    },
+    {
+      "t": 224.7,
+      "name": "pg-meta-source",
+      "mem_mib": 126.8,
+      "mem_pct": 17.7,
+      "cpu_pct": 0.0
+    },
+    {
+      "t": 224.7,
+      "name": "mssql-source",
+      "mem_mib": 903.7,
+      "mem_pct": 44.12,
+      "cpu_pct": 1.55
+    },
+    {
+      "t": 226.8,
+      "name": "mongo-source",
+      "mem_mib": 279.1,
+      "mem_pct": 34.07,
+      "cpu_pct": 0.66
+    },
+    {
+      "t": 226.8,
+      "name": "mage-etl",
+      "mem_mib": 1674.24,
+      "mem_pct": 36.33,
+      "cpu_pct": 23.59
+    },
+    {
+      "t": 226.8,
+      "name": "pg-meta-source",
+      "mem_mib": 126.8,
+      "mem_pct": 17.69,
+      "cpu_pct": 0.03
+    },
+    {
+      "t": 226.8,
+      "name": "mssql-source",
+      "mem_mib": 903.7,
+      "mem_pct": 44.12,
+      "cpu_pct": 1.44
+    },
+    {
+      "t": 228.8,
+      "name": "mongo-source",
+      "mem_mib": 279.1,
+      "mem_pct": 34.07,
+      "cpu_pct": 0.83
+    },
+    {
+      "t": 228.8,
+      "name": "mage-etl",
+      "mem_mib": 1674.24,
+      "mem_pct": 36.34,
+      "cpu_pct": 30.93
+    },
+    {
+      "t": 228.8,
+      "name": "pg-meta-source",
+      "mem_mib": 126.4,
+      "mem_pct": 17.64,
+      "cpu_pct": 0.03
+    },
+    {
+      "t": 228.8,
+      "name": "mssql-source",
+      "mem_mib": 903.5,
+      "mem_pct": 44.11,
+      "cpu_pct": 1.47
+    },
+    {
+      "t": 230.8,
+      "name": "mongo-source",
+      "mem_mib": 280.4,
+      "mem_pct": 34.23,
+      "cpu_pct": 50.7
+    },
+    {
+      "t": 230.8,
+      "name": "mage-etl",
+      "mem_mib": 1674.24,
+      "mem_pct": 36.34,
+      "cpu_pct": 20.9
+    },
+    {
+      "t": 230.8,
+      "name": "pg-meta-source",
+      "mem_mib": 126.4,
+      "mem_pct": 17.64,
+      "cpu_pct": 0.03
+    },
+    {
+      "t": 230.8,
+      "name": "mssql-source",
+      "mem_mib": 903.5,
+      "mem_pct": 44.12,
+      "cpu_pct": 1.65
+    },
+    {
+      "t": 232.8,
+      "name": "mongo-source",
+      "mem_mib": 280.2,
+      "mem_pct": 34.2,
+      "cpu_pct": 0.63
+    },
+    {
+      "t": 232.8,
+      "name": "mage-etl",
+      "mem_mib": 1674.24,
+      "mem_pct": 36.33,
+      "cpu_pct": 25.61
+    },
+    {
+      "t": 232.8,
+      "name": "pg-meta-source",
+      "mem_mib": 126.4,
+      "mem_pct": 17.64,
+      "cpu_pct": 5.32
+    },
+    {
+      "t": 232.8,
+      "name": "mssql-source",
+      "mem_mib": 903.5,
+      "mem_pct": 44.12,
+      "cpu_pct": 1.78
+    },
+    {
+      "t": 234.8,
+      "name": "mongo-source",
+      "mem_mib": 280.1,
+      "mem_pct": 34.19,
+      "cpu_pct": 0.51
+    },
+    {
+      "t": 234.8,
+      "name": "mage-etl",
+      "mem_mib": 979.7,
+      "mem_pct": 21.26,
+      "cpu_pct": 86.75
+    },
+    {
+      "t": 234.8,
+      "name": "pg-meta-source",
+      "mem_mib": 126.8,
+      "mem_pct": 17.69,
+      "cpu_pct": 2.72
+    },
+    {
+      "t": 234.8,
+      "name": "mssql-source",
+      "mem_mib": 903.5,
+      "mem_pct": 44.12,
+      "cpu_pct": 1.49
+    }
+  ]
+}

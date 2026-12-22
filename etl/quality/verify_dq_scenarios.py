@@ -254,7 +254,7 @@ def run_scenario_a(stats_out: Path) -> dict:
     )
     return {
         "scenario": "A_BASELINE_PASS",
-        "description": "真实 warehouse_hdfs（180 分区）全量质量门禁：36 条规则全部 PASS，CLI 退出码 0；Mage 闸门管道放行下游 ADS 发布",
+        "description": "真实 warehouse_hdfs（180 分区）全量质量门禁：当前规则清单全部 PASS，CLI 退出码 0；Mage 闸门管道放行下游 ADS 发布",
         "data_root": str(WAREHOUSE),
         "is_drill": False,
         "cli": gate_cli,
@@ -449,7 +449,8 @@ def main() -> int:
         },
         "acceptance": {
             "scenario_a_pass_exit_0": scenario_a["cli"]["process_exit_code"] == 0
-            and scenario_a["cli"]["decision"] == "PASS" and scenario_a["cli"]["summary"]["passed"] == 36
+            and scenario_a["cli"]["decision"] == "PASS"
+            and scenario_a["cli"]["summary"]["passed"] == scenario_a["cli"]["summary"]["evaluated_rules"]
             and scenario_a["mage_pipeline"]["downstream_released"],
             "scenario_b_block_exit_2_and_downstream_blocked": all(
                 c["cli"]["process_exit_code"] == 2 and c["cli"]["decision"] == "BLOCK" and c["downstream_ads_blocked"]
