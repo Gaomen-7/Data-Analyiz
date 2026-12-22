@@ -1,0 +1,24 @@
+created_at: '2026-12-22T21:30:00+00:00'
+description: T4 ODS → DWD/DWS/ADS 分层建模（load_ods_tables 抽取 ODS 后，由 build_dwd_tables 以 PySpark local[2] 产出 dwd_order_wide / dwd_order_quarantine / dws_seller_daily / ads_order_daily / ads_payment_daily Parquet + Hive 外部表，并写入 gov_etl_runs）
+name: ods_to_dwd_builder
+tags:
+- t4
+- dwd
+- dws
+- ads
+- spark
+type: python
+uuid: ods_to_dwd_builder
+blocks:
+- name: load_ods_tables
+  uuid: load_ods_tables
+  type: data_loader
+  upstream_blocks: []
+  downstream_blocks:
+  - build_dwd_tables
+- name: build_dwd_tables
+  uuid: build_dwd_tables
+  type: data_loader
+  upstream_blocks:
+  - load_ods_tables
+  downstream_blocks: []

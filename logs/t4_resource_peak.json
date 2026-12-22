@@ -1,0 +1,69 @@
+{
+  "generated_at": "2026-12-22T19:15:46+08:00",
+  "node": "T4",
+  "data_source_tag": "SYNTHETIC_OLIST_SCHEMA",
+  "source": "docker stats --no-stream（全量 Mage 运行期间 227 轮采样，本次 218 轮）",
+  "run": "mage run mage_project ods_to_dwd_builder --runtime-vars mode=full；wall=429.8s（ODS 块 + DWD 块 350.98s）",
+  "containers": {
+    "mongo-source": {
+      "limit": "819.2MiB",
+      "samples": 218,
+      "peak_used_gib": 0.439,
+      "peak_human": "0.439GiB / 819.2MiB",
+      "peak_mem_pct": 54.9,
+      "peak_at": "19:14:38",
+      "first_sample_gib": 0.274,
+      "median_gib": 0.276,
+      "p95_gib": 0.344
+    },
+    "mage-etl": {
+      "limit": "4.5GiB",
+      "samples": 218,
+      "peak_used_gib": 3.633,
+      "peak_human": "3.633GiB / 4.5GiB",
+      "peak_mem_pct": 80.73,
+      "peak_at": "19:15:25",
+      "first_sample_gib": 0.858,
+      "median_gib": 3.423,
+      "p95_gib": 3.62,
+      "phases": {
+        "baseline_ods_phase_gib": 0.858,
+        "dwd_block_start_gib": 1.038,
+        "parquet_write_plateau_gib": 3.423,
+        "hive_register_peak_gib": 3.633,
+        "after_spark_exit_gib": 0.744
+      },
+      "note": "docker stats MemUsage 含 cgroup 页缓存（Parquet 读写）。实测时间线：19:08:26 基线 878MiB（Mage 常驻+ODS 抽取）→ 19:09:39 1.04GiB（DWD 块启动）→ 19:10:52 2.63GiB（read_ods/build_dwd，JVM heap 上限 1536m）→ 19:11:40~19:13:42 约 3.42GiB（写 180 分区 Parquet，页缓存累积）→ 19:14:06 后 3.56~3.63GiB（Hive 外部表分区注册/收尾）→ 19:15:25 峰值 3.633GiB（80.73%）→ 19:15:37 JVM 退出后回落 762MiB。距 4.5GiB 限额余量约 0.87GiB。"
+    },
+    "pg-meta-source": {
+      "limit": "716.8MiB",
+      "samples": 218,
+      "peak_used_gib": 0.128,
+      "peak_human": "0.128GiB / 716.8MiB",
+      "peak_mem_pct": 18.26,
+      "peak_at": "19:08:40",
+      "first_sample_gib": 0.125,
+      "median_gib": 0.125,
+      "p95_gib": 0.127
+    },
+    "mssql-source": {
+      "limit": "2GiB",
+      "samples": 218,
+      "peak_used_gib": 0.879,
+      "peak_human": "0.879GiB / 2GiB",
+      "peak_mem_pct": 43.96,
+      "peak_at": "19:11:18",
+      "first_sample_gib": 0.875,
+      "median_gib": 0.874,
+      "p95_gib": 0.876
+    }
+  },
+  "spark_runtime_limits": {
+    "master": "local[2]",
+    "driver_memory": "1536m",
+    "driver_maxResultSize": "512m",
+    "shuffle_partitions": 8,
+    "adaptive_enabled": true,
+    "partitionOverwriteMode": "dynamic"
+  }
+}

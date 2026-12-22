@@ -1,0 +1,10 @@
+pyspark==3.5.3
+# 运行前置：mage-etl 容器内需 Java 17（T4 实装 openjdk-17-jre-headless，pyspark 3.5.3 自带 py4j 0.10.9.7）
+# Docker 内安装命令（T4 已在现有 mage-etl 容器内执行；不要重建容器，否则 T3 装的 psycopg2/pyodbc/ODBC Driver 等需重装）：
+#   apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y openjdk-17-jre-headless
+#   pip install --no-cache-dir pyspark==3.5.3
+# 容器内跑全量 pytest（含 Spark 集成测试；tests/ 未挂载进容器，需先 docker cp）：
+#   docker cp tests mage-etl:/tmp/t4_tests
+#   docker exec mage-etl bash -lc 'cd /home/src && python -m pytest /tmp/t4_tests -q'
+# 宿主机 .venv 未安装 pyspark（Python 3.13 与 pyspark 3.5 不兼容），tests/test_spark_dwd_build_spark.py 在宿主机自动 skip
+pytest>=8.0

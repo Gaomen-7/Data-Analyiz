@@ -1,0 +1,393 @@
+{
+  "generated_at": "2026-12-22T19:22:53+08:00",
+  "node": "T4",
+  "check": "mode=dt boundary rerun idempotency",
+  "dt": "2026-12-01",
+  "reruns": 2,
+  "all_identical_across_reruns": true,
+  "pk_unique_all": true,
+  "boundary_rows_preserved": true,
+  "neighbor_partitions_untouched": true,
+  "fingerprints": {
+    "baseline": {
+      "ods": {
+        "orders": {
+          "files": 1,
+          "rows": 548,
+          "distinct_pk": 548,
+          "pk_unique": true,
+          "sha256": "a031336b75520696d871b496bcd213e9cabec8e242b7ae38ca20fccc616c8991"
+        },
+        "order_items": {
+          "files": 1,
+          "rows": 624,
+          "distinct_pk": 624,
+          "pk_unique": true,
+          "sha256": "f71d8ed38fec540f49fc204429ed42b7eb499be2b77a18c21f378d24798634c1"
+        },
+        "order_payments": {
+          "files": 1,
+          "rows": 577,
+          "distinct_pk": 577,
+          "pk_unique": true,
+          "sha256": "deb3406ef85f24737d3a5960eb1442d56adfc24ae5034dd3b97756b606a9430d"
+        },
+        "order_reviews": {
+          "files": 1,
+          "rows": 546,
+          "distinct_pk": 546,
+          "pk_unique": true,
+          "sha256": "6a5ceb0f312cd7739d2da9e709d8914f8e9d5a397cfa9842a1429cc575b54999"
+        }
+      },
+      "dwd": {
+        "dwd.dwd_order_wide": {
+          "files": 1,
+          "rows": 548,
+          "distinct_pk": 548,
+          "pk_unique": true,
+          "sha256": "e74e1c7fc225c366c3aa9e5627f87a4fd8f07291f97b3f2998c197fe42b7b2e7"
+        },
+        "dws.dws_seller_daily": {
+          "files": 1,
+          "rows": 261,
+          "distinct_pk": 261,
+          "pk_unique": true,
+          "sha256": "d6b2e917724ff622393f31612c4b4873a2dbc87c6f1e712071c52ff85a58e699"
+        },
+        "ads.ads_order_daily": {
+          "files": 1,
+          "rows": 1,
+          "distinct_pk": 1,
+          "pk_unique": true,
+          "sha256": "37869430aa728bde104d3921e3922ef75c64fc2b26b0e08a5d930e3d9595a100"
+        },
+        "ads.ads_payment_daily": {
+          "files": 1,
+          "rows": 4,
+          "distinct_pk": 4,
+          "pk_unique": true,
+          "sha256": "5cdb74e1bdc09de472e0b279a90034b7d86fe4c035f3d1b6f52cf51cec87a2cb"
+        }
+      },
+      "boundary": {
+        "00:00:00": {
+          "dwd_cnt": 1,
+          "ods_cnt": 1,
+          "ids": [
+            "357dbef456338915c113f406437496cb"
+          ],
+          "match_ods": true
+        },
+        "23:59:59": {
+          "dwd_cnt": 1,
+          "ods_cnt": 1,
+          "ids": [
+            "8baa493ec160eeb7f4bbdcf1b7450e63"
+          ],
+          "match_ods": true
+        },
+        "dwd_min_purchase_ts": "2026-12-01 00:00:00",
+        "dwd_max_purchase_ts": "2026-12-01 23:59:59"
+      }
+    },
+    "final": {
+      "ods": {
+        "orders": {
+          "files": 1,
+          "rows": 548,
+          "distinct_pk": 548,
+          "pk_unique": true,
+          "sha256": "a031336b75520696d871b496bcd213e9cabec8e242b7ae38ca20fccc616c8991"
+        },
+        "order_items": {
+          "files": 1,
+          "rows": 624,
+          "distinct_pk": 624,
+          "pk_unique": true,
+          "sha256": "f71d8ed38fec540f49fc204429ed42b7eb499be2b77a18c21f378d24798634c1"
+        },
+        "order_payments": {
+          "files": 1,
+          "rows": 577,
+          "distinct_pk": 577,
+          "pk_unique": true,
+          "sha256": "deb3406ef85f24737d3a5960eb1442d56adfc24ae5034dd3b97756b606a9430d"
+        },
+        "order_reviews": {
+          "files": 1,
+          "rows": 546,
+          "distinct_pk": 546,
+          "pk_unique": true,
+          "sha256": "6a5ceb0f312cd7739d2da9e709d8914f8e9d5a397cfa9842a1429cc575b54999"
+        }
+      },
+      "dwd": {
+        "dwd.dwd_order_wide": {
+          "files": 1,
+          "rows": 548,
+          "distinct_pk": 548,
+          "pk_unique": true,
+          "sha256": "e74e1c7fc225c366c3aa9e5627f87a4fd8f07291f97b3f2998c197fe42b7b2e7"
+        },
+        "dws.dws_seller_daily": {
+          "files": 1,
+          "rows": 261,
+          "distinct_pk": 261,
+          "pk_unique": true,
+          "sha256": "d6b2e917724ff622393f31612c4b4873a2dbc87c6f1e712071c52ff85a58e699"
+        },
+        "ads.ads_order_daily": {
+          "files": 1,
+          "rows": 1,
+          "distinct_pk": 1,
+          "pk_unique": true,
+          "sha256": "37869430aa728bde104d3921e3922ef75c64fc2b26b0e08a5d930e3d9595a100"
+        },
+        "ads.ads_payment_daily": {
+          "files": 1,
+          "rows": 4,
+          "distinct_pk": 4,
+          "pk_unique": true,
+          "sha256": "5cdb74e1bdc09de472e0b279a90034b7d86fe4c035f3d1b6f52cf51cec87a2cb"
+        }
+      },
+      "boundary": {
+        "00:00:00": {
+          "dwd_cnt": 1,
+          "ods_cnt": 1,
+          "ids": [
+            "357dbef456338915c113f406437496cb"
+          ],
+          "match_ods": true
+        },
+        "23:59:59": {
+          "dwd_cnt": 1,
+          "ods_cnt": 1,
+          "ids": [
+            "8baa493ec160eeb7f4bbdcf1b7450e63"
+          ],
+          "match_ods": true
+        },
+        "dwd_min_purchase_ts": "2026-12-01 00:00:00",
+        "dwd_max_purchase_ts": "2026-12-01 23:59:59"
+      }
+    },
+    "probe_neighbors": {
+      "2026-11-30": {
+        "dwd_order_wide": {
+          "files": 1,
+          "rows": 622,
+          "distinct_pk": 622,
+          "pk_unique": true,
+          "sha256": "eb9e73f52d40a4bf5e929c934533222d8bc223f08b0dc10028bbcf369bf7ebaa"
+        },
+        "ads_order_daily": {
+          "files": 1,
+          "rows": 1,
+          "distinct_pk": 1,
+          "pk_unique": true,
+          "sha256": "7150fe83b585db8eda68d20286cc2310404d588782f9afa0718ec88e75161954"
+        }
+      },
+      "2026-12-02": {
+        "dwd_order_wide": {
+          "files": 1,
+          "rows": 586,
+          "distinct_pk": 586,
+          "pk_unique": true,
+          "sha256": "27364548f6bfcec69021d8472e59efa90468429b83e1216aeab139c3c7d79612"
+        },
+        "ads_order_daily": {
+          "files": 1,
+          "rows": 1,
+          "distinct_pk": 1,
+          "pk_unique": true,
+          "sha256": "c306c85eec5096d26d4661d1d3fa5c9dac491e17478a08f9a43985237f1710e2"
+        }
+      }
+    }
+  },
+  "transitions": [
+    {
+      "transition": "runbaseline -> run1",
+      "changed": {}
+    },
+    {
+      "transition": "run1 -> run2",
+      "changed": {}
+    }
+  ],
+  "runs": [
+    {
+      "run": 1,
+      "returncode": 0,
+      "wall_sec": 199.53,
+      "mage_dwd_block_sec": 172.43,
+      "durations_sec": {
+        "spark_session_start": 2.184,
+        "read_ods": 34.036,
+        "prepare_dims": 0.787,
+        "prepare_facts": 0.497,
+        "build_dwd": 38.729,
+        "build_dws_ads": 10.728,
+        "write_parquet": 4.475,
+        "collect_stats": 13.605,
+        "register_hive": 33.97,
+        "collect_drift_stats": 13.51,
+        "total": 172.43
+      },
+      "target_dts": [
+        "2026-12-01"
+      ],
+      "rows_on_target_dts": 548,
+      "etl_runs": {
+        "stage": "ODS_TO_DWD",
+        "status": "SUCCESS",
+        "recorded": true,
+        "rows_on_target_dts": 548,
+        "duration_sec_per_dt": 172.41,
+        "duration_note": "full 模式按总耗时均摊到各 dt；mode=dt 为实际耗时",
+        "rows_inserted": 1
+      },
+      "reconciliation_all_match": true,
+      "rollup_consistent": {
+        "dws_item_amount_eq_dwd": true,
+        "dws_delivered_item_amount_eq_dwd": true,
+        "ads_daily_gmv_eq_dwd_delivered": true,
+        "ads_daily_payment_eq_dwd_total": true,
+        "ads_payment_gmv_eq_dwd_delivered": true,
+        "ads_payment_payment_eq_dwd_total": true,
+        "ads_daily_order_cnt_eq_dwd_rows": true,
+        "ads_payment_order_cnt_eq_dwd_rows": true,
+        "dws_item_cnt_eq_ods_items": true
+      },
+      "target_files": {
+        "dwd_order_wide": {
+          "2026-12-01": 1
+        },
+        "dws_seller_daily": {
+          "2026-12-01": 1
+        },
+        "ads_order_daily": {
+          "2026-12-01": 1
+        },
+        "ads_payment_daily": {
+          "2026-12-01": 1
+        }
+      },
+      "hive_tables": {
+        "dwd.dwd_order_wide": {
+          "rows": 100000,
+          "partitions": 180
+        },
+        "dwd.dwd_order_quarantine": {
+          "rows": 0,
+          "partitions": 0
+        },
+        "dws.dws_seller_daily": {
+          "rows": 50136,
+          "partitions": 180
+        },
+        "ads.ads_order_daily": {
+          "rows": 180,
+          "partitions": 180
+        },
+        "ads.ads_payment_daily": {
+          "rows": 720,
+          "partitions": 180
+        }
+      }
+    },
+    {
+      "run": 2,
+      "returncode": 0,
+      "wall_sec": 200.91,
+      "mage_dwd_block_sec": 174.08,
+      "durations_sec": {
+        "spark_session_start": 2.194,
+        "read_ods": 33.956,
+        "prepare_dims": 0.829,
+        "prepare_facts": 0.492,
+        "build_dwd": 38.819,
+        "build_dws_ads": 11.147,
+        "write_parquet": 4.446,
+        "collect_stats": 13.898,
+        "register_hive": 33.855,
+        "collect_drift_stats": 14.067,
+        "total": 174.08
+      },
+      "target_dts": [
+        "2026-12-01"
+      ],
+      "rows_on_target_dts": 548,
+      "etl_runs": {
+        "stage": "ODS_TO_DWD",
+        "status": "SUCCESS",
+        "recorded": true,
+        "rows_on_target_dts": 548,
+        "duration_sec_per_dt": 174.06,
+        "duration_note": "full 模式按总耗时均摊到各 dt；mode=dt 为实际耗时",
+        "rows_inserted": 1
+      },
+      "reconciliation_all_match": true,
+      "rollup_consistent": {
+        "dws_item_amount_eq_dwd": true,
+        "dws_delivered_item_amount_eq_dwd": true,
+        "ads_daily_gmv_eq_dwd_delivered": true,
+        "ads_daily_payment_eq_dwd_total": true,
+        "ads_payment_gmv_eq_dwd_delivered": true,
+        "ads_payment_payment_eq_dwd_total": true,
+        "ads_daily_order_cnt_eq_dwd_rows": true,
+        "ads_payment_order_cnt_eq_dwd_rows": true,
+        "dws_item_cnt_eq_ods_items": true
+      },
+      "target_files": {
+        "dwd_order_wide": {
+          "2026-12-01": 1
+        },
+        "dws_seller_daily": {
+          "2026-12-01": 1
+        },
+        "ads_order_daily": {
+          "2026-12-01": 1
+        },
+        "ads_payment_daily": {
+          "2026-12-01": 1
+        }
+      },
+      "hive_tables": {
+        "dwd.dwd_order_wide": {
+          "rows": 100000,
+          "partitions": 180
+        },
+        "dwd.dwd_order_quarantine": {
+          "rows": 0,
+          "partitions": 0
+        },
+        "dws.dws_seller_daily": {
+          "rows": 50136,
+          "partitions": 180
+        },
+        "ads.ads_order_daily": {
+          "rows": 180,
+          "partitions": 180
+        },
+        "ads.ads_payment_daily": {
+          "rows": 720,
+          "partitions": 180
+        }
+      }
+    }
+  ],
+  "verdict": {
+    "rows_unchanged": true,
+    "files_per_partition": {
+      "dwd.dwd_order_wide": 1,
+      "dws.dws_seller_daily": 1,
+      "ads.ads_order_daily": 1,
+      "ads.ads_payment_daily": 1
+    },
+    "sha256_unchanged": true
+  }
+}
