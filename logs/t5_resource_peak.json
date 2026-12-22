@@ -1,0 +1,138 @@
+{
+  "generated_at": "2026-12-22T20:11:14+08:00",
+  "node": "T5",
+  "source": "宿主机 docker stats --no-stream --format '{{json .}}' 采样（约 1s 间隔；acw-db 为无关容器已剔除）",
+  "sampling": {
+    "samples_count": 224,
+    "errors": [],
+    "run_started_at": "2026-12-22T20:09:21+08:00",
+    "run_finished_at": "2026-12-22T20:11:13+08:00",
+    "run_wall_sec": 112.2
+  },
+  "baseline_before_run": {
+    "mongo-source": {
+      "mem_bytes": 292238131.2,
+      "mem_human": "278.7MiB",
+      "mem_pct": 34.02
+    },
+    "mage-etl": {
+      "mem_bytes": 819042713.6,
+      "mem_human": "781.1MiB",
+      "mem_pct": 16.95
+    },
+    "pg-meta-source": {
+      "mem_bytes": 132959436.8,
+      "mem_human": "126.8MiB",
+      "mem_pct": 17.69
+    },
+    "mssql-source": {
+      "mem_bytes": 943823257.6,
+      "mem_human": "900.1MiB",
+      "mem_pct": 43.95
+    }
+  },
+  "containers_peak": {
+    "mongo-source": {
+      "peak_mem_bytes": 448580812.8,
+      "peak_mem_human": "427.8MiB",
+      "peak_mem_pct": 52.22,
+      "mem_limit_bytes": 858993459.2,
+      "peak_at": "2026-12-22T20:10:05+08:00",
+      "peak_cpu_pct": 59.67,
+      "samples": 56
+    },
+    "mage-etl": {
+      "peak_mem_bytes": 2144262422.5,
+      "peak_mem_human": "2.0GiB",
+      "peak_mem_pct": 44.39,
+      "mem_limit_bytes": 4831838208.0,
+      "peak_at": "2026-12-22T20:10:44+08:00",
+      "peak_cpu_pct": 383.55,
+      "samples": 56
+    },
+    "pg-meta-source": {
+      "peak_mem_bytes": 140089753.6,
+      "peak_mem_human": "133.6MiB",
+      "peak_mem_pct": 18.64,
+      "mem_limit_bytes": 751619276.8,
+      "peak_at": "2026-12-22T20:10:40+08:00",
+      "peak_cpu_pct": 6.61,
+      "samples": 56
+    },
+    "mssql-source": {
+      "peak_mem_bytes": 944032972.8,
+      "peak_mem_human": "900.3MiB",
+      "peak_mem_pct": 43.96,
+      "mem_limit_bytes": 2147483648.0,
+      "peak_at": "2026-12-22T20:10:07+08:00",
+      "peak_cpu_pct": 9.07,
+      "samples": 56
+    }
+  },
+  "mage_etl_guard": {
+    "mem_limit_bytes": 4831838208.0,
+    "mem_limit_human": "4.5GiB",
+    "threshold_pct": 85.0,
+    "threshold_bytes": 4107062476.8,
+    "threshold_human": "3.8GiB",
+    "peak_mem_bytes": 2144262422.5,
+    "peak_mem_human": "2.0GiB",
+    "peak_mem_pct": 44.39,
+    "passed": true,
+    "note": "mage-etl mem_limit 未调整（4.5GiB）；T4 峰值 3.633GiB/80.73% 为参照"
+  },
+  "per_scenario": [
+    {
+      "label": "1x_real",
+      "amplify": 1,
+      "scenario": "baseline",
+      "start_epoch": 1797941361.57,
+      "end_epoch": 1797941389.904,
+      "duration_sec": 28.3,
+      "mage_etl_samples": 14,
+      "mage_etl_peak_mem_bytes": 1987496116.2,
+      "mage_etl_peak_mem_human": "1.9GiB",
+      "mage_etl_peak_mem_pct": 41.13,
+      "mage_etl_peak_mem_over_85pct_guard": true
+    },
+    {
+      "label": "1x_real",
+      "amplify": 1,
+      "scenario": "optimized",
+      "start_epoch": 1797941389.905,
+      "end_epoch": 1797941415.946,
+      "duration_sec": 26.0,
+      "mage_etl_samples": 12,
+      "mage_etl_peak_mem_bytes": 1536524550.1,
+      "mage_etl_peak_mem_human": "1.4GiB",
+      "mage_etl_peak_mem_pct": 31.79,
+      "mage_etl_peak_mem_over_85pct_guard": true
+    },
+    {
+      "label": "5x_amplified",
+      "amplify": 5,
+      "scenario": "baseline",
+      "start_epoch": 1797941420.164,
+      "end_epoch": 1797941446.541,
+      "duration_sec": 26.4,
+      "mage_etl_samples": 13,
+      "mage_etl_peak_mem_bytes": 2144262422.5,
+      "mage_etl_peak_mem_human": "2.0GiB",
+      "mage_etl_peak_mem_pct": 44.39,
+      "mage_etl_peak_mem_over_85pct_guard": true
+    },
+    {
+      "label": "5x_amplified",
+      "amplify": 5,
+      "scenario": "optimized",
+      "start_epoch": 1797941446.542,
+      "end_epoch": 1797941473.398,
+      "duration_sec": 26.9,
+      "mage_etl_samples": 13,
+      "mage_etl_peak_mem_bytes": 1681479696.4,
+      "mage_etl_peak_mem_human": "1.6GiB",
+      "mage_etl_peak_mem_pct": 34.81,
+      "mage_etl_peak_mem_over_85pct_guard": true
+    }
+  ]
+}
