@@ -1,0 +1,440 @@
+{
+  "generated_at": "2026-12-22 17:31:18",
+  "data_source_tag": "SYNTHETIC_OLIST_SCHEMA",
+  "mode": "synthetic",
+  "seed": 42,
+  "scale": 1.0,
+  "partition_window": [
+    "2026-06-25",
+    "2026-12-21"
+  ],
+  "durations_sec": {
+    "schema_reset": 0.053,
+    "mongo_geolocation": 0.096,
+    "pg_dim_customers_sellers": 0.955,
+    "pg_products_and_mongo_attrs": 0.831,
+    "orders_stream": 94.606,
+    "finalize_indexes": 2.179
+  },
+  "total_duration_sec": 98.722,
+  "wall_clock_sec": 100.623,
+  "target_rows": {
+    "orders": 100000,
+    "customers": 100000,
+    "sellers": 3000,
+    "products": 33000,
+    "geolocation": 5000
+  },
+  "stream_rows": {
+    "customers": 100000,
+    "sellers": 3000,
+    "products": 33000,
+    "orders": 100000,
+    "order_items": 114191,
+    "order_payments": 105315,
+    "order_reviews": 98721,
+    "product_attributes": 33000,
+    "geolocation": 5000
+  },
+  "sources": {
+    "postgresql": {
+      "host": "localhost",
+      "port": 5432,
+      "database": "bigdata_gov",
+      "tables": {
+        "customers": {
+          "rows": 100000,
+          "columns": 5,
+          "column_names": [
+            "customer_id",
+            "customer_unique_id",
+            "customer_zip_code_prefix",
+            "customer_city",
+            "customer_state"
+          ],
+          "column_types": {
+            "customer_id": "character varying",
+            "customer_unique_id": "character varying",
+            "customer_zip_code_prefix": "character varying",
+            "customer_city": "character varying",
+            "customer_state": "character"
+          },
+          "sample": {
+            "customer_id": "8ed4f880110fe8df03882a578f6def33",
+            "customer_unique_id": "f2ea64a227c05e472b78950e3d1e478e",
+            "customer_zip_code_prefix": "74361",
+            "customer_city": "guarulhos",
+            "customer_state": "SP"
+          }
+        },
+        "sellers": {
+          "rows": 3000,
+          "columns": 4,
+          "column_names": [
+            "seller_id",
+            "seller_zip_code_prefix",
+            "seller_city",
+            "seller_state"
+          ],
+          "column_types": {
+            "seller_id": "character varying",
+            "seller_zip_code_prefix": "character varying",
+            "seller_city": "character varying",
+            "seller_state": "character"
+          },
+          "sample": {
+            "seller_id": "6590377255b5974b38ce3e1a80cf1575",
+            "seller_zip_code_prefix": "63019",
+            "seller_city": "sao paulo",
+            "seller_state": "SP"
+          }
+        },
+        "products": {
+          "rows": 33000,
+          "columns": 9,
+          "column_names": [
+            "product_id",
+            "product_category_name",
+            "product_name_length",
+            "product_description_length",
+            "product_photos_qty",
+            "product_weight_g",
+            "product_length_cm",
+            "product_height_cm",
+            "product_width_cm"
+          ],
+          "column_types": {
+            "product_id": "character varying",
+            "product_category_name": "character varying",
+            "product_name_length": "smallint",
+            "product_description_length": "smallint",
+            "product_photos_qty": "smallint",
+            "product_weight_g": "integer",
+            "product_length_cm": "integer",
+            "product_height_cm": "integer",
+            "product_width_cm": "integer"
+          },
+          "sample": {
+            "product_id": "fe5ff834164c54b31f192d4da58e1101",
+            "product_category_name": "beleza_saude",
+            "product_name_length": "28",
+            "product_description_length": "579",
+            "product_photos_qty": "6",
+            "product_weight_g": "7146",
+            "product_length_cm": "66",
+            "product_height_cm": "30",
+            "product_width_cm": "68"
+          }
+        },
+        "orders": {
+          "rows": 100000,
+          "columns": 9,
+          "column_names": [
+            "order_id",
+            "customer_id",
+            "order_status",
+            "order_purchase_timestamp",
+            "order_approved_at",
+            "order_delivered_carrier_date",
+            "order_delivered_customer_date",
+            "order_estimated_delivery_date",
+            "dt"
+          ],
+          "column_types": {
+            "order_id": "character varying",
+            "customer_id": "character varying",
+            "order_status": "character varying",
+            "order_purchase_timestamp": "timestamp without time zone",
+            "order_approved_at": "timestamp without time zone",
+            "order_delivered_carrier_date": "timestamp without time zone",
+            "order_delivered_customer_date": "timestamp without time zone",
+            "order_estimated_delivery_date": "timestamp without time zone",
+            "dt": "character"
+          },
+          "sample": {
+            "order_id": "b1698594443ba2a3527fe14a0d57e161",
+            "customer_id": "8ed4f880110fe8df03882a578f6def33",
+            "order_status": "delivered",
+            "order_purchase_timestamp": "2026-06-25 00:00:00",
+            "order_approved_at": "2026-06-25 00:41:10",
+            "order_delivered_carrier_date": "2026-06-30 07:58:22",
+            "order_delivered_customer_date": "2026-07-14 05:23:19",
+            "order_estimated_delivery_date": "2026-07-20 00:00:00",
+            "dt": "2026-06-25"
+          }
+        },
+        "order_items": {
+          "rows": 114191,
+          "columns": 8,
+          "column_names": [
+            "order_id",
+            "order_item_id",
+            "product_id",
+            "seller_id",
+            "shipping_limit_date",
+            "price",
+            "freight_value",
+            "dt"
+          ],
+          "column_types": {
+            "order_id": "character varying",
+            "order_item_id": "smallint",
+            "product_id": "character varying",
+            "seller_id": "character varying",
+            "shipping_limit_date": "timestamp without time zone",
+            "price": "numeric",
+            "freight_value": "numeric",
+            "dt": "character"
+          },
+          "sample": {
+            "order_id": "b1698594443ba2a3527fe14a0d57e161",
+            "order_item_id": "1",
+            "product_id": "21f3adaf26f3e6a3119822370460a748",
+            "seller_id": "10c968ec204c569d23ac80c2813d2dbc",
+            "shipping_limit_date": "2026-06-30 00:22:27",
+            "price": 115.08,
+            "freight_value": 22.47,
+            "dt": "2026-06-25"
+          }
+        }
+      },
+      "dt_range": {
+        "min_dt": "2026-06-25",
+        "max_dt": "2026-12-21",
+        "distinct_dt": 180
+      },
+      "boundary_purchase_rows": 360,
+      "items_total_amount": "15081711.48",
+      "business_checks": {
+        "delivered_orders": 96578,
+        "late_delivery_orders": 7750,
+        "late_delivery_rate_pct": 8.02,
+        "daily_orders_dev_pct_min": -10.46,
+        "daily_orders_dev_pct_max": 10.37
+      }
+    },
+    "sqlserver": {
+      "host": "localhost",
+      "port": 1433,
+      "database": "bigdata_gov",
+      "tables": {
+        "order_payments": {
+          "rows": 105315,
+          "columns": 8,
+          "column_names": [
+            "order_id",
+            "payment_sequential",
+            "payment_type",
+            "payment_installments",
+            "payment_value",
+            "payment_status",
+            "payment_timestamp",
+            "dt"
+          ],
+          "column_types": {
+            "order_id": "varchar",
+            "payment_sequential": "smallint",
+            "payment_type": "varchar",
+            "payment_installments": "smallint",
+            "payment_value": "decimal",
+            "payment_status": "varchar",
+            "payment_timestamp": "datetime2",
+            "dt": "char"
+          },
+          "sample": {
+            "order_id": "0000496d2aa607897bd4e3257a7fc397",
+            "payment_sequential": "1",
+            "payment_type": "voucher",
+            "payment_installments": "1",
+            "payment_value": 322.25,
+            "payment_status": "PAID",
+            "payment_timestamp": "2026-08-10 21:35:11",
+            "dt": "2026-08-10"
+          }
+        }
+      },
+      "payments_total_amount": "15081711.48",
+      "boundary_payment_rows": {
+        "at_00_00_00": 189,
+        "at_23_59_59": 387
+      },
+      "distinct_payment_status": 3,
+      "payment_status_counts": {
+        "PAID": 104157,
+        "PENDING": 639,
+        "REFUNDED": 519
+      }
+    },
+    "mongodb": {
+      "host": "localhost",
+      "port": 27017,
+      "database": "bigdata_gov",
+      "collections": {
+        "order_reviews": {
+          "documents": 98721,
+          "top_level_fields": 13,
+          "field_names": [
+            "_id",
+            "customer_id",
+            "dt",
+            "legacy_channel",
+            "legacy_flags",
+            "order_id",
+            "order_status",
+            "payload_json",
+            "review_answer_timestamp",
+            "review_creation_date",
+            "review_id",
+            "schema_version",
+            "source_mode"
+          ],
+          "sample": {
+            "_id": "3447854c7b85ce1158ad8e9fb2dc7e7e",
+            "review_id": "3447854c7b85ce1158ad8e9fb2dc7e7e",
+            "order_id": "b1698594443ba2a3527fe14a0d57e161",
+            "customer_id": "8ed4f880110fe8df03882a578f6def33",
+            "dt": "2026-06-25",
+            "order_status": "delivered",
+            "review_creation_date": "2026-06-25 13:54:23",
+            "review_answer_timestamp": null,
+            "payload_json": "{\"review_score\":4,\"review_comment_title\":null,\"review_comment_message\":\"Entrega rapida e muito bem embalado. Recomendo a loja.\",\"tags\":[\"great_support\",\"good_price\"],\"helpful_votes\":0,\"verified_purchase\":true,\"device\":\"ios\",\"media\":{\"has_photo\":false,\"photo_count\":2},\"model_version\":\"review-schema-v1\"}",
+            "schema_version": "v1",
+            "source_mode": "SYNTHETIC_OLIST_SCHEMA"
+          }
+        },
+        "product_attributes": {
+          "documents": 33000,
+          "top_level_fields": 9,
+          "field_names": [
+            "_id",
+            "category",
+            "media",
+            "physical",
+            "product_id",
+            "snapshot_date",
+            "source_mode",
+            "tags",
+            "warranty"
+          ],
+          "sample": {
+            "_id": "fe5ff834164c54b31f192d4da58e1101",
+            "product_id": "fe5ff834164c54b31f192d4da58e1101",
+            "category": {
+              "name_pt": "beleza_saude",
+              "name_en": "health_beauty",
+              "segment": "home"
+            },
+            "physical": {
+              "weight_g": 7146,
+              "length_cm": 66,
+              "height_cm": 30,
+              "width_cm": 68,
+              "volume_cm3": 134640
+            },
+            "media": {
+              "photos_qty": 6,
+              "has_video": false,
+              "cover_url": "https://cdn.example.invalid/p/fe5ff834164c.jpg"
+            },
+            "tags": [
+              "eco"
+            ],
+            "warranty": {
+              "months": 3,
+              "type": "none"
+            },
+            "snapshot_date": "2026-12-21",
+            "source_mode": "SYNTHETIC_OLIST_SCHEMA"
+          }
+        },
+        "geolocation": {
+          "documents": 5000,
+          "top_level_fields": 9,
+          "field_names": [
+            "_id",
+            "city",
+            "lat",
+            "lng",
+            "precision",
+            "region",
+            "source_mode",
+            "state",
+            "zip_code_prefix"
+          ],
+          "sample": {
+            "_id": "17728",
+            "zip_code_prefix": "17728",
+            "city": "duque de caxias",
+            "state": "RJ",
+            "region": "Sudeste",
+            "lat": -22.800804,
+            "lng": -41.867828,
+            "precision": "city_level_synthetic",
+            "source_mode": "SYNTHETIC_OLIST_SCHEMA"
+          }
+        }
+      },
+      "schema_drift_observed": {
+        "docs_without_payload_json": 349,
+        "docs_with_payload_json_string": 98372,
+        "docs_with_legacy_fields": 196,
+        "attr_docs_without_tags": 326,
+        "attr_docs_without_physical": 336
+      }
+    }
+  },
+  "cross_checks": {
+    "items_total_amount": "15081711.48",
+    "payments_total_amount": "15081711.48",
+    "diff_amount": "0.00",
+    "diff_rate": 0.0,
+    "reconciled": true
+  },
+  "distributions": {
+    "order_status": {
+      "delivered": 96578,
+      "unavailable": 819,
+      "canceled": 703,
+      "shipped": 1141,
+      "processing": 371,
+      "invoiced": 388
+    },
+    "payment_type": {
+      "credit_card": 75409,
+      "debit_card": 1534,
+      "boleto": 19395,
+      "voucher": 8977
+    },
+    "payment_status": {
+      "PAID": 104157,
+      "PENDING": 639,
+      "REFUNDED": 519
+    },
+    "review_score": {
+      "-1": 427,
+      "1": 11702,
+      "2": 3119,
+      "3": 8070,
+      "4": 19004,
+      "5": 56399
+    },
+    "seller_item_concentration": {
+      "top1_share": 0.1903,
+      "top5_share": 0.3978,
+      "top10_share": 0.4877,
+      "top1_seller_id": "6590377255b5974b38ce3e1a80cf1575"
+    }
+  },
+  "schema_drift_injected": {
+    "product_attributes": {
+      "missing_physical": 336,
+      "missing_tags": 326,
+      "weight_g_as_string": 164
+    },
+    "missing_tags": 174,
+    "review_score_as_string": 220,
+    "missing_payload_json": 349,
+    "malformed_payload_json": 78,
+    "legacy_extra_fields": 196
+  }
+}

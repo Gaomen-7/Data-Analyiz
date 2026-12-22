@@ -1,7 +1,7 @@
-# BigData-Governance-AI-Ops —— T1 基础设施编排
-# 资源预算依据 docs/fsr.md §3（宿主机 24GB / Docker 16GB 配额）：
-#   mssql-source 2.5G + mongo-source 1.0G + pg-meta-source 1.0G + mage-etl 6.0G = 10.5G
-# 使用方式：复制 .env.example 为 .env 后执行 `docker compose up -d`
+# BigData-Governance-AI-Ops —— 基础设施编排
+# 资源预算依据总设计师 T2 架构决策（全栈 mem_limit 合计 ≤ 10.0 GiB，不改动宿主机 .wslconfig）：
+#   mssql-source 2.0G + mongo-source 0.8G + pg-meta-source 0.7G + mage-etl 4.5G = 8.0G
+#   预留 ai-rca-service 1.5G + web-dashboard 0.5G = 2.0G（T9/T10 加入后合计 10.0G）
 name: bigdata-governance-ai-ops
 
 services:
@@ -19,7 +19,7 @@ services:
       - "${PG_PORT:-5432}:5432"
     volumes:
       - pg_data:/var/lib/postgresql/data
-    mem_limit: 1g
+    mem_limit: 0.7g
     cpus: 1
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
@@ -45,7 +45,7 @@ services:
       - "${MSSQL_PORT:-1433}:1433"
     volumes:
       - mssql_data:/var/opt/mssql
-    mem_limit: 2560m
+    mem_limit: 2g
     cpus: 2
     healthcheck:
       test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -Q \"SELECT 1\" -b -o /dev/null || /opt/mssql-tools/bin/sqlcmd -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -Q \"SELECT 1\" -b -o /dev/null"]
@@ -69,7 +69,7 @@ services:
       - "${MONGO_PORT:-27017}:27017"
     volumes:
       - mongo_data:/data/db
-    mem_limit: 1g
+    mem_limit: 0.8g
     cpus: 1
     healthcheck:
       test: ["CMD-SHELL", "mongosh --quiet --username \"$$MONGO_INITDB_ROOT_USERNAME\" --password \"$$MONGO_INITDB_ROOT_PASSWORD\" --authenticationDatabase admin --eval \"db.adminCommand('ping').ok\" | grep -q 1"]
@@ -105,7 +105,7 @@ services:
         condition: service_healthy
       mongo-source:
         condition: service_healthy
-    mem_limit: 6g
+    mem_limit: 4.5g
     cpus: 4
     healthcheck:
       test: ["CMD-SHELL", "python -c \"import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:6789/api/statuses', timeout=4).status == 200 else 1)\""]
