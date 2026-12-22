@@ -1,0 +1,2599 @@
+{
+  "task": "T8",
+  "generated_at": "2026-12-22T22:10:18+08:00",
+  "seed": 42,
+  "data_source_tag": "SYNTHETIC_OLIST_SCHEMA",
+  "dataset": {
+    "real_days": 180,
+    "date_range": [
+      "2026-06-25",
+      "2026-12-21"
+    ],
+    "labeled_anomaly_days": 15,
+    "feature_columns": [
+      "row_count",
+      "row_wow_ratio",
+      "row_ma7_ratio",
+      "null_rate",
+      "pay_diff_rate",
+      "etl_duration_sec",
+      "day_of_week",
+      "is_weekend",
+      "delay_rate"
+    ],
+    "feature_business_dimensions": {
+      "row_count": "order_volume",
+      "row_wow_ratio": "order_volume",
+      "row_ma7_ratio": "order_volume",
+      "null_rate": "data_completeness",
+      "pay_diff_rate": "payment_reconciliation",
+      "etl_duration_sec": "upstream_delay",
+      "day_of_week": "calendar_effect",
+      "is_weekend": "calendar_effect",
+      "delay_rate": "upstream_delay"
+    },
+    "scenario_counts": {
+      "row_drop": 2,
+      "row_surge": 1,
+      "delay_spike": 2,
+      "amt_mismatch": 1,
+      "null_spike": 1,
+      "etl_slow": 2,
+      "subtle_row_drop": 1,
+      "subtle_row_surge": 1,
+      "subtle_delay": 1,
+      "subtle_amt_mismatch": 1,
+      "subtle_null": 1,
+      "etl_soft": 1
+    },
+    "overt_scenarios": [
+      "row_drop",
+      "row_surge",
+      "delay_spike",
+      "amt_mismatch",
+      "null_spike",
+      "etl_slow"
+    ],
+    "subtle_scenarios": [
+      "subtle_row_drop",
+      "subtle_row_surge",
+      "subtle_delay",
+      "subtle_amt_mismatch",
+      "subtle_null",
+      "etl_soft"
+    ],
+    "injection_method": "IN_MEMORY_CONTROLLED_PERTURBATION（仅改写内存 DataFrame 的 15 个选中行，其余 165 行与真实特征逐值一致，不写数仓分区）",
+    "model_input_transform": {
+      "method": "historical_envelope_indicator",
+      "description": "低于真实 180 天基线 min -> 0.0；包络内 -> 0.5；高于 max -> 1.0；日历特征保留 min-max 归一化",
+      "baseline_rows": 180,
+      "baseline_date_range": [
+        "2026-06-25",
+        "2026-12-21"
+      ],
+      "envelope_features": [
+        "row_count",
+        "row_wow_ratio",
+        "row_ma7_ratio",
+        "null_rate",
+        "pay_diff_rate",
+        "etl_duration_sec",
+        "delay_rate"
+      ],
+      "calendar_features": [
+        "day_of_week",
+        "is_weekend"
+      ],
+      "inside_value": 0.5,
+      "bounds": {
+        "row_count": {
+          "min": 488.0,
+          "max": 622.0
+        },
+        "row_wow_ratio": {
+          "min": -0.131624,
+          "max": 0.220238
+        },
+        "row_ma7_ratio": {
+          "min": -0.104569,
+          "max": 0.103749
+        },
+        "null_rate": {
+          "min": 0.0,
+          "max": 0.0
+        },
+        "pay_diff_rate": {
+          "min": 0.0,
+          "max": 0.0
+        },
+        "etl_duration_sec": {
+          "min": 2.15,
+          "max": 174.36
+        },
+        "day_of_week": {
+          "min": 0.0,
+          "max": 6.0
+        },
+        "is_weekend": {
+          "min": 0.0,
+          "max": 1.0
+        },
+        "delay_rate": {
+          "min": 0.046041,
+          "max": 0.116466
+        }
+      }
+    },
+    "feature_metadata": {
+      "data_root": "/data/hdfs_warehouse",
+      "days": 180,
+      "date_range": [
+        "2026-06-25",
+        "2026-12-21"
+      ],
+      "feature_columns": [
+        "row_count",
+        "row_wow_ratio",
+        "row_ma7_ratio",
+        "null_rate",
+        "pay_diff_rate",
+        "etl_duration_sec",
+        "day_of_week",
+        "is_weekend",
+        "delay_rate"
+      ],
+      "feature_business_dimensions": {
+        "row_count": "order_volume",
+        "row_wow_ratio": "order_volume",
+        "row_ma7_ratio": "order_volume",
+        "null_rate": "data_completeness",
+        "pay_diff_rate": "payment_reconciliation",
+        "etl_duration_sec": "upstream_delay",
+        "day_of_week": "calendar_effect",
+        "is_weekend": "calendar_effect",
+        "delay_rate": "upstream_delay"
+      },
+      "data_source_tag": "SYNTHETIC_OLIST_SCHEMA",
+      "source_tags": [
+        "SYNTHETIC_OLIST_SCHEMA"
+      ],
+      "etl_duration_source": "pg:gov_etl_runs",
+      "etl_duration_missing_days": 0,
+      "etl_duration_stage_detail": {
+        "2026-06-25": {
+          "INGEST": 0.32,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-06-26": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-06-27": {
+          "INGEST": 0.22,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-06-28": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-06-29": {
+          "INGEST": 0.2,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-06-30": {
+          "INGEST": 0.22,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-07-01": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-07-02": {
+          "INGEST": 0.22,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-07-03": {
+          "INGEST": 0.22,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-07-04": {
+          "INGEST": 0.22,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-07-05": {
+          "INGEST": 0.2,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-07-06": {
+          "INGEST": 0.2,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-07-07": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-07-08": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-07-09": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-07-10": {
+          "INGEST": 0.2,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-07-11": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-07-12": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-07-13": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-07-14": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-07-15": {
+          "INGEST": 0.2,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-07-16": {
+          "INGEST": 0.2,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-07-17": {
+          "INGEST": 0.2,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-07-18": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-07-19": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-07-20": {
+          "INGEST": 0.2,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-07-21": {
+          "INGEST": 0.2,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-07-22": {
+          "INGEST": 0.2,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-07-23": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-07-24": {
+          "INGEST": 0.2,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-07-25": {
+          "INGEST": 0.2,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-07-26": {
+          "INGEST": 0.22,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-07-27": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-07-28": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-07-29": {
+          "INGEST": 0.2,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-07-30": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-07-31": {
+          "INGEST": 0.22,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-08-01": {
+          "INGEST": 0.2,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-08-02": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-08-03": {
+          "INGEST": 0.22,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-08-04": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-08-05": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-08-06": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-08-07": {
+          "INGEST": 0.26,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-08-08": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-08-09": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-08-10": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-08-11": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-08-12": {
+          "INGEST": 0.2,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-08-13": {
+          "INGEST": 0.2,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-08-14": {
+          "INGEST": 0.2,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-08-15": {
+          "INGEST": 0.22,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-08-16": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-08-17": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-08-18": {
+          "INGEST": 0.2,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-08-19": {
+          "INGEST": 0.2,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-08-20": {
+          "INGEST": 0.2,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-08-21": {
+          "INGEST": 0.2,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-08-22": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-08-23": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-08-24": {
+          "INGEST": 0.22,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-08-25": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-08-26": {
+          "INGEST": 0.2,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-08-27": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-08-28": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-08-29": {
+          "INGEST": 0.2,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-08-30": {
+          "INGEST": 0.2,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-08-31": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-09-01": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-09-02": {
+          "INGEST": 0.22,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-09-03": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-09-04": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-09-05": {
+          "INGEST": 0.22,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-09-06": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-09-07": {
+          "INGEST": 0.2,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-09-08": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-09-09": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-09-10": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-09-11": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-09-12": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-09-13": {
+          "INGEST": 0.22,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-09-14": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-09-15": {
+          "INGEST": 0.2,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-09-16": {
+          "INGEST": 0.22,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-09-17": {
+          "INGEST": 0.25,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-09-18": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-09-19": {
+          "INGEST": 0.2,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-09-20": {
+          "INGEST": 0.2,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-09-21": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-09-22": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-09-23": {
+          "INGEST": 0.2,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-09-24": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-09-25": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-09-26": {
+          "INGEST": 0.22,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-09-27": {
+          "INGEST": 0.2,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-09-28": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-09-29": {
+          "INGEST": 0.2,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-09-30": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-10-01": {
+          "INGEST": 0.2,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-10-02": {
+          "INGEST": 0.2,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-10-03": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-10-04": {
+          "INGEST": 0.2,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-10-05": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-10-06": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-10-07": {
+          "INGEST": 0.2,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-10-08": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-10-09": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-10-10": {
+          "INGEST": 0.2,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-10-11": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-10-12": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-10-13": {
+          "INGEST": 0.2,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-10-14": {
+          "INGEST": 0.2,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-10-15": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-10-16": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-10-17": {
+          "INGEST": 0.2,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-10-18": {
+          "INGEST": 0.2,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-10-19": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-10-20": {
+          "INGEST": 0.2,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-10-21": {
+          "INGEST": 0.2,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-10-22": {
+          "INGEST": 0.2,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-10-23": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-10-24": {
+          "INGEST": 0.22,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-10-25": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-10-26": {
+          "INGEST": 0.2,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-10-27": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-10-28": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-10-29": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-10-30": {
+          "INGEST": 0.2,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-10-31": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-11-01": {
+          "INGEST": 0.22,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-11-02": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-11-03": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-11-04": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-11-05": {
+          "INGEST": 0.2,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-11-06": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-11-07": {
+          "INGEST": 0.22,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-11-08": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-11-09": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-11-10": {
+          "INGEST": 0.22,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-11-11": {
+          "INGEST": 0.27,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-11-12": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-11-13": {
+          "INGEST": 0.2,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-11-14": {
+          "INGEST": 0.22,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-11-15": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-11-16": {
+          "INGEST": 0.22,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-11-17": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-11-18": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-11-19": {
+          "INGEST": 0.22,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-11-20": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-11-21": {
+          "INGEST": 0.2,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-11-22": {
+          "INGEST": 0.22,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-11-23": {
+          "INGEST": 0.2,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-11-24": {
+          "INGEST": 0.25,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-11-25": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-11-26": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-11-27": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-11-28": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-11-29": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-11-30": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-12-01": {
+          "INGEST": 0.3,
+          "ODS_TO_DWD": 174.06
+        },
+        "2026-12-02": {
+          "INGEST": 0.2,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-12-03": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-12-04": {
+          "INGEST": 0.2,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-12-05": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-12-06": {
+          "INGEST": 0.2,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-12-07": {
+          "INGEST": 0.2,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-12-08": {
+          "INGEST": 0.2,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-12-09": {
+          "INGEST": 0.22,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-12-10": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-12-11": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-12-12": {
+          "INGEST": 0.2,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-12-13": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-12-14": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-12-15": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-12-16": {
+          "INGEST": 0.2,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-12-17": {
+          "INGEST": 0.2,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-12-18": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-12-19": {
+          "INGEST": 0.2,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-12-20": {
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95
+        },
+        "2026-12-21": {
+          "DWD_TO_ADS": 8.97,
+          "INGEST": 0.21,
+          "ODS_TO_DWD": 1.95,
+          "QUALITY_GATE": 17.03
+        }
+      },
+      "built_at": "2026-12-22T22:10:16+08:00",
+      "duration_sec": 3.986
+    }
+  },
+  "metric_definitions": {
+    "roc_auc": "XGBoost 5 折分层 CV OOF 概率的 ROC AUC（主口径）",
+    "pr_auc": "XGBoost 5 折分层 CV OOF 概率的 PR AUC（average_precision_score）",
+    "static_rule_fpr": "5 条单变量阈值静态规则（Q-STAB-01/Q-COMP-02/Q-CONS-01/Q-TIME-03/Q-TIME-01，任一越界）在 165 个真实负样本上的误报率",
+    "model_fpr": "XGBoost（threshold=0.5）在 165 个真实负样本 OOF 预测上的误报率",
+    "static_rule_recall": "静态规则在 15 个受控异常日上的召回率",
+    "model_recall": "XGBoost（threshold=0.5）在 15 个受控异常日上的 OOF 召回率"
+  },
+  "roc_auc": 1.0,
+  "pr_auc": 1.0,
+  "static_rule_fpr": 0.0,
+  "model_fpr": 0.0,
+  "static_rule_recall": 0.6,
+  "model_recall": 1.0,
+  "confusion": {
+    "tp": 15,
+    "fp": 0,
+    "tn": 165,
+    "fn": 0
+  },
+  "cv": {
+    "protocol": "5-fold StratifiedKFold(shuffle=True, random_state=42) OOF，threshold=0.5",
+    "folds": [
+      {
+        "fold": 1,
+        "train_size": 144,
+        "test_size": 36,
+        "test_positives": 3,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0
+      },
+      {
+        "fold": 2,
+        "train_size": 144,
+        "test_size": 36,
+        "test_positives": 3,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0
+      },
+      {
+        "fold": 3,
+        "train_size": 144,
+        "test_size": 36,
+        "test_positives": 3,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0
+      },
+      {
+        "fold": 4,
+        "train_size": 144,
+        "test_size": 36,
+        "test_positives": 3,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0
+      },
+      {
+        "fold": 5,
+        "train_size": 144,
+        "test_size": 36,
+        "test_positives": 3,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0
+      }
+    ],
+    "metrics": {
+      "roc_auc": 1.0,
+      "pr_auc": 1.0,
+      "threshold": 0.5,
+      "tp": 15,
+      "fp": 0,
+      "tn": 165,
+      "fn": 0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "fpr": 0.0,
+      "positives": 15,
+      "negatives": 165
+    }
+  },
+  "holdout": {
+    "split_index": 125,
+    "train_days": 125,
+    "test_days": 55,
+    "train_positives": 10,
+    "test_positives": 5,
+    "metrics": {
+      "roc_auc": 1.0,
+      "pr_auc": 1.0,
+      "threshold": 0.5,
+      "tp": 4,
+      "fp": 0,
+      "tn": 50,
+      "fn": 1,
+      "recall": 0.8,
+      "precision": 1.0,
+      "fpr": 0.0,
+      "positives": 5,
+      "negatives": 50
+    }
+  },
+  "static_rules": {
+    "rules": [
+      {
+        "rule_id": "Q-STAB-01",
+        "feature": "row_ma7_ratio",
+        "low": -0.2,
+        "high": 0.2,
+        "severity": "BLOCK",
+        "desc": "分区行数相对前 7 日均值波动率 ∈ [-20%, +20%]"
+      },
+      {
+        "rule_id": "Q-COMP-02",
+        "feature": "null_rate",
+        "threshold": 0.005,
+        "severity": "BLOCK",
+        "desc": "order_id/customer_id/payment_value 空值率 ≤ 0.5%（Q-COMP-01/02/03 最严口径）"
+      },
+      {
+        "rule_id": "Q-CONS-01",
+        "feature": "pay_diff_rate",
+        "threshold": 0.0001,
+        "severity": "BLOCK",
+        "desc": "跨库支付对账差异率 ≤ 0.01%"
+      },
+      {
+        "rule_id": "Q-TIME-03",
+        "feature": "delay_rate",
+        "threshold": 0.15,
+        "severity": "WARN",
+        "desc": "履约延迟率 ≤ 15%（Q-TIME-03 WARN；Q-TIME-07 BLOCK<=25% 更宽，不单独列为特征规则）"
+      },
+      {
+        "rule_id": "Q-TIME-01",
+        "feature": "etl_duration_sec",
+        "threshold": 1800.0,
+        "severity": "BLOCK",
+        "desc": "单日全链路 ETL 总耗时 ≤ 1800 秒"
+      }
+    ],
+    "per_rule_hits_on_labeled": {
+      "Q-STAB-01": {
+        "hits": 3,
+        "feature": "row_ma7_ratio",
+        "severity": "BLOCK"
+      },
+      "Q-COMP-02": {
+        "hits": 1,
+        "feature": "null_rate",
+        "severity": "BLOCK"
+      },
+      "Q-CONS-01": {
+        "hits": 1,
+        "feature": "pay_diff_rate",
+        "severity": "BLOCK"
+      },
+      "Q-TIME-03": {
+        "hits": 2,
+        "feature": "delay_rate",
+        "severity": "WARN"
+      },
+      "Q-TIME-01": {
+        "hits": 2,
+        "feature": "etl_duration_sec",
+        "severity": "BLOCK"
+      }
+    },
+    "fpr": 0.0,
+    "recall": 0.6,
+    "tp": 9,
+    "fp": 0
+  },
+  "isolation_forest": {
+    "params": {
+      "n_estimators": 200,
+      "contamination": 0.02,
+      "random_state": 42
+    },
+    "roc_auc": 0.823838,
+    "pr_auc": 0.434784,
+    "fpr": 0.036364,
+    "recall": 0.466667,
+    "tp": 7,
+    "fp": 6,
+    "tn": 159,
+    "fn": 8,
+    "folds": [
+      {
+        "fold": 1,
+        "fit_on_clean_rows": 132,
+        "test_size": 36,
+        "test_positives": 3,
+        "roc_auc": 0.848485,
+        "fpr": 0.0
+      },
+      {
+        "fold": 2,
+        "fit_on_clean_rows": 132,
+        "test_size": 36,
+        "test_positives": 3,
+        "roc_auc": 0.737374,
+        "fpr": 0.060606
+      },
+      {
+        "fold": 3,
+        "fit_on_clean_rows": 132,
+        "test_size": 36,
+        "test_positives": 3,
+        "roc_auc": 1.0,
+        "fpr": 0.0
+      },
+      {
+        "fold": 4,
+        "fit_on_clean_rows": 132,
+        "test_size": 36,
+        "test_positives": 3,
+        "roc_auc": 0.888889,
+        "fpr": 0.090909
+      },
+      {
+        "fold": 5,
+        "fit_on_clean_rows": 132,
+        "test_size": 36,
+        "test_positives": 3,
+        "roc_auc": 0.626263,
+        "fpr": 0.030303
+      }
+    ]
+  },
+  "per_type_recall": {
+    "etl_slow": {
+      "count": 2,
+      "model_detected": 2,
+      "static_rule_flagged": 2,
+      "overt": true
+    },
+    "subtle_null": {
+      "count": 1,
+      "model_detected": 1,
+      "static_rule_flagged": 0,
+      "overt": false
+    },
+    "null_spike": {
+      "count": 1,
+      "model_detected": 1,
+      "static_rule_flagged": 1,
+      "overt": true
+    },
+    "etl_soft": {
+      "count": 1,
+      "model_detected": 1,
+      "static_rule_flagged": 0,
+      "overt": false
+    },
+    "subtle_amt_mismatch": {
+      "count": 1,
+      "model_detected": 1,
+      "static_rule_flagged": 0,
+      "overt": false
+    },
+    "amt_mismatch": {
+      "count": 1,
+      "model_detected": 1,
+      "static_rule_flagged": 1,
+      "overt": true
+    },
+    "row_surge": {
+      "count": 1,
+      "model_detected": 1,
+      "static_rule_flagged": 1,
+      "overt": true
+    },
+    "subtle_row_drop": {
+      "count": 1,
+      "model_detected": 1,
+      "static_rule_flagged": 0,
+      "overt": false
+    },
+    "delay_spike": {
+      "count": 2,
+      "model_detected": 2,
+      "static_rule_flagged": 2,
+      "overt": true
+    },
+    "subtle_delay": {
+      "count": 1,
+      "model_detected": 1,
+      "static_rule_flagged": 0,
+      "overt": false
+    },
+    "row_drop": {
+      "count": 2,
+      "model_detected": 2,
+      "static_rule_flagged": 2,
+      "overt": true
+    },
+    "subtle_row_surge": {
+      "count": 1,
+      "model_detected": 1,
+      "static_rule_flagged": 0,
+      "overt": false
+    }
+  },
+  "real_scan": {
+    "days": 180,
+    "note": "真实 180 天序列为平稳仿真基线（Q-STAB-01 全 PASS）；扫描结果仅作参考，不代表真实业务异常",
+    "static_rule_alerts": 0,
+    "static_rule_per_rule": {
+      "Q-STAB-01": {
+        "hits": 0,
+        "feature": "row_ma7_ratio",
+        "severity": "BLOCK"
+      },
+      "Q-COMP-02": {
+        "hits": 0,
+        "feature": "null_rate",
+        "severity": "BLOCK"
+      },
+      "Q-CONS-01": {
+        "hits": 0,
+        "feature": "pay_diff_rate",
+        "severity": "BLOCK"
+      },
+      "Q-TIME-03": {
+        "hits": 0,
+        "feature": "delay_rate",
+        "severity": "WARN"
+      },
+      "Q-TIME-01": {
+        "hits": 0,
+        "feature": "etl_duration_sec",
+        "severity": "BLOCK"
+      }
+    },
+    "xgb_flagged_days": [],
+    "xgb_flagged_count": 0,
+    "xgb_top5": [
+      {
+        "dt": "2026-12-10",
+        "probability": 0.042619
+      },
+      {
+        "dt": "2026-12-11",
+        "probability": 0.042619
+      },
+      {
+        "dt": "2026-12-12",
+        "probability": 0.042619
+      },
+      {
+        "dt": "2026-12-13",
+        "probability": 0.042619
+      },
+      {
+        "dt": "2026-12-14",
+        "probability": 0.042619
+      }
+    ],
+    "isolation_forest_flagged_days": [
+      "2026-10-11",
+      "2026-11-27",
+      "2026-12-01",
+      "2026-12-21"
+    ],
+    "isolation_forest_flagged_count": 4,
+    "isolation_forest_top5": [
+      {
+        "dt": "2026-12-01",
+        "anomaly_score": 0.715335
+      },
+      {
+        "dt": "2026-10-11",
+        "anomaly_score": 0.649679
+      },
+      {
+        "dt": "2026-11-27",
+        "anomaly_score": 0.602686
+      },
+      {
+        "dt": "2026-12-21",
+        "anomaly_score": 0.590898
+      },
+      {
+        "dt": "2026-10-10",
+        "anomaly_score": 0.590861
+      }
+    ]
+  },
+  "shap": {
+    "method": "shap.TreeExplainer (tree_path_dependent, margin/log-odds 空间) on historical_envelope_indicator 变换后的特征",
+    "additivity_formula": "base_value + sum(shap_values) ≈ prediction_margin",
+    "base_value_source": "XGBoost booster pred_contribs bias 列（模型真实 margin 常数项；shap expected_value 对 XGBoost 3.x boost_from_average 的 base_score 解析存在系统性偏移，已校正）",
+    "validated_anomalies": 15,
+    "count": 15,
+    "all_passed": true,
+    "passed_count": 15,
+    "max_abs_error": 0.0,
+    "max_probability_error": 0.0,
+    "expected_feature_in_top3_count": 15,
+    "expected_feature_in_top3_rate": 1.0,
+    "expected_dimension_top1_count": 15,
+    "expected_dimension_top1_rate": 1.0,
+    "examples": [
+      {
+        "dt": "2026-07-10",
+        "anomaly_type": "etl_slow",
+        "model_probability": 0.843162,
+        "additivity_passed": true,
+        "additivity_error": 0.0,
+        "shap_top3": [
+          {
+            "feature": "etl_duration_sec",
+            "business_dimension": "upstream_delay",
+            "contribution": "77.2%",
+            "contribution_pct": 77.2417,
+            "shap_value": 4.2686,
+            "feature_value": 1.0,
+            "direction": "increases_anomaly_score"
+          },
+          {
+            "feature": "row_count",
+            "business_dimension": "order_volume",
+            "contribution": "8.1%",
+            "contribution_pct": 8.0549,
+            "shap_value": -0.445134,
+            "feature_value": 0.5,
+            "direction": "decreases_anomaly_score"
+          },
+          {
+            "feature": "delay_rate",
+            "business_dimension": "upstream_delay",
+            "contribution": "6.2%",
+            "contribution_pct": 6.2155,
+            "shap_value": -0.343484,
+            "feature_value": 0.5,
+            "direction": "decreases_anomaly_score"
+          }
+        ],
+        "dimension_contributions": [
+          {
+            "business_dimension": "upstream_delay",
+            "shap_sum": 3.925116,
+            "contribution_pct": 83.4572,
+            "contribution": "83.5%",
+            "direction": "increases_anomaly_score"
+          },
+          {
+            "business_dimension": "order_volume",
+            "shap_sum": -0.445134,
+            "contribution_pct": 8.0548,
+            "contribution": "8.1%",
+            "direction": "decreases_anomaly_score"
+          },
+          {
+            "business_dimension": "payment_reconciliation",
+            "shap_sum": -0.248338,
+            "contribution_pct": 4.4938,
+            "contribution": "4.5%",
+            "direction": "decreases_anomaly_score"
+          },
+          {
+            "business_dimension": "data_completeness",
+            "shap_sum": -0.22073,
+            "contribution_pct": 3.9942,
+            "contribution": "4.0%",
+            "direction": "decreases_anomaly_score"
+          },
+          {
+            "business_dimension": "calendar_effect",
+            "shap_sum": 0.0,
+            "contribution_pct": 0.0,
+            "contribution": "0.0%",
+            "direction": "neutral"
+          }
+        ]
+      },
+      {
+        "dt": "2026-07-11",
+        "anomaly_type": "subtle_null",
+        "model_probability": 0.774862,
+        "additivity_passed": true,
+        "additivity_error": 0.0,
+        "shap_top3": [
+          {
+            "feature": "null_rate",
+            "business_dimension": "data_completeness",
+            "contribution": "73.8%",
+            "contribution_pct": 73.8458,
+            "shap_value": 3.971562,
+            "feature_value": 1.0,
+            "direction": "increases_anomaly_score"
+          },
+          {
+            "feature": "row_count",
+            "business_dimension": "order_volume",
+            "contribution": "10.9%",
+            "contribution_pct": 10.8765,
+            "shap_value": -0.58496,
+            "feature_value": 0.5,
+            "direction": "decreases_anomaly_score"
+          },
+          {
+            "feature": "delay_rate",
+            "business_dimension": "upstream_delay",
+            "contribution": "6.4%",
+            "contribution_pct": 6.3911,
+            "shap_value": -0.343726,
+            "feature_value": 0.5,
+            "direction": "decreases_anomaly_score"
+          }
+        ],
+        "dimension_contributions": [
+          {
+            "business_dimension": "data_completeness",
+            "shap_sum": 3.971562,
+            "contribution_pct": 73.8458,
+            "contribution": "73.8%",
+            "direction": "increases_anomaly_score"
+          },
+          {
+            "business_dimension": "upstream_delay",
+            "shap_sum": -0.668114,
+            "contribution_pct": 12.4227,
+            "contribution": "12.4%",
+            "direction": "decreases_anomaly_score"
+          },
+          {
+            "business_dimension": "order_volume",
+            "shap_sum": -0.58496,
+            "contribution_pct": 10.8765,
+            "contribution": "10.9%",
+            "direction": "decreases_anomaly_score"
+          },
+          {
+            "business_dimension": "payment_reconciliation",
+            "shap_sum": -0.15355,
+            "contribution_pct": 2.8551,
+            "contribution": "2.9%",
+            "direction": "decreases_anomaly_score"
+          },
+          {
+            "business_dimension": "calendar_effect",
+            "shap_sum": 0.0,
+            "contribution_pct": 0.0,
+            "contribution": "0.0%",
+            "direction": "neutral"
+          }
+        ]
+      },
+      {
+        "dt": "2026-07-12",
+        "anomaly_type": "etl_slow",
+        "model_probability": 0.843162,
+        "additivity_passed": true,
+        "additivity_error": 0.0,
+        "shap_top3": [
+          {
+            "feature": "etl_duration_sec",
+            "business_dimension": "upstream_delay",
+            "contribution": "77.2%",
+            "contribution_pct": 77.2417,
+            "shap_value": 4.2686,
+            "feature_value": 1.0,
+            "direction": "increases_anomaly_score"
+          },
+          {
+            "feature": "row_count",
+            "business_dimension": "order_volume",
+            "contribution": "8.1%",
+            "contribution_pct": 8.0549,
+            "shap_value": -0.445134,
+            "feature_value": 0.5,
+            "direction": "decreases_anomaly_score"
+          },
+          {
+            "feature": "delay_rate",
+            "business_dimension": "upstream_delay",
+            "contribution": "6.2%",
+            "contribution_pct": 6.2155,
+            "shap_value": -0.343484,
+            "feature_value": 0.5,
+            "direction": "decreases_anomaly_score"
+          }
+        ],
+        "dimension_contributions": [
+          {
+            "business_dimension": "upstream_delay",
+            "shap_sum": 3.925116,
+            "contribution_pct": 83.4572,
+            "contribution": "83.5%",
+            "direction": "increases_anomaly_score"
+          },
+          {
+            "business_dimension": "order_volume",
+            "shap_sum": -0.445134,
+            "contribution_pct": 8.0548,
+            "contribution": "8.1%",
+            "direction": "decreases_anomaly_score"
+          },
+          {
+            "business_dimension": "payment_reconciliation",
+            "shap_sum": -0.248338,
+            "contribution_pct": 4.4938,
+            "contribution": "4.5%",
+            "direction": "decreases_anomaly_score"
+          },
+          {
+            "business_dimension": "data_completeness",
+            "shap_sum": -0.22073,
+            "contribution_pct": 3.9942,
+            "contribution": "4.0%",
+            "direction": "decreases_anomaly_score"
+          },
+          {
+            "business_dimension": "calendar_effect",
+            "shap_sum": 0.0,
+            "contribution_pct": 0.0,
+            "contribution": "0.0%",
+            "direction": "neutral"
+          }
+        ]
+      },
+      {
+        "dt": "2026-07-27",
+        "anomaly_type": "null_spike",
+        "model_probability": 0.774862,
+        "additivity_passed": true,
+        "additivity_error": 0.0,
+        "shap_top3": [
+          {
+            "feature": "null_rate",
+            "business_dimension": "data_completeness",
+            "contribution": "73.8%",
+            "contribution_pct": 73.8458,
+            "shap_value": 3.971562,
+            "feature_value": 1.0,
+            "direction": "increases_anomaly_score"
+          },
+          {
+            "feature": "row_count",
+            "business_dimension": "order_volume",
+            "contribution": "10.9%",
+            "contribution_pct": 10.8765,
+            "shap_value": -0.58496,
+            "feature_value": 0.5,
+            "direction": "decreases_anomaly_score"
+          },
+          {
+            "feature": "delay_rate",
+            "business_dimension": "upstream_delay",
+            "contribution": "6.4%",
+            "contribution_pct": 6.3911,
+            "shap_value": -0.343726,
+            "feature_value": 0.5,
+            "direction": "decreases_anomaly_score"
+          }
+        ],
+        "dimension_contributions": [
+          {
+            "business_dimension": "data_completeness",
+            "shap_sum": 3.971562,
+            "contribution_pct": 73.8458,
+            "contribution": "73.8%",
+            "direction": "increases_anomaly_score"
+          },
+          {
+            "business_dimension": "upstream_delay",
+            "shap_sum": -0.668114,
+            "contribution_pct": 12.4227,
+            "contribution": "12.4%",
+            "direction": "decreases_anomaly_score"
+          },
+          {
+            "business_dimension": "order_volume",
+            "shap_sum": -0.58496,
+            "contribution_pct": 10.8765,
+            "contribution": "10.9%",
+            "direction": "decreases_anomaly_score"
+          },
+          {
+            "business_dimension": "payment_reconciliation",
+            "shap_sum": -0.15355,
+            "contribution_pct": 2.8551,
+            "contribution": "2.9%",
+            "direction": "decreases_anomaly_score"
+          },
+          {
+            "business_dimension": "calendar_effect",
+            "shap_sum": 0.0,
+            "contribution_pct": 0.0,
+            "contribution": "0.0%",
+            "direction": "neutral"
+          }
+        ]
+      },
+      {
+        "dt": "2026-08-23",
+        "anomaly_type": "etl_soft",
+        "model_probability": 0.843162,
+        "additivity_passed": true,
+        "additivity_error": 0.0,
+        "shap_top3": [
+          {
+            "feature": "etl_duration_sec",
+            "business_dimension": "upstream_delay",
+            "contribution": "77.2%",
+            "contribution_pct": 77.2417,
+            "shap_value": 4.2686,
+            "feature_value": 1.0,
+            "direction": "increases_anomaly_score"
+          },
+          {
+            "feature": "row_count",
+            "business_dimension": "order_volume",
+            "contribution": "8.1%",
+            "contribution_pct": 8.0549,
+            "shap_value": -0.445134,
+            "feature_value": 0.5,
+            "direction": "decreases_anomaly_score"
+          },
+          {
+            "feature": "delay_rate",
+            "business_dimension": "upstream_delay",
+            "contribution": "6.2%",
+            "contribution_pct": 6.2155,
+            "shap_value": -0.343484,
+            "feature_value": 0.5,
+            "direction": "decreases_anomaly_score"
+          }
+        ],
+        "dimension_contributions": [
+          {
+            "business_dimension": "upstream_delay",
+            "shap_sum": 3.925116,
+            "contribution_pct": 83.4572,
+            "contribution": "83.5%",
+            "direction": "increases_anomaly_score"
+          },
+          {
+            "business_dimension": "order_volume",
+            "shap_sum": -0.445134,
+            "contribution_pct": 8.0548,
+            "contribution": "8.1%",
+            "direction": "decreases_anomaly_score"
+          },
+          {
+            "business_dimension": "payment_reconciliation",
+            "shap_sum": -0.248338,
+            "contribution_pct": 4.4938,
+            "contribution": "4.5%",
+            "direction": "decreases_anomaly_score"
+          },
+          {
+            "business_dimension": "data_completeness",
+            "shap_sum": -0.22073,
+            "contribution_pct": 3.9942,
+            "contribution": "4.0%",
+            "direction": "decreases_anomaly_score"
+          },
+          {
+            "business_dimension": "calendar_effect",
+            "shap_sum": 0.0,
+            "contribution_pct": 0.0,
+            "contribution": "0.0%",
+            "direction": "neutral"
+          }
+        ]
+      },
+      {
+        "dt": "2026-08-28",
+        "anomaly_type": "subtle_amt_mismatch",
+        "model_probability": 0.775329,
+        "additivity_passed": true,
+        "additivity_error": 0.0,
+        "shap_top3": [
+          {
+            "feature": "pay_diff_rate",
+            "business_dimension": "payment_reconciliation",
+            "contribution": "73.9%",
+            "contribution_pct": 73.9144,
+            "shap_value": 3.967978,
+            "feature_value": 1.0,
+            "direction": "increases_anomaly_score"
+          },
+          {
+            "feature": "row_count",
+            "business_dimension": "order_volume",
+            "contribution": "10.5%",
+            "contribution_pct": 10.462,
+            "shap_value": -0.561634,
+            "feature_value": 0.5,
+            "direction": "decreases_anomaly_score"
+          },
+          {
+            "feature": "etl_duration_sec",
+            "business_dimension": "upstream_delay",
+            "contribution": "6.5%",
+            "contribution_pct": 6.4865,
+            "shap_value": -0.348216,
+            "feature_value": 0.5,
+            "direction": "decreases_anomaly_score"
+          }
+        ],
+        "dimension_contributions": [
+          {
+            "business_dimension": "payment_reconciliation",
+            "shap_sum": 3.967978,
+            "contribution_pct": 73.9144,
+            "contribution": "73.9%",
+            "direction": "increases_anomaly_score"
+          },
+          {
+            "business_dimension": "upstream_delay",
+            "shap_sum": -0.691076,
+            "contribution_pct": 12.8732,
+            "contribution": "12.9%",
+            "direction": "decreases_anomaly_score"
+          },
+          {
+            "business_dimension": "order_volume",
+            "shap_sum": -0.561634,
+            "contribution_pct": 10.462,
+            "contribution": "10.5%",
+            "direction": "decreases_anomaly_score"
+          },
+          {
+            "business_dimension": "data_completeness",
+            "shap_sum": -0.147652,
+            "contribution_pct": 2.7504,
+            "contribution": "2.8%",
+            "direction": "decreases_anomaly_score"
+          },
+          {
+            "business_dimension": "calendar_effect",
+            "shap_sum": 0.0,
+            "contribution_pct": 0.0,
+            "contribution": "0.0%",
+            "direction": "neutral"
+          }
+        ]
+      },
+      {
+        "dt": "2026-08-29",
+        "anomaly_type": "amt_mismatch",
+        "model_probability": 0.775329,
+        "additivity_passed": true,
+        "additivity_error": 0.0,
+        "shap_top3": [
+          {
+            "feature": "pay_diff_rate",
+            "business_dimension": "payment_reconciliation",
+            "contribution": "73.9%",
+            "contribution_pct": 73.9144,
+            "shap_value": 3.967978,
+            "feature_value": 1.0,
+            "direction": "increases_anomaly_score"
+          },
+          {
+            "feature": "row_count",
+            "business_dimension": "order_volume",
+            "contribution": "10.5%",
+            "contribution_pct": 10.462,
+            "shap_value": -0.561634,
+            "feature_value": 0.5,
+            "direction": "decreases_anomaly_score"
+          },
+          {
+            "feature": "etl_duration_sec",
+            "business_dimension": "upstream_delay",
+            "contribution": "6.5%",
+            "contribution_pct": 6.4865,
+            "shap_value": -0.348216,
+            "feature_value": 0.5,
+            "direction": "decreases_anomaly_score"
+          }
+        ],
+        "dimension_contributions": [
+          {
+            "business_dimension": "payment_reconciliation",
+            "shap_sum": 3.967978,
+            "contribution_pct": 73.9144,
+            "contribution": "73.9%",
+            "direction": "increases_anomaly_score"
+          },
+          {
+            "business_dimension": "upstream_delay",
+            "shap_sum": -0.691076,
+            "contribution_pct": 12.8732,
+            "contribution": "12.9%",
+            "direction": "decreases_anomaly_score"
+          },
+          {
+            "business_dimension": "order_volume",
+            "shap_sum": -0.561634,
+            "contribution_pct": 10.462,
+            "contribution": "10.5%",
+            "direction": "decreases_anomaly_score"
+          },
+          {
+            "business_dimension": "data_completeness",
+            "shap_sum": -0.147652,
+            "contribution_pct": 2.7504,
+            "contribution": "2.8%",
+            "direction": "decreases_anomaly_score"
+          },
+          {
+            "business_dimension": "calendar_effect",
+            "shap_sum": 0.0,
+            "contribution_pct": 0.0,
+            "contribution": "0.0%",
+            "direction": "neutral"
+          }
+        ]
+      },
+      {
+        "dt": "2026-09-01",
+        "anomaly_type": "row_surge",
+        "model_probability": 0.764485,
+        "additivity_passed": true,
+        "additivity_error": 0.0,
+        "shap_top3": [
+          {
+            "feature": "row_count",
+            "business_dimension": "order_volume",
+            "contribution": "77.3%",
+            "contribution_pct": 77.3315,
+            "shap_value": 3.54579,
+            "feature_value": 1.0,
+            "direction": "increases_anomaly_score"
+          },
+          {
+            "feature": "etl_duration_sec",
+            "business_dimension": "upstream_delay",
+            "contribution": "7.4%",
+            "contribution_pct": 7.4497,
+            "shap_value": -0.341583,
+            "feature_value": 0.5,
+            "direction": "decreases_anomaly_score"
+          },
+          {
+            "feature": "pay_diff_rate",
+            "business_dimension": "payment_reconciliation",
+            "contribution": "5.2%",
+            "contribution_pct": 5.2416,
+            "shap_value": -0.240338,
+            "feature_value": 0.5,
+            "direction": "decreases_anomaly_score"
+          }
+        ],
+        "dimension_contributions": [
+          {
+            "business_dimension": "order_volume",
+            "shap_sum": 3.54579,
+            "contribution_pct": 77.3315,
+            "contribution": "77.3%",
+            "direction": "increases_anomaly_score"
+          },
+          {
+            "business_dimension": "upstream_delay",
+            "shap_sum": -0.571281,
+            "contribution_pct": 12.4593,
+            "contribution": "12.5%",
+            "direction": "decreases_anomaly_score"
+          },
+          {
+            "business_dimension": "payment_reconciliation",
+            "shap_sum": -0.240338,
+            "contribution_pct": 5.2416,
+            "contribution": "5.2%",
+            "direction": "decreases_anomaly_score"
+          },
+          {
+            "business_dimension": "data_completeness",
+            "shap_sum": -0.227774,
+            "contribution_pct": 4.9676,
+            "contribution": "5.0%",
+            "direction": "decreases_anomaly_score"
+          },
+          {
+            "business_dimension": "calendar_effect",
+            "shap_sum": 0.0,
+            "contribution_pct": 0.0,
+            "contribution": "0.0%",
+            "direction": "neutral"
+          }
+        ]
+      },
+      {
+        "dt": "2026-10-19",
+        "anomaly_type": "subtle_row_drop",
+        "model_probability": 0.843623,
+        "additivity_passed": true,
+        "additivity_error": 0.0,
+        "shap_top3": [
+          {
+            "feature": "row_count",
+            "business_dimension": "order_volume",
+            "contribution": "79.9%",
+            "contribution_pct": 79.8518,
+            "shap_value": 4.031671,
+            "feature_value": 0.0,
+            "direction": "increases_anomaly_score"
+          },
+          {
+            "feature": "delay_rate",
+            "business_dimension": "upstream_delay",
+            "contribution": "6.7%",
+            "contribution_pct": 6.7009,
+            "shap_value": -0.338326,
+            "feature_value": 0.5,
+            "direction": "decreases_anomaly_score"
+          },
+          {
+            "feature": "null_rate",
+            "business_dimension": "data_completeness",
+            "contribution": "4.7%",
+            "contribution_pct": 4.679,
+            "shap_value": -0.236242,
+            "feature_value": 0.5,
+            "direction": "decreases_anomaly_score"
+          }
+        ],
+        "dimension_contributions": [
+          {
+            "business_dimension": "order_volume",
+            "shap_sum": 4.031671,
+            "contribution_pct": 79.8518,
+            "contribution": "79.9%",
+            "direction": "increases_anomaly_score"
+          },
+          {
+            "business_dimension": "upstream_delay",
+            "shap_sum": -0.547673,
+            "contribution_pct": 10.8473,
+            "contribution": "10.8%",
+            "direction": "decreases_anomaly_score"
+          },
+          {
+            "business_dimension": "data_completeness",
+            "shap_sum": -0.236242,
+            "contribution_pct": 4.679,
+            "contribution": "4.7%",
+            "direction": "decreases_anomaly_score"
+          },
+          {
+            "business_dimension": "payment_reconciliation",
+            "shap_sum": -0.233356,
+            "contribution_pct": 4.6219,
+            "contribution": "4.6%",
+            "direction": "decreases_anomaly_score"
+          },
+          {
+            "business_dimension": "calendar_effect",
+            "shap_sum": 0.0,
+            "contribution_pct": 0.0,
+            "contribution": "0.0%",
+            "direction": "neutral"
+          }
+        ]
+      },
+      {
+        "dt": "2026-10-26",
+        "anomaly_type": "delay_spike",
+        "model_probability": 0.840478,
+        "additivity_passed": true,
+        "additivity_error": 0.0,
+        "shap_top3": [
+          {
+            "feature": "delay_rate",
+            "business_dimension": "upstream_delay",
+            "contribution": "76.9%",
+            "contribution_pct": 76.8921,
+            "shap_value": 4.27571,
+            "feature_value": 1.0,
+            "direction": "increases_anomaly_score"
+          },
+          {
+            "feature": "row_count",
+            "business_dimension": "order_volume",
+            "contribution": "8.7%",
+            "contribution_pct": 8.6595,
+            "shap_value": -0.481525,
+            "feature_value": 0.5,
+            "direction": "decreases_anomaly_score"
+          },
+          {
+            "feature": "etl_duration_sec",
+            "business_dimension": "upstream_delay",
+            "contribution": "6.0%",
+            "contribution_pct": 6.0337,
+            "shap_value": -0.335512,
+            "feature_value": 0.5,
+            "direction": "decreases_anomaly_score"
+          }
+        ],
+        "dimension_contributions": [
+          {
+            "business_dimension": "upstream_delay",
+            "shap_sum": 3.940198,
+            "contribution_pct": 82.9258,
+            "contribution": "82.9%",
+            "direction": "increases_anomaly_score"
+          },
+          {
+            "business_dimension": "order_volume",
+            "shap_sum": -0.481525,
+            "contribution_pct": 8.6595,
+            "contribution": "8.7%",
+            "direction": "decreases_anomaly_score"
+          },
+          {
+            "business_dimension": "payment_reconciliation",
+            "shap_sum": -0.239532,
+            "contribution_pct": 4.3076,
+            "contribution": "4.3%",
+            "direction": "decreases_anomaly_score"
+          },
+          {
+            "business_dimension": "data_completeness",
+            "shap_sum": -0.228383,
+            "contribution_pct": 4.1071,
+            "contribution": "4.1%",
+            "direction": "decreases_anomaly_score"
+          },
+          {
+            "business_dimension": "calendar_effect",
+            "shap_sum": 0.0,
+            "contribution_pct": 0.0,
+            "contribution": "0.0%",
+            "direction": "neutral"
+          }
+        ]
+      },
+      {
+        "dt": "2026-11-10",
+        "anomaly_type": "delay_spike",
+        "model_probability": 0.840478,
+        "additivity_passed": true,
+        "additivity_error": 0.0,
+        "shap_top3": [
+          {
+            "feature": "delay_rate",
+            "business_dimension": "upstream_delay",
+            "contribution": "76.9%",
+            "contribution_pct": 76.8921,
+            "shap_value": 4.27571,
+            "feature_value": 1.0,
+            "direction": "increases_anomaly_score"
+          },
+          {
+            "feature": "row_count",
+            "business_dimension": "order_volume",
+            "contribution": "8.7%",
+            "contribution_pct": 8.6595,
+            "shap_value": -0.481525,
+            "feature_value": 0.5,
+            "direction": "decreases_anomaly_score"
+          },
+          {
+            "feature": "etl_duration_sec",
+            "business_dimension": "upstream_delay",
+            "contribution": "6.0%",
+            "contribution_pct": 6.0337,
+            "shap_value": -0.335512,
+            "feature_value": 0.5,
+            "direction": "decreases_anomaly_score"
+          }
+        ],
+        "dimension_contributions": [
+          {
+            "business_dimension": "upstream_delay",
+            "shap_sum": 3.940198,
+            "contribution_pct": 82.9258,
+            "contribution": "82.9%",
+            "direction": "increases_anomaly_score"
+          },
+          {
+            "business_dimension": "order_volume",
+            "shap_sum": -0.481525,
+            "contribution_pct": 8.6595,
+            "contribution": "8.7%",
+            "direction": "decreases_anomaly_score"
+          },
+          {
+            "business_dimension": "payment_reconciliation",
+            "shap_sum": -0.239532,
+            "contribution_pct": 4.3076,
+            "contribution": "4.3%",
+            "direction": "decreases_anomaly_score"
+          },
+          {
+            "business_dimension": "data_completeness",
+            "shap_sum": -0.228383,
+            "contribution_pct": 4.1071,
+            "contribution": "4.1%",
+            "direction": "decreases_anomaly_score"
+          },
+          {
+            "business_dimension": "calendar_effect",
+            "shap_sum": 0.0,
+            "contribution_pct": 0.0,
+            "contribution": "0.0%",
+            "direction": "neutral"
+          }
+        ]
+      },
+      {
+        "dt": "2026-11-20",
+        "anomaly_type": "subtle_delay",
+        "model_probability": 0.840478,
+        "additivity_passed": true,
+        "additivity_error": 0.0,
+        "shap_top3": [
+          {
+            "feature": "delay_rate",
+            "business_dimension": "upstream_delay",
+            "contribution": "76.9%",
+            "contribution_pct": 76.8921,
+            "shap_value": 4.27571,
+            "feature_value": 1.0,
+            "direction": "increases_anomaly_score"
+          },
+          {
+            "feature": "row_count",
+            "business_dimension": "order_volume",
+            "contribution": "8.7%",
+            "contribution_pct": 8.6595,
+            "shap_value": -0.481525,
+            "feature_value": 0.5,
+            "direction": "decreases_anomaly_score"
+          },
+          {
+            "feature": "etl_duration_sec",
+            "business_dimension": "upstream_delay",
+            "contribution": "6.0%",
+            "contribution_pct": 6.0337,
+            "shap_value": -0.335512,
+            "feature_value": 0.5,
+            "direction": "decreases_anomaly_score"
+          }
+        ],
+        "dimension_contributions": [
+          {
+            "business_dimension": "upstream_delay",
+            "shap_sum": 3.940198,
+            "contribution_pct": 82.9258,
+            "contribution": "82.9%",
+            "direction": "increases_anomaly_score"
+          },
+          {
+            "business_dimension": "order_volume",
+            "shap_sum": -0.481525,
+            "contribution_pct": 8.6595,
+            "contribution": "8.7%",
+            "direction": "decreases_anomaly_score"
+          },
+          {
+            "business_dimension": "payment_reconciliation",
+            "shap_sum": -0.239532,
+            "contribution_pct": 4.3076,
+            "contribution": "4.3%",
+            "direction": "decreases_anomaly_score"
+          },
+          {
+            "business_dimension": "data_completeness",
+            "shap_sum": -0.228383,
+            "contribution_pct": 4.1071,
+            "contribution": "4.1%",
+            "direction": "decreases_anomaly_score"
+          },
+          {
+            "business_dimension": "calendar_effect",
+            "shap_sum": 0.0,
+            "contribution_pct": 0.0,
+            "contribution": "0.0%",
+            "direction": "neutral"
+          }
+        ]
+      },
+      {
+        "dt": "2026-11-24",
+        "anomaly_type": "row_drop",
+        "model_probability": 0.843623,
+        "additivity_passed": true,
+        "additivity_error": 0.0,
+        "shap_top3": [
+          {
+            "feature": "row_count",
+            "business_dimension": "order_volume",
+            "contribution": "79.9%",
+            "contribution_pct": 79.8518,
+            "shap_value": 4.031671,
+            "feature_value": 0.0,
+            "direction": "increases_anomaly_score"
+          },
+          {
+            "feature": "delay_rate",
+            "business_dimension": "upstream_delay",
+            "contribution": "6.7%",
+            "contribution_pct": 6.7009,
+            "shap_value": -0.338326,
+            "feature_value": 0.5,
+            "direction": "decreases_anomaly_score"
+          },
+          {
+            "feature": "null_rate",
+            "business_dimension": "data_completeness",
+            "contribution": "4.7%",
+            "contribution_pct": 4.679,
+            "shap_value": -0.236242,
+            "feature_value": 0.5,
+            "direction": "decreases_anomaly_score"
+          }
+        ],
+        "dimension_contributions": [
+          {
+            "business_dimension": "order_volume",
+            "shap_sum": 4.031671,
+            "contribution_pct": 79.8518,
+            "contribution": "79.9%",
+            "direction": "increases_anomaly_score"
+          },
+          {
+            "business_dimension": "upstream_delay",
+            "shap_sum": -0.547673,
+            "contribution_pct": 10.8473,
+            "contribution": "10.8%",
+            "direction": "decreases_anomaly_score"
+          },
+          {
+            "business_dimension": "data_completeness",
+            "shap_sum": -0.236242,
+            "contribution_pct": 4.679,
+            "contribution": "4.7%",
+            "direction": "decreases_anomaly_score"
+          },
+          {
+            "business_dimension": "payment_reconciliation",
+            "shap_sum": -0.233356,
+            "contribution_pct": 4.6219,
+            "contribution": "4.6%",
+            "direction": "decreases_anomaly_score"
+          },
+          {
+            "business_dimension": "calendar_effect",
+            "shap_sum": 0.0,
+            "contribution_pct": 0.0,
+            "contribution": "0.0%",
+            "direction": "neutral"
+          }
+        ]
+      },
+      {
+        "dt": "2026-12-05",
+        "anomaly_type": "row_drop",
+        "model_probability": 0.843623,
+        "additivity_passed": true,
+        "additivity_error": 0.0,
+        "shap_top3": [
+          {
+            "feature": "row_count",
+            "business_dimension": "order_volume",
+            "contribution": "79.9%",
+            "contribution_pct": 79.8518,
+            "shap_value": 4.031671,
+            "feature_value": 0.0,
+            "direction": "increases_anomaly_score"
+          },
+          {
+            "feature": "delay_rate",
+            "business_dimension": "upstream_delay",
+            "contribution": "6.7%",
+            "contribution_pct": 6.7009,
+            "shap_value": -0.338326,
+            "feature_value": 0.5,
+            "direction": "decreases_anomaly_score"
+          },
+          {
+            "feature": "null_rate",
+            "business_dimension": "data_completeness",
+            "contribution": "4.7%",
+            "contribution_pct": 4.679,
+            "shap_value": -0.236242,
+            "feature_value": 0.5,
+            "direction": "decreases_anomaly_score"
+          }
+        ],
+        "dimension_contributions": [
+          {
+            "business_dimension": "order_volume",
+            "shap_sum": 4.031671,
+            "contribution_pct": 79.8518,
+            "contribution": "79.9%",
+            "direction": "increases_anomaly_score"
+          },
+          {
+            "business_dimension": "upstream_delay",
+            "shap_sum": -0.547673,
+            "contribution_pct": 10.8473,
+            "contribution": "10.8%",
+            "direction": "decreases_anomaly_score"
+          },
+          {
+            "business_dimension": "data_completeness",
+            "shap_sum": -0.236242,
+            "contribution_pct": 4.679,
+            "contribution": "4.7%",
+            "direction": "decreases_anomaly_score"
+          },
+          {
+            "business_dimension": "payment_reconciliation",
+            "shap_sum": -0.233356,
+            "contribution_pct": 4.6219,
+            "contribution": "4.6%",
+            "direction": "decreases_anomaly_score"
+          },
+          {
+            "business_dimension": "calendar_effect",
+            "shap_sum": 0.0,
+            "contribution_pct": 0.0,
+            "contribution": "0.0%",
+            "direction": "neutral"
+          }
+        ]
+      },
+      {
+        "dt": "2026-12-17",
+        "anomaly_type": "subtle_row_surge",
+        "model_probability": 0.764485,
+        "additivity_passed": true,
+        "additivity_error": 0.0,
+        "shap_top3": [
+          {
+            "feature": "row_count",
+            "business_dimension": "order_volume",
+            "contribution": "77.3%",
+            "contribution_pct": 77.3315,
+            "shap_value": 3.54579,
+            "feature_value": 1.0,
+            "direction": "increases_anomaly_score"
+          },
+          {
+            "feature": "etl_duration_sec",
+            "business_dimension": "upstream_delay",
+            "contribution": "7.4%",
+            "contribution_pct": 7.4497,
+            "shap_value": -0.341583,
+            "feature_value": 0.5,
+            "direction": "decreases_anomaly_score"
+          },
+          {
+            "feature": "pay_diff_rate",
+            "business_dimension": "payment_reconciliation",
+            "contribution": "5.2%",
+            "contribution_pct": 5.2416,
+            "shap_value": -0.240338,
+            "feature_value": 0.5,
+            "direction": "decreases_anomaly_score"
+          }
+        ],
+        "dimension_contributions": [
+          {
+            "business_dimension": "order_volume",
+            "shap_sum": 3.54579,
+            "contribution_pct": 77.3315,
+            "contribution": "77.3%",
+            "direction": "increases_anomaly_score"
+          },
+          {
+            "business_dimension": "upstream_delay",
+            "shap_sum": -0.571281,
+            "contribution_pct": 12.4593,
+            "contribution": "12.5%",
+            "direction": "decreases_anomaly_score"
+          },
+          {
+            "business_dimension": "payment_reconciliation",
+            "shap_sum": -0.240338,
+            "contribution_pct": 5.2416,
+            "contribution": "5.2%",
+            "direction": "decreases_anomaly_score"
+          },
+          {
+            "business_dimension": "data_completeness",
+            "shap_sum": -0.227774,
+            "contribution_pct": 4.9676,
+            "contribution": "5.0%",
+            "direction": "decreases_anomaly_score"
+          },
+          {
+            "business_dimension": "calendar_effect",
+            "shap_sum": 0.0,
+            "contribution_pct": 0.0,
+            "contribution": "0.0%",
+            "direction": "neutral"
+          }
+        ]
+      }
+    ]
+  },
+  "injection_events": [
+    {
+      "dt": "2026-07-10",
+      "day_index": 15,
+      "anomaly_type": "etl_slow",
+      "overt": true,
+      "feature": "etl_duration_sec",
+      "before": 2.15,
+      "after": 2174.1,
+      "description": "单日全链路 ETL 耗时 1850~2400s（超过 Q-TIME-01 1800s）"
+    },
+    {
+      "dt": "2026-07-11",
+      "day_index": 16,
+      "anomaly_type": "subtle_null",
+      "overt": false,
+      "feature": "null_rate",
+      "before": 0.0,
+      "after": 0.003619,
+      "description": "空值率 0.2%~0.4%（低于 Q-COMP-02 0.5%，真实基线为 0）"
+    },
+    {
+      "dt": "2026-07-12",
+      "day_index": 17,
+      "anomaly_type": "etl_slow",
+      "overt": true,
+      "feature": "etl_duration_sec",
+      "before": 2.16,
+      "after": 1853.57,
+      "description": "单日全链路 ETL 耗时 1850~2400s（超过 Q-TIME-01 1800s）"
+    },
+    {
+      "dt": "2026-07-27",
+      "day_index": 32,
+      "anomaly_type": "null_spike",
+      "overt": true,
+      "feature": "null_rate",
+      "before": 0.0,
+      "after": 0.025728,
+      "description": "关键列空值率 0.8%~3%（超过 Q-COMP-02 0.5%）"
+    },
+    {
+      "dt": "2026-08-23",
+      "day_index": 59,
+      "anomaly_type": "etl_soft",
+      "overt": false,
+      "feature": "etl_duration_sec",
+      "before": 2.16,
+      "after": 483.78,
+      "description": "ETL 耗时 400~520s（低于 Q-TIME-01 1800s，但为真实日常 ~2.2s 的百倍量级）"
+    },
+    {
+      "dt": "2026-08-28",
+      "day_index": 64,
+      "anomaly_type": "subtle_amt_mismatch",
+      "overt": false,
+      "feature": "pay_diff_rate",
+      "before": 0.0,
+      "after": 5.7e-05,
+      "description": "支付对账差异率 0.004%~0.009%（低于 Q-CONS-01 0.01%，真实基线为 0）"
+    },
+    {
+      "dt": "2026-08-29",
+      "day_index": 65,
+      "anomaly_type": "amt_mismatch",
+      "overt": true,
+      "feature": "pay_diff_rate",
+      "before": 0.0,
+      "after": 0.011421,
+      "description": "跨库支付对账差异率 0.8%~3%（超过 Q-CONS-01 0.01%）"
+    },
+    {
+      "dt": "2026-09-01",
+      "day_index": 68,
+      "anomaly_type": "row_surge",
+      "overt": true,
+      "feature": "row_count",
+      "before": 592.0,
+      "after": 873.0,
+      "description": "分区行数骤增 35%~48%（超过 Q-STAB-01 +20% 上界）",
+      "row_wow_ratio_after": 0.520906,
+      "row_ma7_ratio_after": 0.586449
+    },
+    {
+      "dt": "2026-10-19",
+      "day_index": 116,
+      "anomaly_type": "subtle_row_drop",
+      "overt": false,
+      "feature": "row_count",
+      "before": 516.0,
+      "after": 444.0,
+      "description": "行数下降 12%~15%（Q-STAB-01 未触发但偏离真实基线）",
+      "row_wow_ratio_after": -0.152672,
+      "row_ma7_ratio_after": -0.183824
+    },
+    {
+      "dt": "2026-10-26",
+      "day_index": 123,
+      "anomaly_type": "delay_spike",
+      "overt": true,
+      "feature": "delay_rate",
+      "before": 0.080614,
+      "after": 0.302057,
+      "description": "履约延迟率飙升至 29%~42%（超过 Q-TIME-03 15% 与 Q-TIME-07 25%）"
+    },
+    {
+      "dt": "2026-11-10",
+      "day_index": 138,
+      "anomaly_type": "delay_spike",
+      "overt": true,
+      "feature": "delay_rate",
+      "before": 0.082692,
+      "after": 0.302573,
+      "description": "履约延迟率飙升至 29%~42%（超过 Q-TIME-03 15% 与 Q-TIME-07 25%）"
+    },
+    {
+      "dt": "2026-11-20",
+      "day_index": 148,
+      "anomaly_type": "subtle_delay",
+      "overt": false,
+      "feature": "delay_rate",
+      "before": 0.069982,
+      "after": 0.142712,
+      "description": "履约延迟率 13%~14.5%（低于 Q-TIME-03 15%，但高于真实日基线最大值）"
+    },
+    {
+      "dt": "2026-11-24",
+      "day_index": 152,
+      "anomaly_type": "row_drop",
+      "overt": true,
+      "feature": "row_count",
+      "before": 614.0,
+      "after": 375.0,
+      "description": "分区行数骤降 35%~45%（超过 Q-STAB-01 -20% 下界）",
+      "row_wow_ratio_after": -0.348958,
+      "row_ma7_ratio_after": -0.325886
+    },
+    {
+      "dt": "2026-12-05",
+      "day_index": 163,
+      "anomaly_type": "row_drop",
+      "overt": true,
+      "feature": "row_count",
+      "before": 566.0,
+      "after": 357.0,
+      "description": "分区行数骤降 35%~45%（超过 Q-STAB-01 -20% 下界）",
+      "row_wow_ratio_after": -0.395939,
+      "row_ma7_ratio_after": -0.384937
+    },
+    {
+      "dt": "2026-12-17",
+      "day_index": 175,
+      "anomaly_type": "subtle_row_surge",
+      "overt": false,
+      "feature": "row_count",
+      "before": 575.0,
+      "after": 667.0,
+      "description": "行数上升 13%~17%（Q-STAB-01 未触发但偏离真实基线）",
+      "row_wow_ratio_after": 0.188948,
+      "row_ma7_ratio_after": 0.195035
+    }
+  ],
+  "model": {
+    "xgb_params": {
+      "objective": "binary:logistic",
+      "base_score": null,
+      "booster": null,
+      "callbacks": null,
+      "colsample_bylevel": null,
+      "colsample_bynode": null,
+      "colsample_bytree": 1.0,
+      "device": null,
+      "early_stopping_rounds": null,
+      "enable_categorical": false,
+      "eval_metric": "logloss",
+      "feature_types": null,
+      "gamma": null,
+      "grow_policy": null,
+      "importance_type": null,
+      "interaction_constraints": null,
+      "learning_rate": 0.1,
+      "max_bin": null,
+      "max_cat_threshold": null,
+      "max_cat_to_onehot": null,
+      "max_delta_step": null,
+      "max_depth": 2,
+      "max_leaves": null,
+      "min_child_weight": 0.01,
+      "missing": null,
+      "monotone_constraints": null,
+      "multi_strategy": null,
+      "n_estimators": 100,
+      "n_jobs": 1,
+      "num_parallel_tree": null,
+      "random_state": 42,
+      "reg_alpha": null,
+      "reg_lambda": 1.0,
+      "sampling_method": null,
+      "scale_pos_weight": 3.0,
+      "subsample": 1.0,
+      "tree_method": "hist",
+      "validate_parameters": null,
+      "verbosity": 0
+    },
+    "threshold": 0.5,
+    "artifact_path": null
+  },
+  "runtime_sec": 1.719,
+  "feature_build_sec": 3.986,
+  "total_wall_sec": 6.206
+}

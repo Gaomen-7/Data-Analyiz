@@ -1,0 +1,2739 @@
+{
+  "task": "T8",
+  "generated_at": "2026-12-22T22:10:18+08:00",
+  "data_source_tag": "SYNTHETIC_OLIST_SCHEMA",
+  "feature_columns": [
+    "row_count",
+    "row_wow_ratio",
+    "row_ma7_ratio",
+    "null_rate",
+    "pay_diff_rate",
+    "etl_duration_sec",
+    "day_of_week",
+    "is_weekend",
+    "delay_rate"
+  ],
+  "feature_business_dimensions": {
+    "row_count": "order_volume",
+    "row_wow_ratio": "order_volume",
+    "row_ma7_ratio": "order_volume",
+    "null_rate": "data_completeness",
+    "pay_diff_rate": "payment_reconciliation",
+    "etl_duration_sec": "upstream_delay",
+    "day_of_week": "calendar_effect",
+    "is_weekend": "calendar_effect",
+    "delay_rate": "upstream_delay"
+  },
+  "additivity_summary": {
+    "count": 15,
+    "all_passed": true,
+    "passed_count": 15,
+    "max_abs_error": 0.0,
+    "max_probability_error": 0.0,
+    "formula": "base_value + sum(shap_values) ≈ prediction_margin",
+    "abs_tol": 0.0001,
+    "rel_tol": 0.0001
+  },
+  "feature_transform": {
+    "method": "historical_envelope_indicator",
+    "description": "低于真实 180 天基线 min -> 0.0；包络内 -> 0.5；高于 max -> 1.0；日历特征保留 min-max 归一化",
+    "baseline_rows": 180,
+    "baseline_date_range": [
+      "2026-06-25",
+      "2026-12-21"
+    ],
+    "envelope_features": [
+      "row_count",
+      "row_wow_ratio",
+      "row_ma7_ratio",
+      "null_rate",
+      "pay_diff_rate",
+      "etl_duration_sec",
+      "delay_rate"
+    ],
+    "calendar_features": [
+      "day_of_week",
+      "is_weekend"
+    ],
+    "inside_value": 0.5,
+    "bounds": {
+      "row_count": {
+        "min": 488.0,
+        "max": 622.0
+      },
+      "row_wow_ratio": {
+        "min": -0.131624,
+        "max": 0.220238
+      },
+      "row_ma7_ratio": {
+        "min": -0.104569,
+        "max": 0.103749
+      },
+      "null_rate": {
+        "min": 0.0,
+        "max": 0.0
+      },
+      "pay_diff_rate": {
+        "min": 0.0,
+        "max": 0.0
+      },
+      "etl_duration_sec": {
+        "min": 2.15,
+        "max": 174.36
+      },
+      "day_of_week": {
+        "min": 0.0,
+        "max": 6.0
+      },
+      "is_weekend": {
+        "min": 0.0,
+        "max": 1.0
+      },
+      "delay_rate": {
+        "min": 0.046041,
+        "max": 0.116466
+      }
+    }
+  },
+  "attribution_accuracy": {
+    "expected_feature_in_top3": "15/15",
+    "expected_dimension_is_top1": "15/15"
+  },
+  "anomaly_explanations": [
+    {
+      "dt": "2026-07-10",
+      "anomaly_type": "etl_slow",
+      "overt": true,
+      "injected_feature": "etl_duration_sec",
+      "before": 2.15,
+      "after": 2174.1,
+      "model_input_transform": "historical_envelope_indicator",
+      "model_probability": 0.843162,
+      "expected_features": [
+        "etl_duration_sec"
+      ],
+      "expected_feature_in_top3": true,
+      "expected_dimension_is_top1": true,
+      "base_value": -1.328966,
+      "shap_expected_value": -1.142857,
+      "prediction_margin": 1.681947,
+      "shap_sum": 3.010914,
+      "base_plus_shap": 1.681947,
+      "additivity_error": 0.0,
+      "additivity_relative_error": 0.0,
+      "additivity_passed": true,
+      "prediction_probability": 0.843162,
+      "probability_from_margin": 0.843162,
+      "probability_consistency_error": 0.0,
+      "contributions": [
+        {
+          "feature": "etl_duration_sec",
+          "business_dimension": "upstream_delay",
+          "feature_value": 1.0,
+          "shap_value": 4.2686,
+          "contribution_pct": 77.2417,
+          "contribution": "77.2%",
+          "direction": "increases_anomaly_score"
+        },
+        {
+          "feature": "row_count",
+          "business_dimension": "order_volume",
+          "feature_value": 0.5,
+          "shap_value": -0.445134,
+          "contribution_pct": 8.0549,
+          "contribution": "8.1%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "delay_rate",
+          "business_dimension": "upstream_delay",
+          "feature_value": 0.5,
+          "shap_value": -0.343484,
+          "contribution_pct": 6.2155,
+          "contribution": "6.2%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "pay_diff_rate",
+          "business_dimension": "payment_reconciliation",
+          "feature_value": 0.5,
+          "shap_value": -0.248338,
+          "contribution_pct": 4.4938,
+          "contribution": "4.5%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "null_rate",
+          "business_dimension": "data_completeness",
+          "feature_value": 0.5,
+          "shap_value": -0.22073,
+          "contribution_pct": 3.9942,
+          "contribution": "4.0%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "row_wow_ratio",
+          "business_dimension": "order_volume",
+          "feature_value": 0.5,
+          "shap_value": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        },
+        {
+          "feature": "row_ma7_ratio",
+          "business_dimension": "order_volume",
+          "feature_value": 0.5,
+          "shap_value": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        },
+        {
+          "feature": "day_of_week",
+          "business_dimension": "calendar_effect",
+          "feature_value": 0.666667,
+          "shap_value": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        },
+        {
+          "feature": "is_weekend",
+          "business_dimension": "calendar_effect",
+          "feature_value": 0.0,
+          "shap_value": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        }
+      ],
+      "shap_top3": [
+        {
+          "feature": "etl_duration_sec",
+          "business_dimension": "upstream_delay",
+          "contribution": "77.2%",
+          "contribution_pct": 77.2417,
+          "shap_value": 4.2686,
+          "feature_value": 1.0,
+          "direction": "increases_anomaly_score"
+        },
+        {
+          "feature": "row_count",
+          "business_dimension": "order_volume",
+          "contribution": "8.1%",
+          "contribution_pct": 8.0549,
+          "shap_value": -0.445134,
+          "feature_value": 0.5,
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "delay_rate",
+          "business_dimension": "upstream_delay",
+          "contribution": "6.2%",
+          "contribution_pct": 6.2155,
+          "shap_value": -0.343484,
+          "feature_value": 0.5,
+          "direction": "decreases_anomaly_score"
+        }
+      ],
+      "dimension_contributions": [
+        {
+          "business_dimension": "upstream_delay",
+          "shap_sum": 3.925116,
+          "contribution_pct": 83.4572,
+          "contribution": "83.5%",
+          "direction": "increases_anomaly_score"
+        },
+        {
+          "business_dimension": "order_volume",
+          "shap_sum": -0.445134,
+          "contribution_pct": 8.0548,
+          "contribution": "8.1%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "business_dimension": "payment_reconciliation",
+          "shap_sum": -0.248338,
+          "contribution_pct": 4.4938,
+          "contribution": "4.5%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "business_dimension": "data_completeness",
+          "shap_sum": -0.22073,
+          "contribution_pct": 3.9942,
+          "contribution": "4.0%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "business_dimension": "calendar_effect",
+          "shap_sum": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        }
+      ]
+    },
+    {
+      "dt": "2026-07-11",
+      "anomaly_type": "subtle_null",
+      "overt": false,
+      "injected_feature": "null_rate",
+      "before": 0.0,
+      "after": 0.003619,
+      "model_input_transform": "historical_envelope_indicator",
+      "model_probability": 0.774862,
+      "expected_features": [
+        "null_rate"
+      ],
+      "expected_feature_in_top3": true,
+      "expected_dimension_is_top1": true,
+      "base_value": -1.328966,
+      "shap_expected_value": -1.142857,
+      "prediction_margin": 1.235973,
+      "shap_sum": 2.564939,
+      "base_plus_shap": 1.235973,
+      "additivity_error": 0.0,
+      "additivity_relative_error": 0.0,
+      "additivity_passed": true,
+      "prediction_probability": 0.774862,
+      "probability_from_margin": 0.774862,
+      "probability_consistency_error": 0.0,
+      "contributions": [
+        {
+          "feature": "null_rate",
+          "business_dimension": "data_completeness",
+          "feature_value": 1.0,
+          "shap_value": 3.971562,
+          "contribution_pct": 73.8458,
+          "contribution": "73.8%",
+          "direction": "increases_anomaly_score"
+        },
+        {
+          "feature": "row_count",
+          "business_dimension": "order_volume",
+          "feature_value": 0.5,
+          "shap_value": -0.58496,
+          "contribution_pct": 10.8765,
+          "contribution": "10.9%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "delay_rate",
+          "business_dimension": "upstream_delay",
+          "feature_value": 0.5,
+          "shap_value": -0.343726,
+          "contribution_pct": 6.3911,
+          "contribution": "6.4%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "etl_duration_sec",
+          "business_dimension": "upstream_delay",
+          "feature_value": 0.5,
+          "shap_value": -0.324388,
+          "contribution_pct": 6.0315,
+          "contribution": "6.0%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "pay_diff_rate",
+          "business_dimension": "payment_reconciliation",
+          "feature_value": 0.5,
+          "shap_value": -0.15355,
+          "contribution_pct": 2.8551,
+          "contribution": "2.9%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "row_wow_ratio",
+          "business_dimension": "order_volume",
+          "feature_value": 0.5,
+          "shap_value": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        },
+        {
+          "feature": "row_ma7_ratio",
+          "business_dimension": "order_volume",
+          "feature_value": 0.5,
+          "shap_value": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        },
+        {
+          "feature": "day_of_week",
+          "business_dimension": "calendar_effect",
+          "feature_value": 0.833333,
+          "shap_value": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        },
+        {
+          "feature": "is_weekend",
+          "business_dimension": "calendar_effect",
+          "feature_value": 1.0,
+          "shap_value": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        }
+      ],
+      "shap_top3": [
+        {
+          "feature": "null_rate",
+          "business_dimension": "data_completeness",
+          "contribution": "73.8%",
+          "contribution_pct": 73.8458,
+          "shap_value": 3.971562,
+          "feature_value": 1.0,
+          "direction": "increases_anomaly_score"
+        },
+        {
+          "feature": "row_count",
+          "business_dimension": "order_volume",
+          "contribution": "10.9%",
+          "contribution_pct": 10.8765,
+          "shap_value": -0.58496,
+          "feature_value": 0.5,
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "delay_rate",
+          "business_dimension": "upstream_delay",
+          "contribution": "6.4%",
+          "contribution_pct": 6.3911,
+          "shap_value": -0.343726,
+          "feature_value": 0.5,
+          "direction": "decreases_anomaly_score"
+        }
+      ],
+      "dimension_contributions": [
+        {
+          "business_dimension": "data_completeness",
+          "shap_sum": 3.971562,
+          "contribution_pct": 73.8458,
+          "contribution": "73.8%",
+          "direction": "increases_anomaly_score"
+        },
+        {
+          "business_dimension": "upstream_delay",
+          "shap_sum": -0.668114,
+          "contribution_pct": 12.4227,
+          "contribution": "12.4%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "business_dimension": "order_volume",
+          "shap_sum": -0.58496,
+          "contribution_pct": 10.8765,
+          "contribution": "10.9%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "business_dimension": "payment_reconciliation",
+          "shap_sum": -0.15355,
+          "contribution_pct": 2.8551,
+          "contribution": "2.9%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "business_dimension": "calendar_effect",
+          "shap_sum": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        }
+      ]
+    },
+    {
+      "dt": "2026-07-12",
+      "anomaly_type": "etl_slow",
+      "overt": true,
+      "injected_feature": "etl_duration_sec",
+      "before": 2.16,
+      "after": 1853.57,
+      "model_input_transform": "historical_envelope_indicator",
+      "model_probability": 0.843162,
+      "expected_features": [
+        "etl_duration_sec"
+      ],
+      "expected_feature_in_top3": true,
+      "expected_dimension_is_top1": true,
+      "base_value": -1.328966,
+      "shap_expected_value": -1.142857,
+      "prediction_margin": 1.681947,
+      "shap_sum": 3.010914,
+      "base_plus_shap": 1.681947,
+      "additivity_error": 0.0,
+      "additivity_relative_error": 0.0,
+      "additivity_passed": true,
+      "prediction_probability": 0.843162,
+      "probability_from_margin": 0.843162,
+      "probability_consistency_error": 0.0,
+      "contributions": [
+        {
+          "feature": "etl_duration_sec",
+          "business_dimension": "upstream_delay",
+          "feature_value": 1.0,
+          "shap_value": 4.2686,
+          "contribution_pct": 77.2417,
+          "contribution": "77.2%",
+          "direction": "increases_anomaly_score"
+        },
+        {
+          "feature": "row_count",
+          "business_dimension": "order_volume",
+          "feature_value": 0.5,
+          "shap_value": -0.445134,
+          "contribution_pct": 8.0549,
+          "contribution": "8.1%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "delay_rate",
+          "business_dimension": "upstream_delay",
+          "feature_value": 0.5,
+          "shap_value": -0.343484,
+          "contribution_pct": 6.2155,
+          "contribution": "6.2%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "pay_diff_rate",
+          "business_dimension": "payment_reconciliation",
+          "feature_value": 0.5,
+          "shap_value": -0.248338,
+          "contribution_pct": 4.4938,
+          "contribution": "4.5%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "null_rate",
+          "business_dimension": "data_completeness",
+          "feature_value": 0.5,
+          "shap_value": -0.22073,
+          "contribution_pct": 3.9942,
+          "contribution": "4.0%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "row_wow_ratio",
+          "business_dimension": "order_volume",
+          "feature_value": 0.5,
+          "shap_value": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        },
+        {
+          "feature": "row_ma7_ratio",
+          "business_dimension": "order_volume",
+          "feature_value": 0.5,
+          "shap_value": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        },
+        {
+          "feature": "day_of_week",
+          "business_dimension": "calendar_effect",
+          "feature_value": 1.0,
+          "shap_value": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        },
+        {
+          "feature": "is_weekend",
+          "business_dimension": "calendar_effect",
+          "feature_value": 1.0,
+          "shap_value": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        }
+      ],
+      "shap_top3": [
+        {
+          "feature": "etl_duration_sec",
+          "business_dimension": "upstream_delay",
+          "contribution": "77.2%",
+          "contribution_pct": 77.2417,
+          "shap_value": 4.2686,
+          "feature_value": 1.0,
+          "direction": "increases_anomaly_score"
+        },
+        {
+          "feature": "row_count",
+          "business_dimension": "order_volume",
+          "contribution": "8.1%",
+          "contribution_pct": 8.0549,
+          "shap_value": -0.445134,
+          "feature_value": 0.5,
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "delay_rate",
+          "business_dimension": "upstream_delay",
+          "contribution": "6.2%",
+          "contribution_pct": 6.2155,
+          "shap_value": -0.343484,
+          "feature_value": 0.5,
+          "direction": "decreases_anomaly_score"
+        }
+      ],
+      "dimension_contributions": [
+        {
+          "business_dimension": "upstream_delay",
+          "shap_sum": 3.925116,
+          "contribution_pct": 83.4572,
+          "contribution": "83.5%",
+          "direction": "increases_anomaly_score"
+        },
+        {
+          "business_dimension": "order_volume",
+          "shap_sum": -0.445134,
+          "contribution_pct": 8.0548,
+          "contribution": "8.1%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "business_dimension": "payment_reconciliation",
+          "shap_sum": -0.248338,
+          "contribution_pct": 4.4938,
+          "contribution": "4.5%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "business_dimension": "data_completeness",
+          "shap_sum": -0.22073,
+          "contribution_pct": 3.9942,
+          "contribution": "4.0%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "business_dimension": "calendar_effect",
+          "shap_sum": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        }
+      ]
+    },
+    {
+      "dt": "2026-07-27",
+      "anomaly_type": "null_spike",
+      "overt": true,
+      "injected_feature": "null_rate",
+      "before": 0.0,
+      "after": 0.025728,
+      "model_input_transform": "historical_envelope_indicator",
+      "model_probability": 0.774862,
+      "expected_features": [
+        "null_rate"
+      ],
+      "expected_feature_in_top3": true,
+      "expected_dimension_is_top1": true,
+      "base_value": -1.328966,
+      "shap_expected_value": -1.142857,
+      "prediction_margin": 1.235973,
+      "shap_sum": 2.564939,
+      "base_plus_shap": 1.235973,
+      "additivity_error": 0.0,
+      "additivity_relative_error": 0.0,
+      "additivity_passed": true,
+      "prediction_probability": 0.774862,
+      "probability_from_margin": 0.774862,
+      "probability_consistency_error": 0.0,
+      "contributions": [
+        {
+          "feature": "null_rate",
+          "business_dimension": "data_completeness",
+          "feature_value": 1.0,
+          "shap_value": 3.971562,
+          "contribution_pct": 73.8458,
+          "contribution": "73.8%",
+          "direction": "increases_anomaly_score"
+        },
+        {
+          "feature": "row_count",
+          "business_dimension": "order_volume",
+          "feature_value": 0.5,
+          "shap_value": -0.58496,
+          "contribution_pct": 10.8765,
+          "contribution": "10.9%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "delay_rate",
+          "business_dimension": "upstream_delay",
+          "feature_value": 0.5,
+          "shap_value": -0.343726,
+          "contribution_pct": 6.3911,
+          "contribution": "6.4%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "etl_duration_sec",
+          "business_dimension": "upstream_delay",
+          "feature_value": 0.5,
+          "shap_value": -0.324388,
+          "contribution_pct": 6.0315,
+          "contribution": "6.0%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "pay_diff_rate",
+          "business_dimension": "payment_reconciliation",
+          "feature_value": 0.5,
+          "shap_value": -0.15355,
+          "contribution_pct": 2.8551,
+          "contribution": "2.9%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "row_wow_ratio",
+          "business_dimension": "order_volume",
+          "feature_value": 0.5,
+          "shap_value": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        },
+        {
+          "feature": "row_ma7_ratio",
+          "business_dimension": "order_volume",
+          "feature_value": 0.5,
+          "shap_value": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        },
+        {
+          "feature": "day_of_week",
+          "business_dimension": "calendar_effect",
+          "feature_value": 0.0,
+          "shap_value": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        },
+        {
+          "feature": "is_weekend",
+          "business_dimension": "calendar_effect",
+          "feature_value": 0.0,
+          "shap_value": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        }
+      ],
+      "shap_top3": [
+        {
+          "feature": "null_rate",
+          "business_dimension": "data_completeness",
+          "contribution": "73.8%",
+          "contribution_pct": 73.8458,
+          "shap_value": 3.971562,
+          "feature_value": 1.0,
+          "direction": "increases_anomaly_score"
+        },
+        {
+          "feature": "row_count",
+          "business_dimension": "order_volume",
+          "contribution": "10.9%",
+          "contribution_pct": 10.8765,
+          "shap_value": -0.58496,
+          "feature_value": 0.5,
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "delay_rate",
+          "business_dimension": "upstream_delay",
+          "contribution": "6.4%",
+          "contribution_pct": 6.3911,
+          "shap_value": -0.343726,
+          "feature_value": 0.5,
+          "direction": "decreases_anomaly_score"
+        }
+      ],
+      "dimension_contributions": [
+        {
+          "business_dimension": "data_completeness",
+          "shap_sum": 3.971562,
+          "contribution_pct": 73.8458,
+          "contribution": "73.8%",
+          "direction": "increases_anomaly_score"
+        },
+        {
+          "business_dimension": "upstream_delay",
+          "shap_sum": -0.668114,
+          "contribution_pct": 12.4227,
+          "contribution": "12.4%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "business_dimension": "order_volume",
+          "shap_sum": -0.58496,
+          "contribution_pct": 10.8765,
+          "contribution": "10.9%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "business_dimension": "payment_reconciliation",
+          "shap_sum": -0.15355,
+          "contribution_pct": 2.8551,
+          "contribution": "2.9%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "business_dimension": "calendar_effect",
+          "shap_sum": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        }
+      ]
+    },
+    {
+      "dt": "2026-08-23",
+      "anomaly_type": "etl_soft",
+      "overt": false,
+      "injected_feature": "etl_duration_sec",
+      "before": 2.16,
+      "after": 483.78,
+      "model_input_transform": "historical_envelope_indicator",
+      "model_probability": 0.843162,
+      "expected_features": [
+        "etl_duration_sec"
+      ],
+      "expected_feature_in_top3": true,
+      "expected_dimension_is_top1": true,
+      "base_value": -1.328966,
+      "shap_expected_value": -1.142857,
+      "prediction_margin": 1.681947,
+      "shap_sum": 3.010914,
+      "base_plus_shap": 1.681947,
+      "additivity_error": 0.0,
+      "additivity_relative_error": 0.0,
+      "additivity_passed": true,
+      "prediction_probability": 0.843162,
+      "probability_from_margin": 0.843162,
+      "probability_consistency_error": 0.0,
+      "contributions": [
+        {
+          "feature": "etl_duration_sec",
+          "business_dimension": "upstream_delay",
+          "feature_value": 1.0,
+          "shap_value": 4.2686,
+          "contribution_pct": 77.2417,
+          "contribution": "77.2%",
+          "direction": "increases_anomaly_score"
+        },
+        {
+          "feature": "row_count",
+          "business_dimension": "order_volume",
+          "feature_value": 0.5,
+          "shap_value": -0.445134,
+          "contribution_pct": 8.0549,
+          "contribution": "8.1%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "delay_rate",
+          "business_dimension": "upstream_delay",
+          "feature_value": 0.5,
+          "shap_value": -0.343484,
+          "contribution_pct": 6.2155,
+          "contribution": "6.2%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "pay_diff_rate",
+          "business_dimension": "payment_reconciliation",
+          "feature_value": 0.5,
+          "shap_value": -0.248338,
+          "contribution_pct": 4.4938,
+          "contribution": "4.5%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "null_rate",
+          "business_dimension": "data_completeness",
+          "feature_value": 0.5,
+          "shap_value": -0.22073,
+          "contribution_pct": 3.9942,
+          "contribution": "4.0%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "row_wow_ratio",
+          "business_dimension": "order_volume",
+          "feature_value": 0.5,
+          "shap_value": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        },
+        {
+          "feature": "row_ma7_ratio",
+          "business_dimension": "order_volume",
+          "feature_value": 0.5,
+          "shap_value": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        },
+        {
+          "feature": "day_of_week",
+          "business_dimension": "calendar_effect",
+          "feature_value": 1.0,
+          "shap_value": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        },
+        {
+          "feature": "is_weekend",
+          "business_dimension": "calendar_effect",
+          "feature_value": 1.0,
+          "shap_value": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        }
+      ],
+      "shap_top3": [
+        {
+          "feature": "etl_duration_sec",
+          "business_dimension": "upstream_delay",
+          "contribution": "77.2%",
+          "contribution_pct": 77.2417,
+          "shap_value": 4.2686,
+          "feature_value": 1.0,
+          "direction": "increases_anomaly_score"
+        },
+        {
+          "feature": "row_count",
+          "business_dimension": "order_volume",
+          "contribution": "8.1%",
+          "contribution_pct": 8.0549,
+          "shap_value": -0.445134,
+          "feature_value": 0.5,
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "delay_rate",
+          "business_dimension": "upstream_delay",
+          "contribution": "6.2%",
+          "contribution_pct": 6.2155,
+          "shap_value": -0.343484,
+          "feature_value": 0.5,
+          "direction": "decreases_anomaly_score"
+        }
+      ],
+      "dimension_contributions": [
+        {
+          "business_dimension": "upstream_delay",
+          "shap_sum": 3.925116,
+          "contribution_pct": 83.4572,
+          "contribution": "83.5%",
+          "direction": "increases_anomaly_score"
+        },
+        {
+          "business_dimension": "order_volume",
+          "shap_sum": -0.445134,
+          "contribution_pct": 8.0548,
+          "contribution": "8.1%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "business_dimension": "payment_reconciliation",
+          "shap_sum": -0.248338,
+          "contribution_pct": 4.4938,
+          "contribution": "4.5%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "business_dimension": "data_completeness",
+          "shap_sum": -0.22073,
+          "contribution_pct": 3.9942,
+          "contribution": "4.0%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "business_dimension": "calendar_effect",
+          "shap_sum": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        }
+      ]
+    },
+    {
+      "dt": "2026-08-28",
+      "anomaly_type": "subtle_amt_mismatch",
+      "overt": false,
+      "injected_feature": "pay_diff_rate",
+      "before": 0.0,
+      "after": 5.7e-05,
+      "model_input_transform": "historical_envelope_indicator",
+      "model_probability": 0.775329,
+      "expected_features": [
+        "pay_diff_rate"
+      ],
+      "expected_feature_in_top3": true,
+      "expected_dimension_is_top1": true,
+      "base_value": -1.328966,
+      "shap_expected_value": -1.142857,
+      "prediction_margin": 1.23865,
+      "shap_sum": 2.567616,
+      "base_plus_shap": 1.23865,
+      "additivity_error": 0.0,
+      "additivity_relative_error": 0.0,
+      "additivity_passed": true,
+      "prediction_probability": 0.775329,
+      "probability_from_margin": 0.775329,
+      "probability_consistency_error": 0.0,
+      "contributions": [
+        {
+          "feature": "pay_diff_rate",
+          "business_dimension": "payment_reconciliation",
+          "feature_value": 1.0,
+          "shap_value": 3.967978,
+          "contribution_pct": 73.9144,
+          "contribution": "73.9%",
+          "direction": "increases_anomaly_score"
+        },
+        {
+          "feature": "row_count",
+          "business_dimension": "order_volume",
+          "feature_value": 0.5,
+          "shap_value": -0.561634,
+          "contribution_pct": 10.462,
+          "contribution": "10.5%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "etl_duration_sec",
+          "business_dimension": "upstream_delay",
+          "feature_value": 0.5,
+          "shap_value": -0.348216,
+          "contribution_pct": 6.4865,
+          "contribution": "6.5%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "delay_rate",
+          "business_dimension": "upstream_delay",
+          "feature_value": 0.5,
+          "shap_value": -0.34286,
+          "contribution_pct": 6.3867,
+          "contribution": "6.4%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "null_rate",
+          "business_dimension": "data_completeness",
+          "feature_value": 0.5,
+          "shap_value": -0.147652,
+          "contribution_pct": 2.7504,
+          "contribution": "2.8%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "row_wow_ratio",
+          "business_dimension": "order_volume",
+          "feature_value": 0.5,
+          "shap_value": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        },
+        {
+          "feature": "row_ma7_ratio",
+          "business_dimension": "order_volume",
+          "feature_value": 0.5,
+          "shap_value": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        },
+        {
+          "feature": "day_of_week",
+          "business_dimension": "calendar_effect",
+          "feature_value": 0.666667,
+          "shap_value": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        },
+        {
+          "feature": "is_weekend",
+          "business_dimension": "calendar_effect",
+          "feature_value": 0.0,
+          "shap_value": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        }
+      ],
+      "shap_top3": [
+        {
+          "feature": "pay_diff_rate",
+          "business_dimension": "payment_reconciliation",
+          "contribution": "73.9%",
+          "contribution_pct": 73.9144,
+          "shap_value": 3.967978,
+          "feature_value": 1.0,
+          "direction": "increases_anomaly_score"
+        },
+        {
+          "feature": "row_count",
+          "business_dimension": "order_volume",
+          "contribution": "10.5%",
+          "contribution_pct": 10.462,
+          "shap_value": -0.561634,
+          "feature_value": 0.5,
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "etl_duration_sec",
+          "business_dimension": "upstream_delay",
+          "contribution": "6.5%",
+          "contribution_pct": 6.4865,
+          "shap_value": -0.348216,
+          "feature_value": 0.5,
+          "direction": "decreases_anomaly_score"
+        }
+      ],
+      "dimension_contributions": [
+        {
+          "business_dimension": "payment_reconciliation",
+          "shap_sum": 3.967978,
+          "contribution_pct": 73.9144,
+          "contribution": "73.9%",
+          "direction": "increases_anomaly_score"
+        },
+        {
+          "business_dimension": "upstream_delay",
+          "shap_sum": -0.691076,
+          "contribution_pct": 12.8732,
+          "contribution": "12.9%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "business_dimension": "order_volume",
+          "shap_sum": -0.561634,
+          "contribution_pct": 10.462,
+          "contribution": "10.5%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "business_dimension": "data_completeness",
+          "shap_sum": -0.147652,
+          "contribution_pct": 2.7504,
+          "contribution": "2.8%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "business_dimension": "calendar_effect",
+          "shap_sum": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        }
+      ]
+    },
+    {
+      "dt": "2026-08-29",
+      "anomaly_type": "amt_mismatch",
+      "overt": true,
+      "injected_feature": "pay_diff_rate",
+      "before": 0.0,
+      "after": 0.011421,
+      "model_input_transform": "historical_envelope_indicator",
+      "model_probability": 0.775329,
+      "expected_features": [
+        "pay_diff_rate"
+      ],
+      "expected_feature_in_top3": true,
+      "expected_dimension_is_top1": true,
+      "base_value": -1.328966,
+      "shap_expected_value": -1.142857,
+      "prediction_margin": 1.23865,
+      "shap_sum": 2.567616,
+      "base_plus_shap": 1.23865,
+      "additivity_error": 0.0,
+      "additivity_relative_error": 0.0,
+      "additivity_passed": true,
+      "prediction_probability": 0.775329,
+      "probability_from_margin": 0.775329,
+      "probability_consistency_error": 0.0,
+      "contributions": [
+        {
+          "feature": "pay_diff_rate",
+          "business_dimension": "payment_reconciliation",
+          "feature_value": 1.0,
+          "shap_value": 3.967978,
+          "contribution_pct": 73.9144,
+          "contribution": "73.9%",
+          "direction": "increases_anomaly_score"
+        },
+        {
+          "feature": "row_count",
+          "business_dimension": "order_volume",
+          "feature_value": 0.5,
+          "shap_value": -0.561634,
+          "contribution_pct": 10.462,
+          "contribution": "10.5%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "etl_duration_sec",
+          "business_dimension": "upstream_delay",
+          "feature_value": 0.5,
+          "shap_value": -0.348216,
+          "contribution_pct": 6.4865,
+          "contribution": "6.5%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "delay_rate",
+          "business_dimension": "upstream_delay",
+          "feature_value": 0.5,
+          "shap_value": -0.34286,
+          "contribution_pct": 6.3867,
+          "contribution": "6.4%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "null_rate",
+          "business_dimension": "data_completeness",
+          "feature_value": 0.5,
+          "shap_value": -0.147652,
+          "contribution_pct": 2.7504,
+          "contribution": "2.8%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "row_wow_ratio",
+          "business_dimension": "order_volume",
+          "feature_value": 0.5,
+          "shap_value": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        },
+        {
+          "feature": "row_ma7_ratio",
+          "business_dimension": "order_volume",
+          "feature_value": 0.5,
+          "shap_value": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        },
+        {
+          "feature": "day_of_week",
+          "business_dimension": "calendar_effect",
+          "feature_value": 0.833333,
+          "shap_value": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        },
+        {
+          "feature": "is_weekend",
+          "business_dimension": "calendar_effect",
+          "feature_value": 1.0,
+          "shap_value": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        }
+      ],
+      "shap_top3": [
+        {
+          "feature": "pay_diff_rate",
+          "business_dimension": "payment_reconciliation",
+          "contribution": "73.9%",
+          "contribution_pct": 73.9144,
+          "shap_value": 3.967978,
+          "feature_value": 1.0,
+          "direction": "increases_anomaly_score"
+        },
+        {
+          "feature": "row_count",
+          "business_dimension": "order_volume",
+          "contribution": "10.5%",
+          "contribution_pct": 10.462,
+          "shap_value": -0.561634,
+          "feature_value": 0.5,
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "etl_duration_sec",
+          "business_dimension": "upstream_delay",
+          "contribution": "6.5%",
+          "contribution_pct": 6.4865,
+          "shap_value": -0.348216,
+          "feature_value": 0.5,
+          "direction": "decreases_anomaly_score"
+        }
+      ],
+      "dimension_contributions": [
+        {
+          "business_dimension": "payment_reconciliation",
+          "shap_sum": 3.967978,
+          "contribution_pct": 73.9144,
+          "contribution": "73.9%",
+          "direction": "increases_anomaly_score"
+        },
+        {
+          "business_dimension": "upstream_delay",
+          "shap_sum": -0.691076,
+          "contribution_pct": 12.8732,
+          "contribution": "12.9%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "business_dimension": "order_volume",
+          "shap_sum": -0.561634,
+          "contribution_pct": 10.462,
+          "contribution": "10.5%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "business_dimension": "data_completeness",
+          "shap_sum": -0.147652,
+          "contribution_pct": 2.7504,
+          "contribution": "2.8%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "business_dimension": "calendar_effect",
+          "shap_sum": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        }
+      ]
+    },
+    {
+      "dt": "2026-09-01",
+      "anomaly_type": "row_surge",
+      "overt": true,
+      "injected_feature": "row_count",
+      "before": 592.0,
+      "after": 873.0,
+      "model_input_transform": "historical_envelope_indicator",
+      "model_probability": 0.764485,
+      "expected_features": [
+        "row_count",
+        "row_ma7_ratio",
+        "row_wow_ratio"
+      ],
+      "expected_feature_in_top3": true,
+      "expected_dimension_is_top1": true,
+      "base_value": -1.328966,
+      "shap_expected_value": -1.142857,
+      "prediction_margin": 1.17743,
+      "shap_sum": 2.506396,
+      "base_plus_shap": 1.17743,
+      "additivity_error": 0.0,
+      "additivity_relative_error": 0.0,
+      "additivity_passed": true,
+      "prediction_probability": 0.764485,
+      "probability_from_margin": 0.764485,
+      "probability_consistency_error": 0.0,
+      "contributions": [
+        {
+          "feature": "row_count",
+          "business_dimension": "order_volume",
+          "feature_value": 1.0,
+          "shap_value": 3.54579,
+          "contribution_pct": 77.3315,
+          "contribution": "77.3%",
+          "direction": "increases_anomaly_score"
+        },
+        {
+          "feature": "etl_duration_sec",
+          "business_dimension": "upstream_delay",
+          "feature_value": 0.5,
+          "shap_value": -0.341583,
+          "contribution_pct": 7.4497,
+          "contribution": "7.4%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "pay_diff_rate",
+          "business_dimension": "payment_reconciliation",
+          "feature_value": 0.5,
+          "shap_value": -0.240338,
+          "contribution_pct": 5.2416,
+          "contribution": "5.2%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "delay_rate",
+          "business_dimension": "upstream_delay",
+          "feature_value": 0.5,
+          "shap_value": -0.229698,
+          "contribution_pct": 5.0096,
+          "contribution": "5.0%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "null_rate",
+          "business_dimension": "data_completeness",
+          "feature_value": 0.5,
+          "shap_value": -0.227774,
+          "contribution_pct": 4.9676,
+          "contribution": "5.0%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "row_wow_ratio",
+          "business_dimension": "order_volume",
+          "feature_value": 1.0,
+          "shap_value": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        },
+        {
+          "feature": "row_ma7_ratio",
+          "business_dimension": "order_volume",
+          "feature_value": 1.0,
+          "shap_value": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        },
+        {
+          "feature": "day_of_week",
+          "business_dimension": "calendar_effect",
+          "feature_value": 0.166667,
+          "shap_value": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        },
+        {
+          "feature": "is_weekend",
+          "business_dimension": "calendar_effect",
+          "feature_value": 0.0,
+          "shap_value": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        }
+      ],
+      "shap_top3": [
+        {
+          "feature": "row_count",
+          "business_dimension": "order_volume",
+          "contribution": "77.3%",
+          "contribution_pct": 77.3315,
+          "shap_value": 3.54579,
+          "feature_value": 1.0,
+          "direction": "increases_anomaly_score"
+        },
+        {
+          "feature": "etl_duration_sec",
+          "business_dimension": "upstream_delay",
+          "contribution": "7.4%",
+          "contribution_pct": 7.4497,
+          "shap_value": -0.341583,
+          "feature_value": 0.5,
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "pay_diff_rate",
+          "business_dimension": "payment_reconciliation",
+          "contribution": "5.2%",
+          "contribution_pct": 5.2416,
+          "shap_value": -0.240338,
+          "feature_value": 0.5,
+          "direction": "decreases_anomaly_score"
+        }
+      ],
+      "dimension_contributions": [
+        {
+          "business_dimension": "order_volume",
+          "shap_sum": 3.54579,
+          "contribution_pct": 77.3315,
+          "contribution": "77.3%",
+          "direction": "increases_anomaly_score"
+        },
+        {
+          "business_dimension": "upstream_delay",
+          "shap_sum": -0.571281,
+          "contribution_pct": 12.4593,
+          "contribution": "12.5%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "business_dimension": "payment_reconciliation",
+          "shap_sum": -0.240338,
+          "contribution_pct": 5.2416,
+          "contribution": "5.2%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "business_dimension": "data_completeness",
+          "shap_sum": -0.227774,
+          "contribution_pct": 4.9676,
+          "contribution": "5.0%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "business_dimension": "calendar_effect",
+          "shap_sum": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        }
+      ]
+    },
+    {
+      "dt": "2026-10-19",
+      "anomaly_type": "subtle_row_drop",
+      "overt": false,
+      "injected_feature": "row_count",
+      "before": 516.0,
+      "after": 444.0,
+      "model_input_transform": "historical_envelope_indicator",
+      "model_probability": 0.843623,
+      "expected_features": [
+        "row_count",
+        "row_ma7_ratio",
+        "row_wow_ratio"
+      ],
+      "expected_feature_in_top3": true,
+      "expected_dimension_is_top1": true,
+      "base_value": -1.328966,
+      "shap_expected_value": -1.142857,
+      "prediction_margin": 1.685433,
+      "shap_sum": 3.014399,
+      "base_plus_shap": 1.685433,
+      "additivity_error": 0.0,
+      "additivity_relative_error": 0.0,
+      "additivity_passed": true,
+      "prediction_probability": 0.843623,
+      "probability_from_margin": 0.843623,
+      "probability_consistency_error": 0.0,
+      "contributions": [
+        {
+          "feature": "row_count",
+          "business_dimension": "order_volume",
+          "feature_value": 0.0,
+          "shap_value": 4.031671,
+          "contribution_pct": 79.8518,
+          "contribution": "79.9%",
+          "direction": "increases_anomaly_score"
+        },
+        {
+          "feature": "delay_rate",
+          "business_dimension": "upstream_delay",
+          "feature_value": 0.5,
+          "shap_value": -0.338326,
+          "contribution_pct": 6.7009,
+          "contribution": "6.7%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "null_rate",
+          "business_dimension": "data_completeness",
+          "feature_value": 0.5,
+          "shap_value": -0.236242,
+          "contribution_pct": 4.679,
+          "contribution": "4.7%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "pay_diff_rate",
+          "business_dimension": "payment_reconciliation",
+          "feature_value": 0.5,
+          "shap_value": -0.233356,
+          "contribution_pct": 4.6219,
+          "contribution": "4.6%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "etl_duration_sec",
+          "business_dimension": "upstream_delay",
+          "feature_value": 0.5,
+          "shap_value": -0.209347,
+          "contribution_pct": 4.1464,
+          "contribution": "4.1%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "row_wow_ratio",
+          "business_dimension": "order_volume",
+          "feature_value": 0.0,
+          "shap_value": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        },
+        {
+          "feature": "row_ma7_ratio",
+          "business_dimension": "order_volume",
+          "feature_value": 0.0,
+          "shap_value": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        },
+        {
+          "feature": "day_of_week",
+          "business_dimension": "calendar_effect",
+          "feature_value": 0.0,
+          "shap_value": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        },
+        {
+          "feature": "is_weekend",
+          "business_dimension": "calendar_effect",
+          "feature_value": 0.0,
+          "shap_value": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        }
+      ],
+      "shap_top3": [
+        {
+          "feature": "row_count",
+          "business_dimension": "order_volume",
+          "contribution": "79.9%",
+          "contribution_pct": 79.8518,
+          "shap_value": 4.031671,
+          "feature_value": 0.0,
+          "direction": "increases_anomaly_score"
+        },
+        {
+          "feature": "delay_rate",
+          "business_dimension": "upstream_delay",
+          "contribution": "6.7%",
+          "contribution_pct": 6.7009,
+          "shap_value": -0.338326,
+          "feature_value": 0.5,
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "null_rate",
+          "business_dimension": "data_completeness",
+          "contribution": "4.7%",
+          "contribution_pct": 4.679,
+          "shap_value": -0.236242,
+          "feature_value": 0.5,
+          "direction": "decreases_anomaly_score"
+        }
+      ],
+      "dimension_contributions": [
+        {
+          "business_dimension": "order_volume",
+          "shap_sum": 4.031671,
+          "contribution_pct": 79.8518,
+          "contribution": "79.9%",
+          "direction": "increases_anomaly_score"
+        },
+        {
+          "business_dimension": "upstream_delay",
+          "shap_sum": -0.547673,
+          "contribution_pct": 10.8473,
+          "contribution": "10.8%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "business_dimension": "data_completeness",
+          "shap_sum": -0.236242,
+          "contribution_pct": 4.679,
+          "contribution": "4.7%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "business_dimension": "payment_reconciliation",
+          "shap_sum": -0.233356,
+          "contribution_pct": 4.6219,
+          "contribution": "4.6%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "business_dimension": "calendar_effect",
+          "shap_sum": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        }
+      ]
+    },
+    {
+      "dt": "2026-10-26",
+      "anomaly_type": "delay_spike",
+      "overt": true,
+      "injected_feature": "delay_rate",
+      "before": 0.080614,
+      "after": 0.302057,
+      "model_input_transform": "historical_envelope_indicator",
+      "model_probability": 0.840478,
+      "expected_features": [
+        "delay_rate"
+      ],
+      "expected_feature_in_top3": true,
+      "expected_dimension_is_top1": true,
+      "base_value": -1.328966,
+      "shap_expected_value": -1.142857,
+      "prediction_margin": 1.661791,
+      "shap_sum": 2.990757,
+      "base_plus_shap": 1.661791,
+      "additivity_error": 0.0,
+      "additivity_relative_error": 0.0,
+      "additivity_passed": true,
+      "prediction_probability": 0.840478,
+      "probability_from_margin": 0.840478,
+      "probability_consistency_error": 0.0,
+      "contributions": [
+        {
+          "feature": "delay_rate",
+          "business_dimension": "upstream_delay",
+          "feature_value": 1.0,
+          "shap_value": 4.27571,
+          "contribution_pct": 76.8921,
+          "contribution": "76.9%",
+          "direction": "increases_anomaly_score"
+        },
+        {
+          "feature": "row_count",
+          "business_dimension": "order_volume",
+          "feature_value": 0.5,
+          "shap_value": -0.481525,
+          "contribution_pct": 8.6595,
+          "contribution": "8.7%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "etl_duration_sec",
+          "business_dimension": "upstream_delay",
+          "feature_value": 0.5,
+          "shap_value": -0.335512,
+          "contribution_pct": 6.0337,
+          "contribution": "6.0%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "pay_diff_rate",
+          "business_dimension": "payment_reconciliation",
+          "feature_value": 0.5,
+          "shap_value": -0.239532,
+          "contribution_pct": 4.3076,
+          "contribution": "4.3%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "null_rate",
+          "business_dimension": "data_completeness",
+          "feature_value": 0.5,
+          "shap_value": -0.228383,
+          "contribution_pct": 4.1071,
+          "contribution": "4.1%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "row_wow_ratio",
+          "business_dimension": "order_volume",
+          "feature_value": 0.5,
+          "shap_value": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        },
+        {
+          "feature": "row_ma7_ratio",
+          "business_dimension": "order_volume",
+          "feature_value": 0.5,
+          "shap_value": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        },
+        {
+          "feature": "day_of_week",
+          "business_dimension": "calendar_effect",
+          "feature_value": 0.0,
+          "shap_value": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        },
+        {
+          "feature": "is_weekend",
+          "business_dimension": "calendar_effect",
+          "feature_value": 0.0,
+          "shap_value": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        }
+      ],
+      "shap_top3": [
+        {
+          "feature": "delay_rate",
+          "business_dimension": "upstream_delay",
+          "contribution": "76.9%",
+          "contribution_pct": 76.8921,
+          "shap_value": 4.27571,
+          "feature_value": 1.0,
+          "direction": "increases_anomaly_score"
+        },
+        {
+          "feature": "row_count",
+          "business_dimension": "order_volume",
+          "contribution": "8.7%",
+          "contribution_pct": 8.6595,
+          "shap_value": -0.481525,
+          "feature_value": 0.5,
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "etl_duration_sec",
+          "business_dimension": "upstream_delay",
+          "contribution": "6.0%",
+          "contribution_pct": 6.0337,
+          "shap_value": -0.335512,
+          "feature_value": 0.5,
+          "direction": "decreases_anomaly_score"
+        }
+      ],
+      "dimension_contributions": [
+        {
+          "business_dimension": "upstream_delay",
+          "shap_sum": 3.940198,
+          "contribution_pct": 82.9258,
+          "contribution": "82.9%",
+          "direction": "increases_anomaly_score"
+        },
+        {
+          "business_dimension": "order_volume",
+          "shap_sum": -0.481525,
+          "contribution_pct": 8.6595,
+          "contribution": "8.7%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "business_dimension": "payment_reconciliation",
+          "shap_sum": -0.239532,
+          "contribution_pct": 4.3076,
+          "contribution": "4.3%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "business_dimension": "data_completeness",
+          "shap_sum": -0.228383,
+          "contribution_pct": 4.1071,
+          "contribution": "4.1%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "business_dimension": "calendar_effect",
+          "shap_sum": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        }
+      ]
+    },
+    {
+      "dt": "2026-11-10",
+      "anomaly_type": "delay_spike",
+      "overt": true,
+      "injected_feature": "delay_rate",
+      "before": 0.082692,
+      "after": 0.302573,
+      "model_input_transform": "historical_envelope_indicator",
+      "model_probability": 0.840478,
+      "expected_features": [
+        "delay_rate"
+      ],
+      "expected_feature_in_top3": true,
+      "expected_dimension_is_top1": true,
+      "base_value": -1.328966,
+      "shap_expected_value": -1.142857,
+      "prediction_margin": 1.661791,
+      "shap_sum": 2.990757,
+      "base_plus_shap": 1.661791,
+      "additivity_error": 0.0,
+      "additivity_relative_error": 0.0,
+      "additivity_passed": true,
+      "prediction_probability": 0.840478,
+      "probability_from_margin": 0.840478,
+      "probability_consistency_error": 0.0,
+      "contributions": [
+        {
+          "feature": "delay_rate",
+          "business_dimension": "upstream_delay",
+          "feature_value": 1.0,
+          "shap_value": 4.27571,
+          "contribution_pct": 76.8921,
+          "contribution": "76.9%",
+          "direction": "increases_anomaly_score"
+        },
+        {
+          "feature": "row_count",
+          "business_dimension": "order_volume",
+          "feature_value": 0.5,
+          "shap_value": -0.481525,
+          "contribution_pct": 8.6595,
+          "contribution": "8.7%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "etl_duration_sec",
+          "business_dimension": "upstream_delay",
+          "feature_value": 0.5,
+          "shap_value": -0.335512,
+          "contribution_pct": 6.0337,
+          "contribution": "6.0%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "pay_diff_rate",
+          "business_dimension": "payment_reconciliation",
+          "feature_value": 0.5,
+          "shap_value": -0.239532,
+          "contribution_pct": 4.3076,
+          "contribution": "4.3%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "null_rate",
+          "business_dimension": "data_completeness",
+          "feature_value": 0.5,
+          "shap_value": -0.228383,
+          "contribution_pct": 4.1071,
+          "contribution": "4.1%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "row_wow_ratio",
+          "business_dimension": "order_volume",
+          "feature_value": 0.5,
+          "shap_value": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        },
+        {
+          "feature": "row_ma7_ratio",
+          "business_dimension": "order_volume",
+          "feature_value": 0.5,
+          "shap_value": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        },
+        {
+          "feature": "day_of_week",
+          "business_dimension": "calendar_effect",
+          "feature_value": 0.166667,
+          "shap_value": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        },
+        {
+          "feature": "is_weekend",
+          "business_dimension": "calendar_effect",
+          "feature_value": 0.0,
+          "shap_value": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        }
+      ],
+      "shap_top3": [
+        {
+          "feature": "delay_rate",
+          "business_dimension": "upstream_delay",
+          "contribution": "76.9%",
+          "contribution_pct": 76.8921,
+          "shap_value": 4.27571,
+          "feature_value": 1.0,
+          "direction": "increases_anomaly_score"
+        },
+        {
+          "feature": "row_count",
+          "business_dimension": "order_volume",
+          "contribution": "8.7%",
+          "contribution_pct": 8.6595,
+          "shap_value": -0.481525,
+          "feature_value": 0.5,
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "etl_duration_sec",
+          "business_dimension": "upstream_delay",
+          "contribution": "6.0%",
+          "contribution_pct": 6.0337,
+          "shap_value": -0.335512,
+          "feature_value": 0.5,
+          "direction": "decreases_anomaly_score"
+        }
+      ],
+      "dimension_contributions": [
+        {
+          "business_dimension": "upstream_delay",
+          "shap_sum": 3.940198,
+          "contribution_pct": 82.9258,
+          "contribution": "82.9%",
+          "direction": "increases_anomaly_score"
+        },
+        {
+          "business_dimension": "order_volume",
+          "shap_sum": -0.481525,
+          "contribution_pct": 8.6595,
+          "contribution": "8.7%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "business_dimension": "payment_reconciliation",
+          "shap_sum": -0.239532,
+          "contribution_pct": 4.3076,
+          "contribution": "4.3%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "business_dimension": "data_completeness",
+          "shap_sum": -0.228383,
+          "contribution_pct": 4.1071,
+          "contribution": "4.1%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "business_dimension": "calendar_effect",
+          "shap_sum": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        }
+      ]
+    },
+    {
+      "dt": "2026-11-20",
+      "anomaly_type": "subtle_delay",
+      "overt": false,
+      "injected_feature": "delay_rate",
+      "before": 0.069982,
+      "after": 0.142712,
+      "model_input_transform": "historical_envelope_indicator",
+      "model_probability": 0.840478,
+      "expected_features": [
+        "delay_rate"
+      ],
+      "expected_feature_in_top3": true,
+      "expected_dimension_is_top1": true,
+      "base_value": -1.328966,
+      "shap_expected_value": -1.142857,
+      "prediction_margin": 1.661791,
+      "shap_sum": 2.990757,
+      "base_plus_shap": 1.661791,
+      "additivity_error": 0.0,
+      "additivity_relative_error": 0.0,
+      "additivity_passed": true,
+      "prediction_probability": 0.840478,
+      "probability_from_margin": 0.840478,
+      "probability_consistency_error": 0.0,
+      "contributions": [
+        {
+          "feature": "delay_rate",
+          "business_dimension": "upstream_delay",
+          "feature_value": 1.0,
+          "shap_value": 4.27571,
+          "contribution_pct": 76.8921,
+          "contribution": "76.9%",
+          "direction": "increases_anomaly_score"
+        },
+        {
+          "feature": "row_count",
+          "business_dimension": "order_volume",
+          "feature_value": 0.5,
+          "shap_value": -0.481525,
+          "contribution_pct": 8.6595,
+          "contribution": "8.7%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "etl_duration_sec",
+          "business_dimension": "upstream_delay",
+          "feature_value": 0.5,
+          "shap_value": -0.335512,
+          "contribution_pct": 6.0337,
+          "contribution": "6.0%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "pay_diff_rate",
+          "business_dimension": "payment_reconciliation",
+          "feature_value": 0.5,
+          "shap_value": -0.239532,
+          "contribution_pct": 4.3076,
+          "contribution": "4.3%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "null_rate",
+          "business_dimension": "data_completeness",
+          "feature_value": 0.5,
+          "shap_value": -0.228383,
+          "contribution_pct": 4.1071,
+          "contribution": "4.1%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "row_wow_ratio",
+          "business_dimension": "order_volume",
+          "feature_value": 0.5,
+          "shap_value": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        },
+        {
+          "feature": "row_ma7_ratio",
+          "business_dimension": "order_volume",
+          "feature_value": 0.5,
+          "shap_value": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        },
+        {
+          "feature": "day_of_week",
+          "business_dimension": "calendar_effect",
+          "feature_value": 0.666667,
+          "shap_value": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        },
+        {
+          "feature": "is_weekend",
+          "business_dimension": "calendar_effect",
+          "feature_value": 0.0,
+          "shap_value": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        }
+      ],
+      "shap_top3": [
+        {
+          "feature": "delay_rate",
+          "business_dimension": "upstream_delay",
+          "contribution": "76.9%",
+          "contribution_pct": 76.8921,
+          "shap_value": 4.27571,
+          "feature_value": 1.0,
+          "direction": "increases_anomaly_score"
+        },
+        {
+          "feature": "row_count",
+          "business_dimension": "order_volume",
+          "contribution": "8.7%",
+          "contribution_pct": 8.6595,
+          "shap_value": -0.481525,
+          "feature_value": 0.5,
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "etl_duration_sec",
+          "business_dimension": "upstream_delay",
+          "contribution": "6.0%",
+          "contribution_pct": 6.0337,
+          "shap_value": -0.335512,
+          "feature_value": 0.5,
+          "direction": "decreases_anomaly_score"
+        }
+      ],
+      "dimension_contributions": [
+        {
+          "business_dimension": "upstream_delay",
+          "shap_sum": 3.940198,
+          "contribution_pct": 82.9258,
+          "contribution": "82.9%",
+          "direction": "increases_anomaly_score"
+        },
+        {
+          "business_dimension": "order_volume",
+          "shap_sum": -0.481525,
+          "contribution_pct": 8.6595,
+          "contribution": "8.7%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "business_dimension": "payment_reconciliation",
+          "shap_sum": -0.239532,
+          "contribution_pct": 4.3076,
+          "contribution": "4.3%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "business_dimension": "data_completeness",
+          "shap_sum": -0.228383,
+          "contribution_pct": 4.1071,
+          "contribution": "4.1%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "business_dimension": "calendar_effect",
+          "shap_sum": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        }
+      ]
+    },
+    {
+      "dt": "2026-11-24",
+      "anomaly_type": "row_drop",
+      "overt": true,
+      "injected_feature": "row_count",
+      "before": 614.0,
+      "after": 375.0,
+      "model_input_transform": "historical_envelope_indicator",
+      "model_probability": 0.843623,
+      "expected_features": [
+        "row_count",
+        "row_ma7_ratio",
+        "row_wow_ratio"
+      ],
+      "expected_feature_in_top3": true,
+      "expected_dimension_is_top1": true,
+      "base_value": -1.328966,
+      "shap_expected_value": -1.142857,
+      "prediction_margin": 1.685433,
+      "shap_sum": 3.014399,
+      "base_plus_shap": 1.685433,
+      "additivity_error": 0.0,
+      "additivity_relative_error": 0.0,
+      "additivity_passed": true,
+      "prediction_probability": 0.843623,
+      "probability_from_margin": 0.843623,
+      "probability_consistency_error": 0.0,
+      "contributions": [
+        {
+          "feature": "row_count",
+          "business_dimension": "order_volume",
+          "feature_value": 0.0,
+          "shap_value": 4.031671,
+          "contribution_pct": 79.8518,
+          "contribution": "79.9%",
+          "direction": "increases_anomaly_score"
+        },
+        {
+          "feature": "delay_rate",
+          "business_dimension": "upstream_delay",
+          "feature_value": 0.5,
+          "shap_value": -0.338326,
+          "contribution_pct": 6.7009,
+          "contribution": "6.7%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "null_rate",
+          "business_dimension": "data_completeness",
+          "feature_value": 0.5,
+          "shap_value": -0.236242,
+          "contribution_pct": 4.679,
+          "contribution": "4.7%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "pay_diff_rate",
+          "business_dimension": "payment_reconciliation",
+          "feature_value": 0.5,
+          "shap_value": -0.233356,
+          "contribution_pct": 4.6219,
+          "contribution": "4.6%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "etl_duration_sec",
+          "business_dimension": "upstream_delay",
+          "feature_value": 0.5,
+          "shap_value": -0.209347,
+          "contribution_pct": 4.1464,
+          "contribution": "4.1%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "row_wow_ratio",
+          "business_dimension": "order_volume",
+          "feature_value": 0.0,
+          "shap_value": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        },
+        {
+          "feature": "row_ma7_ratio",
+          "business_dimension": "order_volume",
+          "feature_value": 0.0,
+          "shap_value": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        },
+        {
+          "feature": "day_of_week",
+          "business_dimension": "calendar_effect",
+          "feature_value": 0.166667,
+          "shap_value": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        },
+        {
+          "feature": "is_weekend",
+          "business_dimension": "calendar_effect",
+          "feature_value": 0.0,
+          "shap_value": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        }
+      ],
+      "shap_top3": [
+        {
+          "feature": "row_count",
+          "business_dimension": "order_volume",
+          "contribution": "79.9%",
+          "contribution_pct": 79.8518,
+          "shap_value": 4.031671,
+          "feature_value": 0.0,
+          "direction": "increases_anomaly_score"
+        },
+        {
+          "feature": "delay_rate",
+          "business_dimension": "upstream_delay",
+          "contribution": "6.7%",
+          "contribution_pct": 6.7009,
+          "shap_value": -0.338326,
+          "feature_value": 0.5,
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "null_rate",
+          "business_dimension": "data_completeness",
+          "contribution": "4.7%",
+          "contribution_pct": 4.679,
+          "shap_value": -0.236242,
+          "feature_value": 0.5,
+          "direction": "decreases_anomaly_score"
+        }
+      ],
+      "dimension_contributions": [
+        {
+          "business_dimension": "order_volume",
+          "shap_sum": 4.031671,
+          "contribution_pct": 79.8518,
+          "contribution": "79.9%",
+          "direction": "increases_anomaly_score"
+        },
+        {
+          "business_dimension": "upstream_delay",
+          "shap_sum": -0.547673,
+          "contribution_pct": 10.8473,
+          "contribution": "10.8%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "business_dimension": "data_completeness",
+          "shap_sum": -0.236242,
+          "contribution_pct": 4.679,
+          "contribution": "4.7%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "business_dimension": "payment_reconciliation",
+          "shap_sum": -0.233356,
+          "contribution_pct": 4.6219,
+          "contribution": "4.6%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "business_dimension": "calendar_effect",
+          "shap_sum": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        }
+      ]
+    },
+    {
+      "dt": "2026-12-05",
+      "anomaly_type": "row_drop",
+      "overt": true,
+      "injected_feature": "row_count",
+      "before": 566.0,
+      "after": 357.0,
+      "model_input_transform": "historical_envelope_indicator",
+      "model_probability": 0.843623,
+      "expected_features": [
+        "row_count",
+        "row_ma7_ratio",
+        "row_wow_ratio"
+      ],
+      "expected_feature_in_top3": true,
+      "expected_dimension_is_top1": true,
+      "base_value": -1.328966,
+      "shap_expected_value": -1.142857,
+      "prediction_margin": 1.685433,
+      "shap_sum": 3.014399,
+      "base_plus_shap": 1.685433,
+      "additivity_error": 0.0,
+      "additivity_relative_error": 0.0,
+      "additivity_passed": true,
+      "prediction_probability": 0.843623,
+      "probability_from_margin": 0.843623,
+      "probability_consistency_error": 0.0,
+      "contributions": [
+        {
+          "feature": "row_count",
+          "business_dimension": "order_volume",
+          "feature_value": 0.0,
+          "shap_value": 4.031671,
+          "contribution_pct": 79.8518,
+          "contribution": "79.9%",
+          "direction": "increases_anomaly_score"
+        },
+        {
+          "feature": "delay_rate",
+          "business_dimension": "upstream_delay",
+          "feature_value": 0.5,
+          "shap_value": -0.338326,
+          "contribution_pct": 6.7009,
+          "contribution": "6.7%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "null_rate",
+          "business_dimension": "data_completeness",
+          "feature_value": 0.5,
+          "shap_value": -0.236242,
+          "contribution_pct": 4.679,
+          "contribution": "4.7%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "pay_diff_rate",
+          "business_dimension": "payment_reconciliation",
+          "feature_value": 0.5,
+          "shap_value": -0.233356,
+          "contribution_pct": 4.6219,
+          "contribution": "4.6%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "etl_duration_sec",
+          "business_dimension": "upstream_delay",
+          "feature_value": 0.5,
+          "shap_value": -0.209347,
+          "contribution_pct": 4.1464,
+          "contribution": "4.1%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "row_wow_ratio",
+          "business_dimension": "order_volume",
+          "feature_value": 0.0,
+          "shap_value": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        },
+        {
+          "feature": "row_ma7_ratio",
+          "business_dimension": "order_volume",
+          "feature_value": 0.0,
+          "shap_value": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        },
+        {
+          "feature": "day_of_week",
+          "business_dimension": "calendar_effect",
+          "feature_value": 0.833333,
+          "shap_value": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        },
+        {
+          "feature": "is_weekend",
+          "business_dimension": "calendar_effect",
+          "feature_value": 1.0,
+          "shap_value": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        }
+      ],
+      "shap_top3": [
+        {
+          "feature": "row_count",
+          "business_dimension": "order_volume",
+          "contribution": "79.9%",
+          "contribution_pct": 79.8518,
+          "shap_value": 4.031671,
+          "feature_value": 0.0,
+          "direction": "increases_anomaly_score"
+        },
+        {
+          "feature": "delay_rate",
+          "business_dimension": "upstream_delay",
+          "contribution": "6.7%",
+          "contribution_pct": 6.7009,
+          "shap_value": -0.338326,
+          "feature_value": 0.5,
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "null_rate",
+          "business_dimension": "data_completeness",
+          "contribution": "4.7%",
+          "contribution_pct": 4.679,
+          "shap_value": -0.236242,
+          "feature_value": 0.5,
+          "direction": "decreases_anomaly_score"
+        }
+      ],
+      "dimension_contributions": [
+        {
+          "business_dimension": "order_volume",
+          "shap_sum": 4.031671,
+          "contribution_pct": 79.8518,
+          "contribution": "79.9%",
+          "direction": "increases_anomaly_score"
+        },
+        {
+          "business_dimension": "upstream_delay",
+          "shap_sum": -0.547673,
+          "contribution_pct": 10.8473,
+          "contribution": "10.8%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "business_dimension": "data_completeness",
+          "shap_sum": -0.236242,
+          "contribution_pct": 4.679,
+          "contribution": "4.7%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "business_dimension": "payment_reconciliation",
+          "shap_sum": -0.233356,
+          "contribution_pct": 4.6219,
+          "contribution": "4.6%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "business_dimension": "calendar_effect",
+          "shap_sum": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        }
+      ]
+    },
+    {
+      "dt": "2026-12-17",
+      "anomaly_type": "subtle_row_surge",
+      "overt": false,
+      "injected_feature": "row_count",
+      "before": 575.0,
+      "after": 667.0,
+      "model_input_transform": "historical_envelope_indicator",
+      "model_probability": 0.764485,
+      "expected_features": [
+        "row_count",
+        "row_ma7_ratio",
+        "row_wow_ratio"
+      ],
+      "expected_feature_in_top3": true,
+      "expected_dimension_is_top1": true,
+      "base_value": -1.328966,
+      "shap_expected_value": -1.142857,
+      "prediction_margin": 1.17743,
+      "shap_sum": 2.506396,
+      "base_plus_shap": 1.17743,
+      "additivity_error": 0.0,
+      "additivity_relative_error": 0.0,
+      "additivity_passed": true,
+      "prediction_probability": 0.764485,
+      "probability_from_margin": 0.764485,
+      "probability_consistency_error": 0.0,
+      "contributions": [
+        {
+          "feature": "row_count",
+          "business_dimension": "order_volume",
+          "feature_value": 1.0,
+          "shap_value": 3.54579,
+          "contribution_pct": 77.3315,
+          "contribution": "77.3%",
+          "direction": "increases_anomaly_score"
+        },
+        {
+          "feature": "etl_duration_sec",
+          "business_dimension": "upstream_delay",
+          "feature_value": 0.5,
+          "shap_value": -0.341583,
+          "contribution_pct": 7.4497,
+          "contribution": "7.4%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "pay_diff_rate",
+          "business_dimension": "payment_reconciliation",
+          "feature_value": 0.5,
+          "shap_value": -0.240338,
+          "contribution_pct": 5.2416,
+          "contribution": "5.2%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "delay_rate",
+          "business_dimension": "upstream_delay",
+          "feature_value": 0.5,
+          "shap_value": -0.229698,
+          "contribution_pct": 5.0096,
+          "contribution": "5.0%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "null_rate",
+          "business_dimension": "data_completeness",
+          "feature_value": 0.5,
+          "shap_value": -0.227774,
+          "contribution_pct": 4.9676,
+          "contribution": "5.0%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "row_wow_ratio",
+          "business_dimension": "order_volume",
+          "feature_value": 0.5,
+          "shap_value": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        },
+        {
+          "feature": "row_ma7_ratio",
+          "business_dimension": "order_volume",
+          "feature_value": 1.0,
+          "shap_value": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        },
+        {
+          "feature": "day_of_week",
+          "business_dimension": "calendar_effect",
+          "feature_value": 0.5,
+          "shap_value": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        },
+        {
+          "feature": "is_weekend",
+          "business_dimension": "calendar_effect",
+          "feature_value": 0.0,
+          "shap_value": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        }
+      ],
+      "shap_top3": [
+        {
+          "feature": "row_count",
+          "business_dimension": "order_volume",
+          "contribution": "77.3%",
+          "contribution_pct": 77.3315,
+          "shap_value": 3.54579,
+          "feature_value": 1.0,
+          "direction": "increases_anomaly_score"
+        },
+        {
+          "feature": "etl_duration_sec",
+          "business_dimension": "upstream_delay",
+          "contribution": "7.4%",
+          "contribution_pct": 7.4497,
+          "shap_value": -0.341583,
+          "feature_value": 0.5,
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "feature": "pay_diff_rate",
+          "business_dimension": "payment_reconciliation",
+          "contribution": "5.2%",
+          "contribution_pct": 5.2416,
+          "shap_value": -0.240338,
+          "feature_value": 0.5,
+          "direction": "decreases_anomaly_score"
+        }
+      ],
+      "dimension_contributions": [
+        {
+          "business_dimension": "order_volume",
+          "shap_sum": 3.54579,
+          "contribution_pct": 77.3315,
+          "contribution": "77.3%",
+          "direction": "increases_anomaly_score"
+        },
+        {
+          "business_dimension": "upstream_delay",
+          "shap_sum": -0.571281,
+          "contribution_pct": 12.4593,
+          "contribution": "12.5%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "business_dimension": "payment_reconciliation",
+          "shap_sum": -0.240338,
+          "contribution_pct": 5.2416,
+          "contribution": "5.2%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "business_dimension": "data_completeness",
+          "shap_sum": -0.227774,
+          "contribution_pct": 4.9676,
+          "contribution": "5.0%",
+          "direction": "decreases_anomaly_score"
+        },
+        {
+          "business_dimension": "calendar_effect",
+          "shap_sum": 0.0,
+          "contribution_pct": 0.0,
+          "contribution": "0.0%",
+          "direction": "neutral"
+        }
+      ]
+    }
+  ]
+}

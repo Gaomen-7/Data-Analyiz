@@ -1,0 +1,222 @@
+{
+  "task": "T8",
+  "generated_at": "2026-12-22T22:12:39+08:00",
+  "title": "T8 动态异常检测与 TreeSHAP 归因资源峰值证据",
+  "environment": {
+    "host_os": "Windows 11 / PowerShell 7.6.4",
+    "container": "mage-etl",
+    "container_python": "3.10.19",
+    "container_packages": {
+      "xgboost": "2.1.4",
+      "shap": "0.49.1",
+      "scikit-learn": "1.7.2",
+      "pandas": "1.5.3",
+      "numpy": "1.26.4"
+    },
+    "host_packages": {
+      "xgboost": "2.1.4",
+      "shap": "0.54.1",
+      "scikit-learn": "1.10.0"
+    },
+    "data_root": "/data/hdfs_warehouse",
+    "pg_source": "pg-meta-source",
+    "code_location": "docker cp ai-rca-service -> /home/src/ai-rca-service; PYTHONPATH=/home/src/ai-rca-service",
+    "command": "PYTHONPATH=/home/src/ai-rca-service python -m ml.train_anomaly --data-root /data/hdfs_warehouse --output /home/src/logs/ml_eval_metrics.json --shap-output /home/src/logs/t8_shap_validation.json",
+    "exit_code": 0,
+    "run_log": "[T8][TRAIN] {\"roc_auc\": 1.0, \"pr_auc\": 1.0, \"static_rule_fpr\": 0.0, \"model_fpr\": 0.0, \"static_rule_recall\": 0.6, \"model_recall\": 1.0, \"shap_additivity_all_passed\": true, \"shap_max_abs_error\": 0.0, \"feature_build_sec\": 3.986, \"runtime_sec\": 1.719, \"output\": \"/home/src/logs/ml_eval_metrics.json\"}"
+  },
+  "runtime": {
+    "feature_build_sec": 3.986,
+    "model_eval_sec": 1.719,
+    "train_total_wall_sec": 6.206,
+    "docker_exec_wall_sec": 8.35
+  },
+  "docker_stats": {
+    "method": "Host PowerShell loop: docker stats --no-stream --format '{{.Name}}|{{.MemUsage}}|{{.MemPerc}}|{{.CPUPerc}}' sampled while detached container training ran; 4 samples over 8.35s (each --no-stream 调用约 1.5s)，峰值取实际采样最大值",
+    "sample_count": 16,
+    "containers_observed": [
+      "mage-etl",
+      "mongo-source",
+      "mssql-source",
+      "pg-meta-source"
+    ],
+    "baseline_mem_limits_gib": {
+      "mage-etl": 4.5,
+      "mssql-source": 2.0,
+      "mongo-source": 0.8,
+      "pg-meta-source": 0.7
+    },
+    "baseline_mem_limit_total_gib": 8.0,
+    "peaks": {
+      "mongo-source": {
+        "peak_mem_usage": "280.1MiB / 819.2MiB",
+        "peak_mem_mib": 280.1,
+        "peak_mem_gib": 0.2735,
+        "peak_mem_pct_of_limit": 34.19,
+        "mem_limit_gib": 0.8,
+        "peak_cpu_pct": 0.56,
+        "samples": 4
+      },
+      "mage-etl": {
+        "peak_mem_usage": "1.151GiB / 4.5GiB",
+        "peak_mem_mib": 1178.624,
+        "peak_mem_gib": 1.151,
+        "peak_mem_pct_of_limit": 25.59,
+        "mem_limit_gib": 4.5,
+        "peak_cpu_pct": 112.54,
+        "samples": 4
+      },
+      "pg-meta-source": {
+        "peak_mem_usage": "126.5MiB / 716.8MiB",
+        "peak_mem_mib": 126.5,
+        "peak_mem_gib": 0.1235,
+        "peak_mem_pct_of_limit": 17.64,
+        "mem_limit_gib": 0.7,
+        "peak_cpu_pct": 5.84,
+        "samples": 4
+      },
+      "mssql-source": {
+        "peak_mem_usage": "913MiB / 2GiB",
+        "peak_mem_mib": 913.0,
+        "peak_mem_gib": 0.8916,
+        "peak_mem_pct_of_limit": 44.58,
+        "mem_limit_gib": 2.0,
+        "peak_cpu_pct": 4.51,
+        "samples": 4
+      }
+    },
+    "observed_total_peak_mem_gib": 2.4396,
+    "stack_budget_gib": 10.0,
+    "reserved_web_container_gib": 0.5,
+    "budget_headroom_after_observed_peaks_gib": 7.5604,
+    "budget_ok": true,
+    "no_container_rebuilt": true,
+    "no_existing_mem_limit_changed": true,
+    "samples": [
+      {
+        "ts": "2026-12-22T22:10:14.0602164+08:00",
+        "name": "mongo-source",
+        "mem_usage": "280MiB / 819.2MiB",
+        "mem_pct": "34.18%",
+        "cpu_pct": "0.56%"
+      },
+      {
+        "ts": "2026-12-22T22:10:14.0602164+08:00",
+        "name": "mage-etl",
+        "mem_usage": "1.059GiB / 4.5GiB",
+        "mem_pct": "23.54%",
+        "cpu_pct": "29.95%"
+      },
+      {
+        "ts": "2026-12-22T22:10:14.0602164+08:00",
+        "name": "pg-meta-source",
+        "mem_usage": "126.5MiB / 716.8MiB",
+        "mem_pct": "17.64%",
+        "cpu_pct": "0.01%"
+      },
+      {
+        "ts": "2026-12-22T22:10:14.0602164+08:00",
+        "name": "mssql-source",
+        "mem_usage": "908.4MiB / 2GiB",
+        "mem_pct": "44.36%",
+        "cpu_pct": "1.39%"
+      },
+      {
+        "ts": "2026-12-22T22:10:16.0833096+08:00",
+        "name": "mongo-source",
+        "mem_usage": "280MiB / 819.2MiB",
+        "mem_pct": "34.18%",
+        "cpu_pct": "0.41%"
+      },
+      {
+        "ts": "2026-12-22T22:10:16.0833096+08:00",
+        "name": "mage-etl",
+        "mem_usage": "1.06GiB / 4.5GiB",
+        "mem_pct": "23.56%",
+        "cpu_pct": "41.80%"
+      },
+      {
+        "ts": "2026-12-22T22:10:16.0833096+08:00",
+        "name": "pg-meta-source",
+        "mem_usage": "126.5MiB / 716.8MiB",
+        "mem_pct": "17.64%",
+        "cpu_pct": "0.00%"
+      },
+      {
+        "ts": "2026-12-22T22:10:16.0833096+08:00",
+        "name": "mssql-source",
+        "mem_usage": "908.4MiB / 2GiB",
+        "mem_pct": "44.35%",
+        "cpu_pct": "1.55%"
+      },
+      {
+        "ts": "2026-12-22T22:10:18.1032373+08:00",
+        "name": "mongo-source",
+        "mem_usage": "280MiB / 819.2MiB",
+        "mem_pct": "34.18%",
+        "cpu_pct": "0.50%"
+      },
+      {
+        "ts": "2026-12-22T22:10:18.1032373+08:00",
+        "name": "mage-etl",
+        "mem_usage": "1.151GiB / 4.5GiB",
+        "mem_pct": "25.59%",
+        "cpu_pct": "112.54%"
+      },
+      {
+        "ts": "2026-12-22T22:10:18.1032373+08:00",
+        "name": "pg-meta-source",
+        "mem_usage": "126.3MiB / 716.8MiB",
+        "mem_pct": "17.62%",
+        "cpu_pct": "0.00%"
+      },
+      {
+        "ts": "2026-12-22T22:10:18.1032373+08:00",
+        "name": "mssql-source",
+        "mem_usage": "908.4MiB / 2GiB",
+        "mem_pct": "44.35%",
+        "cpu_pct": "1.58%"
+      },
+      {
+        "ts": "2026-12-22T22:10:20.1171512+08:00",
+        "name": "mongo-source",
+        "mem_usage": "280.1MiB / 819.2MiB",
+        "mem_pct": "34.19%",
+        "cpu_pct": "0.45%"
+      },
+      {
+        "ts": "2026-12-22T22:10:20.1171512+08:00",
+        "name": "mage-etl",
+        "mem_usage": "1.013GiB / 4.5GiB",
+        "mem_pct": "22.52%",
+        "cpu_pct": "8.24%"
+      },
+      {
+        "ts": "2026-12-22T22:10:20.1171512+08:00",
+        "name": "pg-meta-source",
+        "mem_usage": "126.5MiB / 716.8MiB",
+        "mem_pct": "17.64%",
+        "cpu_pct": "5.84%"
+      },
+      {
+        "ts": "2026-12-22T22:10:20.1171512+08:00",
+        "name": "mssql-source",
+        "mem_usage": "913MiB / 2GiB",
+        "mem_pct": "44.58%",
+        "cpu_pct": "4.51%"
+      }
+    ]
+  },
+  "verification": {
+    "artifacts": [
+      "logs/ml_eval_metrics.json",
+      "logs/t8_shap_validation.json",
+      "logs/t8_resource_peak.json"
+    ],
+    "pytest_host": "126 passed, 2 skipped",
+    "pytest_container": "147 passed, 34 warnings in 68.05s",
+    "pg_writes": "none — gov_etl_runs 仅作为元数据只读查询，未写入 bigdata_gov",
+    "warehouse_writes": "none — 异常注入仅在内存 DataFrame 中进行；真实 180 天数仓只读",
+    "notes": "T8 未新增容器；现有 4 容器 mage-etl(4.5g)/mssql-source(2g)/mongo-source(0.8g)/pg-meta-source(0.7g) 合计 8.0GiB，均未重建或修改 mem_limit。"
+  }
+}
