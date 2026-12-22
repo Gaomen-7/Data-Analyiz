@@ -1,0 +1,23 @@
+created_at: '2026-12-22T21:40:00+00:00'
+description: T6 质量门禁 → ADS 发布闸门管道（evaluate_quality_gate 六维规则校验，BLOCK 抛错阻断；通过后由 publish_ads_tables 发布 ADS manifest 并登记 gov_etl_runs DWD_TO_ADS）
+name: dq_gate_ads_publish
+tags:
+- t6
+- quality
+- gate
+- ads
+type: python
+uuid: dq_gate_ads_publish
+blocks:
+- name: evaluate_quality_gate
+  uuid: evaluate_quality_gate
+  type: data_loader
+  upstream_blocks: []
+  downstream_blocks:
+  - publish_ads_tables
+- name: publish_ads_tables
+  uuid: publish_ads_tables
+  type: data_loader
+  upstream_blocks:
+  - evaluate_quality_gate
+  downstream_blocks: []

@@ -1,0 +1,1 @@
+"""T6 Mage 管道 dq_gate_ads_publish（blocks 定义在 metadata.yaml，data_loader 位于 mage_project/data_loaders/）。"""

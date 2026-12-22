@@ -1,0 +1,395 @@
+# T6 数据质量门禁规则清单（六维 36 条：19 条口径字典基线规则 + 17 条红线增补规则）
+# ---------------------------------------------------------------------------
+# 权威口径：docs/metrics_dictionary.md §6.2（19 条，rule_id / dimension / target_table /
+# threshold_expr / severity 与字典逐字一致，不得删改）；按其 §7「可增补规则但不得删除
+# BLOCK 规则」增补与总设计师 T6 任务书对应的红线规则（标注 extension: true）。
+#
+# 字段说明：
+#   rule_id        规则编号（写 gov_quality_results.rule_id）
+#   dimension      六维之一：COMPLETENESS / UNIQUENESS / CONSISTENCY / ACCURACY /
+#                  TIMELINESS / STABILITY（与 docs/hld.md §3.2 维度枚举一致；
+#                  值域合法性类规则按字典归入 ACCURACY，第六维 STABILITY 为波动类规则）
+#   target_table   校验目标表（写 gov_quality_results.target_table）
+#   check          引擎内置校验算子名（见 etl/quality/quality_gate.py CHECK_REGISTRY）
+#   threshold_expr 阈值表达式（写 gov_quality_results.threshold_expr）：
+#                  支持 "<=x" ">=x" "=x" "[-a,b]"；比率统一用小数（0.005 = 0.5%）
+#   severity       规则级别 BLOCK（未通过→退出码 2 阻断 ADS）/ WARN（告警放行）
+#   modes          适用模式 [full, dt]（缺省两者均适用；full 独占规则在 --mode dt 时跳过）
+#   params         校验算子参数
+#
+# 说明：阈值与锚点均为 7 天冲刺阶段「模拟」口径（SYNTHETIC_OLIST_SCHEMA, seed=42, scale=1.0）；
+#       切换 --mode raw（OLIST_RAW_CSV）或扩量后，需同步更新下方 constants 锚点。
+
+version: "1.0"
+node: T6
+stage: QUALITY_GATE
+data_source_tag: SYNTHETIC_OLIST_SCHEMA
+data_source_note: "基于 Olist 表结构的脱敏仿真数据（seed=42, scale=1.0），非真实 Olist 交易统计"
+
+constants:
+  total_payment_anchor: 15081711.48      # docs/metrics_dictionary.md §4 跨库对账锚点（items = payments）
+  delivered_gmv_anchor: 14576143.85      # 已签收 GMV 上卷锚点（DWD/DWS/ADS 一致）
+  expected_partition_days: 180           # 2026-06-25 ~ 2026-12-21 共 180 个 dt 分区
+  money_tolerance: 0.005                 # 单均金额容差（元，半分）
+
+rules:
+  # ============================ COMPLETENESS 完整性（9 条） ============================
+  - rule_id: Q-COMP-01
+    dimension: COMPLETENESS
+    target_table: dwd_order_wide
+    check: null_rate
+    threshold_expr: "<=0.005"
+    severity: BLOCK
+    description: "dwd_order_wide.order_id 空值率（主键非空）"
+    params: {table: dwd_order_wide, column: order_id}
+
+  - rule_id: Q-COMP-02
+    dimension: COMPLETENESS
+    target_table: dwd_order_wide
+    check: null_rate
+    threshold_expr: "<=0.005"
+    severity: BLOCK
+    description: "dwd_order_wide.customer_id 空值率（核心主键非空）"
+    params: {table: dwd_order_wide, column: customer_id}
+
+  - rule_id: Q-COMP-03
+    dimension: COMPLETENESS
+    target_table: dwd_order_wide
+    check: null_rate
+    threshold_expr: "<=0.005"
+    severity: BLOCK
+    description: "dwd_order_wide.payment_value 空值率（关键金额字段非空）"
+    params: {table: dwd_order_wide, column: payment_value}
+
+  - rule_id: Q-COMP-04
+    dimension: COMPLETENESS
+    target_table: ods_order_reviews
+    check: true_rate
+    threshold_expr: ">=0.99"
+    severity: WARN
+    description: "ods_order_reviews.payload_json 可解析且含数值型 review_score 的文档占比（可解析率，仿真漂移基线 99.57%）"
+    params: {table: ods_order_reviews, column: payload_parse_ok}
+
+  - rule_id: Q-COMP-05
+    dimension: COMPLETENESS
+    target_table: ods_order_payments
+    check: null_rate
+    threshold_expr: "=0"
+    severity: BLOCK
+    description: "ods_order_payments.payment_type 空值率"
+    params: {table: ods_order_payments, column: payment_type}
+
+  - rule_id: Q-COMP-06
+    dimension: COMPLETENESS
+    target_table: dwd_order_wide
+    check: null_rate
+    threshold_expr: "<=0.005"
+    severity: BLOCK
+    extension: true
+    description: "dwd_order_wide.primary_seller_id 空值率（核心主键 seller_id 非空）"
+    params: {table: dwd_order_wide, column: primary_seller_id}
+
+  - rule_id: Q-COMP-07
+    dimension: COMPLETENESS
+    target_table: dwd_order_wide
+    check: null_rate
+    threshold_expr: "<=0.005"
+    severity: BLOCK
+    extension: true
+    description: "dwd_order_wide.total_item_amount 空值率（关键金额字段非空）"
+    params: {table: dwd_order_wide, column: total_item_amount}
+
+  - rule_id: Q-COMP-08
+    dimension: COMPLETENESS
+    target_table: dwd_order_wide
+    check: row_conservation
+    threshold_expr: "=0"
+    severity: BLOCK
+    extension: true
+    description: "ODS→DWD 行数守恒偏差（|dwd_order_wide + dwd_order_quarantine − ods_orders| 行数）"
+    params: {source: ods_orders, detail: dwd_order_wide, quarantine: dwd_order_quarantine}
+
+  - rule_id: Q-COMP-09
+    dimension: COMPLETENESS
+    target_table: dwd_order_wide
+    check: quarantine_ratio
+    threshold_expr: "<=0.01"
+    severity: BLOCK
+    extension: true
+    description: "隔离区占比（dwd_order_quarantine 行数 / ods_orders 行数）"
+    params: {source: ods_orders, quarantine: dwd_order_quarantine}
+
+  # ============================ UNIQUENESS 唯一性（6 条） ============================
+  - rule_id: Q-UNIQ-01
+    dimension: UNIQUENESS
+    target_table: dwd_order_wide
+    check: duplicate_rate
+    threshold_expr: "=0"
+    severity: BLOCK
+    description: "dwd_order_wide 主键 order_id 重复率"
+    params: {table: dwd_order_wide, keys: [order_id]}
+
+  - rule_id: Q-UNIQ-02
+    dimension: UNIQUENESS
+    target_table: ods_order_items
+    check: duplicate_rate
+    threshold_expr: "=0"
+    severity: BLOCK
+    description: "ods_order_items 复合键 (order_id, order_item_id) 重复率"
+    params: {table: ods_order_items, keys: [order_id, order_item_id]}
+
+  - rule_id: Q-UNIQ-03
+    dimension: UNIQUENESS
+    target_table: ods_order_payments
+    check: duplicate_rate
+    threshold_expr: "=0"
+    severity: BLOCK
+    description: "ods_order_payments 复合键 (order_id, payment_sequential) 重复率"
+    params: {table: ods_order_payments, keys: [order_id, payment_sequential]}
+
+  - rule_id: Q-UNIQ-04
+    dimension: UNIQUENESS
+    target_table: dws_seller_daily
+    check: duplicate_rate
+    threshold_expr: "=0"
+    severity: BLOCK
+    extension: true
+    description: "dws_seller_daily 复合主键 (dt, seller_id, payment_type) 重复率"
+    params: {table: dws_seller_daily, keys: [dt, seller_id, payment_type]}
+
+  - rule_id: Q-UNIQ-05
+    dimension: UNIQUENESS
+    target_table: ads_order_daily
+    check: duplicate_rate
+    threshold_expr: "=0"
+    severity: BLOCK
+    extension: true
+    description: "ads_order_daily 按 dt 唯一（dt 重复率）"
+    params: {table: ads_order_daily, keys: [dt]}
+
+  - rule_id: Q-UNIQ-06
+    dimension: UNIQUENESS
+    target_table: ads_payment_daily
+    check: duplicate_rate
+    threshold_expr: "=0"
+    severity: BLOCK
+    extension: true
+    description: "ads_payment_daily 复合键 (dt, payment_type) 重复率"
+    params: {table: ads_payment_daily, keys: [dt, payment_type]}
+
+  # ============================ CONSISTENCY 一致性（5 条） ============================
+  - rule_id: Q-CONS-01
+    dimension: CONSISTENCY
+    target_table: dwd_order_wide
+    check: cross_source_payment_diff_rate
+    threshold_expr: "<=0.0001"
+    severity: BLOCK
+    description: "跨库对账差异率（DOC-METRIC-03：SQL Server order_payments vs dwd_order_wide.payment_value，全状态）"
+    params: {table: dwd_order_wide, column: payment_value}
+
+  - rule_id: Q-CONS-02
+    dimension: CONSISTENCY
+    target_table: dwd_order_wide
+    check: payment_item_mismatch_rate
+    threshold_expr: "<=0.0001"
+    severity: BLOCK
+    description: "dwd_order_wide 每单 |payment_value − total_item_amount| > 0.005 的差异订单占比"
+    params: {table: dwd_order_wide, tolerance: 0.005}
+
+  - rule_id: Q-CONS-03
+    dimension: CONSISTENCY
+    target_table: dwd_order_wide
+    check: orphan_rate
+    threshold_expr: "=0"
+    severity: BLOCK
+    description: "外键孤儿引用率（DWD 客户/商品/卖家/订单 + ODS order_items 商品/卖家/订单）"
+    params:
+      refs:
+        - {child: dwd_order_wide, column: customer_id, parent: ods_customers, parent_column: customer_id, label: dwd.customer_id->customers}
+        - {child: dwd_order_wide, column: primary_product_id, parent: ods_products, parent_column: product_id, label: dwd.primary_product_id->products}
+        - {child: dwd_order_wide, column: primary_seller_id, parent: ods_sellers, parent_column: seller_id, label: dwd.primary_seller_id->sellers}
+        - {child: dwd_order_wide, column: order_id, parent: ods_orders, parent_column: order_id, label: dwd.order_id->orders}
+        - {child: ods_order_items, column: product_id, parent: ods_products, parent_column: product_id, label: ods_items.product_id->products}
+        - {child: ods_order_items, column: seller_id, parent: ods_sellers, parent_column: seller_id, label: ods_items.seller_id->sellers}
+        - {child: ods_order_items, column: order_id, parent: ods_orders, parent_column: order_id, label: ods_items.order_id->orders}
+
+  - rule_id: Q-CONS-04
+    dimension: CONSISTENCY
+    target_table: dwd_order_wide
+    check: rollup_consistency
+    threshold_expr: "<=0.005"
+    severity: BLOCK
+    extension: true
+    description: "DWD/DWS/ADS GMV 上卷一致（已签收 GMV 三方一致且对齐 14,576,143.85；全量 item 金额三方一致）"
+    params:
+      expected_delivered_gmv_full: 14576143.85
+
+  - rule_id: Q-CONS-05
+    dimension: CONSISTENCY
+    target_table: ads_order_daily
+    check: funnel_monotonic_violations
+    threshold_expr: "=0"
+    severity: BLOCK
+    extension: true
+    description: "状态漏斗单调性（order_cnt ≥ valid/paid/approved，approved ≥ shipped ≥ delivered）违规 dt 数"
+    params: {table: ads_order_daily}
+
+  # ============================ ACCURACY 准确性（8 条，含值域合法性） ============================
+  - rule_id: Q-ACC-01
+    dimension: ACCURACY
+    target_table: dwd_order_wide
+    check: negative_amount_rate
+    threshold_expr: "=0"
+    severity: BLOCK
+    description: "dwd_order_wide 金额非负违规率（payment_value / total_price / total_freight_value < 0）"
+    params: {table: dwd_order_wide, columns: [payment_value, total_price, total_freight_value]}
+
+  - rule_id: Q-ACC-02
+    dimension: ACCURACY
+    target_table: dwd_order_wide
+    check: time_order_violation_rate
+    threshold_expr: "=0"
+    severity: BLOCK
+    description: "dwd_order_wide 时间顺序违规率（签收/审核时间早于下单时间）"
+    params: {table: dwd_order_wide}
+
+  - rule_id: Q-ACC-03
+    dimension: ACCURACY
+    target_table: dwd_order_wide
+    check: out_of_domain_rate
+    threshold_expr: "<=0.005"
+    severity: BLOCK
+    description: "dwd_order_wide.review_score 值域违规率（∉{1,2,3,4,5}，解析失败兜底 -1 计入违规；仿真基线 0.426%）"
+    params: {table: dwd_order_wide, column: review_score, allowed_values: [1, 2, 3, 4, 5], null_is_violation: false}
+
+  - rule_id: Q-ACC-04
+    dimension: ACCURACY
+    target_table: dwd_order_wide
+    check: payment_item_mismatch_count
+    threshold_expr: "=0"
+    severity: BLOCK
+    extension: true
+    description: "dwd_order_wide 单笔 |payment_value − total_item_amount| > 0.005 的异常订单数"
+    params: {table: dwd_order_wide, tolerance: 0.005}
+
+  - rule_id: Q-ACC-05
+    dimension: ACCURACY
+    target_table: dwd_order_wide
+    check: sum_anchor
+    threshold_expr: "=15081711.48"
+    severity: BLOCK
+    extension: true
+    modes: [full]
+    description: "dwd_order_wide.payment_value 总额锚点（= 15,081,711.48，跨源对账锚点）"
+    params: {table: dwd_order_wide, column: payment_value, expected: 15081711.48}
+
+  - rule_id: Q-ACC-06
+    dimension: ACCURACY
+    target_table: dwd_order_wide
+    check: out_of_range_rate
+    threshold_expr: "=0"
+    severity: BLOCK
+    extension: true
+    description: "dwd_order_wide.product_weight_g 值域违规率（非空须 > 0 且 ≤ 1,000,000 克）"
+    params: {table: dwd_order_wide, column: product_weight_g, min_exclusive: 0, max_inclusive: 1000000, null_is_violation: false}
+
+  - rule_id: Q-ACC-07
+    dimension: ACCURACY
+    target_table: dwd_order_wide
+    check: out_of_domain_rate
+    threshold_expr: "=0"
+    severity: BLOCK
+    extension: true
+    description: "dwd_order_wide.order_status 值域违规率（须 ∈ delivered/shipped/unavailable/canceled/invoiced/processing）"
+    params:
+      table: dwd_order_wide
+      column: order_status
+      allowed_values: [delivered, shipped, unavailable, canceled, invoiced, processing]
+      null_is_violation: true
+
+  - rule_id: Q-ACC-08
+    dimension: ACCURACY
+    target_table: dwd_order_wide
+    check: review_flag_consistency
+    threshold_expr: "=0"
+    severity: BLOCK
+    extension: true
+    description: "dwd_order_wide 评分值域与 review_score_valid 标志一致性违规率（有效⇒1..5，无效⇒NULL 或 -1）"
+    params: {table: dwd_order_wide, score_column: review_score, valid_column: review_score_valid}
+
+  # ============================ TIMELINESS 及时性（6 条） ============================
+  - rule_id: Q-TIME-01
+    dimension: TIMELINESS
+    target_table: gov_etl_runs
+    check: etl_chain_duration
+    threshold_expr: "<=1800"
+    severity: BLOCK
+    description: "单日全链路总耗时（INGEST + ODS_TO_DWD + QUALITY_GATE + DWD_TO_ADS 各阶段最新一次成功运行之和）"
+    params: {stages: [INGEST, ODS_TO_DWD, QUALITY_GATE, DWD_TO_ADS]}
+
+  - rule_id: Q-TIME-02
+    dimension: TIMELINESS
+    target_table: gov_etl_runs
+    check: etl_stage_max_duration
+    threshold_expr: "<=600"
+    severity: WARN
+    description: "单阶段最大耗时（INGEST / ODS_TO_DWD / QUALITY_GATE / DWD_TO_ADS 任一）"
+    params: {stages: [INGEST, ODS_TO_DWD, QUALITY_GATE, DWD_TO_ADS]}
+
+  - rule_id: Q-TIME-03
+    dimension: TIMELINESS
+    target_table: dwd_order_wide
+    check: delay_rate
+    threshold_expr: "<=0.15"
+    severity: WARN
+    description: "履约延迟率（DOC-METRIC-04：delivered 且签收日期 > 预计送达日期；仿真基线 8.02%）"
+    params: {table: dwd_order_wide}
+
+  - rule_id: Q-TIME-04
+    dimension: TIMELINESS
+    target_table: dwd_order_wide
+    check: freshness_lag_days
+    threshold_expr: "=0"
+    severity: BLOCK
+    extension: true
+    description: "最新 dt 新鲜度：DWD/DWS/ADS 最新分区相对 ODS orders 最新分区的最大滞后天数"
+    params: {ods_source: ods_orders, layers: [dwd_order_wide, dws_seller_daily, ads_order_daily, ads_payment_daily]}
+
+  - rule_id: Q-TIME-05
+    dimension: TIMELINESS
+    target_table: dwd_order_wide
+    check: partition_continuity_gaps
+    threshold_expr: "=0"
+    severity: BLOCK
+    extension: true
+    description: "分区连续性缺口数（DWD 相邻分区日期缺口 + 不足 180 天缺额 + DWS/ADS 分区集不对称差）"
+    params: {table: dwd_order_wide, peer_tables: [dws_seller_daily, ads_order_daily, ads_payment_daily], expected_days: 180}
+
+  - rule_id: Q-TIME-06
+    dimension: TIMELINESS
+    target_table: dwd_order_wide
+    check: boundary_timestamp_loss
+    threshold_expr: "=0"
+    severity: BLOCK
+    extension: true
+    description: "闭区间边界时刻完整性（00:00:00 / 23:59:59 下单时间戳 DWD 相对 ODS 丢失行数）"
+    params: {ods_source: ods_orders, table: dwd_order_wide}
+
+  # ============================ STABILITY 稳定性（2 条） ============================
+  - rule_id: Q-STAB-01
+    dimension: STABILITY
+    target_table: dwd_order_wide
+    check: row_wobble_prev7
+    threshold_expr: "[-0.20,0.20]"
+    severity: BLOCK
+    description: "dwd_order_wide 当日分区行数 vs 前 7 日均值波动率（静态基线）"
+    params: {table: dwd_order_wide}
+
+  - rule_id: Q-STAB-02
+    dimension: STABILITY
+    target_table: ads_order_daily
+    check: gmv_wobble_prev7
+    threshold_expr: "[-0.25,0.25]"
+    severity: WARN
+    description: "ads_order_daily 当日 GMV（DOC-METRIC-01）vs 前 7 日均值波动率"
+    params: {table: ads_order_daily}

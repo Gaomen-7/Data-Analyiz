@@ -1,0 +1,765 @@
+{
+  "generated_at": "2026-12-22T20:50:36+08:00",
+  "node": "T6",
+  "stage": "QUALITY_GATE_E2E_RESOURCE",
+  "source": "宿主机 docker stats --no-stream --format '{{.MemUsage}}|{{.MemPerc}}|{{.CPUPerc}}' mage-etl 采样（约 0.6s 间隔）",
+  "sampling": {
+    "samples_count": 111,
+    "interval_ms": 600,
+    "run_duration_sec": 222.65,
+    "exec_exit_code": 0,
+    "peak_at_sample_sec": 201.9
+  },
+  "containers_peak": {
+    "mage-etl": {
+      "peak_mem_mib": 1849.34,
+      "peak_mem_bytes": 1939173540.0,
+      "peak_mem_pct": 40.12,
+      "mem_limit_bytes": 4831838208,
+      "mem_limit_mib": 4608.0,
+      "peak_cpu_pct": 292.16,
+      "peak_sample_raw": "1.806GiB / 4.5GiB|40.12%|173.94%",
+      "samples": 111
+    }
+  },
+  "mage_etl_guard": {
+    "mem_limit_bytes": 4831838208,
+    "mem_limit_human": "4.5GiB",
+    "mem_limit_modified": false,
+    "container_rebuilt": false,
+    "threshold_pct": 80.0,
+    "threshold_bytes": 3865470566.0,
+    "peak_mem_mib": 1849.34,
+    "peak_mem_pct": 40.12,
+    "passed": true,
+    "headroom_pct": 39.88,
+    "note": "T6 质量门禁全程使用纯 pyarrow 单进程读取，不启动 Spark/Derby，未与 mage-etl 既有作业并发；峰值 1.81GiB / 40.12%，低于 80% 守卫线"
+  },
+  "engine_runtime": {
+    "engine": "pyarrow 23.0.0 + Python 3.10.19（容器内 CLI / Mage 子进程）",
+    "spark_started": false,
+    "derby_conflict": false,
+    "mode": "full + dt 均支持（三场景实测为 full 180 分区）"
+  },
+  "per_scenario": [
+    {
+      "scenario": "A_BASELINE_PASS",
+      "cli_gate_duration_sec": 16.72,
+      "cli_process_wall_sec": 17.3,
+      "mage_pipeline_duration_sec": 17.03,
+      "mage_process_wall_sec": 32.08,
+      "cli_exit_code": 0,
+      "decision": "PASS",
+      "source_provider_used": "mssql_live",
+      "downstream_released": true
+    },
+    {
+      "scenario": "B_BLOCK_CASES",
+      "cases": [
+        {
+          "case": "b1_amt_mismatch",
+          "cli_duration_sec": 0.99,
+          "cli_process_wall_sec": 1.52,
+          "mage_duration_sec": 0.96,
+          "cli_exit_code": 2,
+          "mage_process_exit_code": 1
+        },
+        {
+          "case": "b2_dup_pk",
+          "cli_duration_sec": 0.94,
+          "cli_process_wall_sec": 1.44,
+          "mage_duration_sec": 0.95,
+          "cli_exit_code": 2,
+          "mage_process_exit_code": 1
+        },
+        {
+          "case": "b3_mongo_missing",
+          "cli_duration_sec": 1.02,
+          "cli_process_wall_sec": 1.57,
+          "mage_duration_sec": 0.97,
+          "cli_exit_code": 2,
+          "mage_process_exit_code": 1
+        }
+      ]
+    },
+    {
+      "scenario": "C_WARN_RELEASED",
+      "cli_gate_duration_sec": 0.97,
+      "cli_process_wall_sec": 1.54,
+      "mage_pipeline_duration_sec": 1.06,
+      "mage_process_wall_sec": 9.12,
+      "cli_exit_code": 0,
+      "decision": "WARN",
+      "downstream_released": true
+    }
+  ],
+  "harness_duration_sec": 220.63,
+  "samples": [
+    {
+      "t": 1.2,
+      "mem_mib": 901.0,
+      "mem_pct": 19.55,
+      "cpu_pct": 80.91
+    },
+    {
+      "t": 3.2,
+      "mem_mib": 901.6,
+      "mem_pct": 19.57,
+      "cpu_pct": 20.81
+    },
+    {
+      "t": 5.2,
+      "mem_mib": 901.8,
+      "mem_pct": 19.57,
+      "cpu_pct": 22.66
+    },
+    {
+      "t": 7.2,
+      "mem_mib": 901.6,
+      "mem_pct": 19.57,
+      "cpu_pct": 24.91
+    },
+    {
+      "t": 9.2,
+      "mem_mib": 903.2,
+      "mem_pct": 19.6,
+      "cpu_pct": 20.7
+    },
+    {
+      "t": 11.2,
+      "mem_mib": 903.3,
+      "mem_pct": 19.6,
+      "cpu_pct": 31.44
+    },
+    {
+      "t": 13.2,
+      "mem_mib": 903.3,
+      "mem_pct": 19.6,
+      "cpu_pct": 22.79
+    },
+    {
+      "t": 15.3,
+      "mem_mib": 902.8,
+      "mem_pct": 19.59,
+      "cpu_pct": 26.29
+    },
+    {
+      "t": 17.3,
+      "mem_mib": 902.8,
+      "mem_pct": 19.59,
+      "cpu_pct": 27.2
+    },
+    {
+      "t": 19.3,
+      "mem_mib": 951.0,
+      "mem_pct": 20.64,
+      "cpu_pct": 20.27
+    },
+    {
+      "t": 21.3,
+      "mem_mib": 1037.31,
+      "mem_pct": 22.5,
+      "cpu_pct": 20.4
+    },
+    {
+      "t": 23.3,
+      "mem_mib": 1038.34,
+      "mem_pct": 22.54,
+      "cpu_pct": 20.32
+    },
+    {
+      "t": 25.3,
+      "mem_mib": 1053.7,
+      "mem_pct": 22.86,
+      "cpu_pct": 30.7
+    },
+    {
+      "t": 27.3,
+      "mem_mib": 1087.49,
+      "mem_pct": 23.6,
+      "cpu_pct": 34.66
+    },
+    {
+      "t": 29.3,
+      "mem_mib": 1130.5,
+      "mem_pct": 24.54,
+      "cpu_pct": 20.4
+    },
+    {
+      "t": 31.3,
+      "mem_mib": 1139.71,
+      "mem_pct": 24.73,
+      "cpu_pct": 20.83
+    },
+    {
+      "t": 33.3,
+      "mem_mib": 1140.74,
+      "mem_pct": 24.75,
+      "cpu_pct": 21.45
+    },
+    {
+      "t": 35.3,
+      "mem_mib": 973.9,
+      "mem_pct": 21.14,
+      "cpu_pct": 165.94
+    },
+    {
+      "t": 37.3,
+      "mem_mib": 1076.22,
+      "mem_pct": 23.36,
+      "cpu_pct": 107.21
+    },
+    {
+      "t": 39.3,
+      "mem_mib": 1148.93,
+      "mem_pct": 24.93,
+      "cpu_pct": 90.12
+    },
+    {
+      "t": 41.4,
+      "mem_mib": 1174.53,
+      "mem_pct": 25.48,
+      "cpu_pct": 37.19
+    },
+    {
+      "t": 43.4,
+      "mem_mib": 1240.06,
+      "mem_pct": 26.91,
+      "cpu_pct": 27.11
+    },
+    {
+      "t": 45.4,
+      "mem_mib": 1250.3,
+      "mem_pct": 27.13,
+      "cpu_pct": 40.24
+    },
+    {
+      "t": 47.4,
+      "mem_mib": 1260.54,
+      "mem_pct": 27.36,
+      "cpu_pct": 40.34
+    },
+    {
+      "t": 49.4,
+      "mem_mib": 1342.46,
+      "mem_pct": 29.14,
+      "cpu_pct": 55.54
+    },
+    {
+      "t": 51.4,
+      "mem_mib": 1343.49,
+      "mem_pct": 29.16,
+      "cpu_pct": 27.95
+    },
+    {
+      "t": 53.4,
+      "mem_mib": 1351.68,
+      "mem_pct": 29.33,
+      "cpu_pct": 19.76
+    },
+    {
+      "t": 55.4,
+      "mem_mib": 1352.7,
+      "mem_pct": 29.36,
+      "cpu_pct": 21.53
+    },
+    {
+      "t": 57.4,
+      "mem_mib": 1366.02,
+      "mem_pct": 29.64,
+      "cpu_pct": 30.47
+    },
+    {
+      "t": 59.4,
+      "mem_mib": 1370.11,
+      "mem_pct": 29.73,
+      "cpu_pct": 43.23
+    },
+    {
+      "t": 61.4,
+      "mem_mib": 1370.11,
+      "mem_pct": 29.74,
+      "cpu_pct": 36.24
+    },
+    {
+      "t": 63.4,
+      "mem_mib": 1371.14,
+      "mem_pct": 29.75,
+      "cpu_pct": 40.92
+    },
+    {
+      "t": 65.4,
+      "mem_mib": 1387.52,
+      "mem_pct": 30.11,
+      "cpu_pct": 81.27
+    },
+    {
+      "t": 67.5,
+      "mem_mib": 903.1,
+      "mem_pct": 19.6,
+      "cpu_pct": 46.77
+    },
+    {
+      "t": 69.5,
+      "mem_mib": 903.0,
+      "mem_pct": 19.6,
+      "cpu_pct": 21.51
+    },
+    {
+      "t": 71.5,
+      "mem_mib": 903.4,
+      "mem_pct": 19.61,
+      "cpu_pct": 29.51
+    },
+    {
+      "t": 73.5,
+      "mem_mib": 909.8,
+      "mem_pct": 19.74,
+      "cpu_pct": 24.12
+    },
+    {
+      "t": 75.5,
+      "mem_mib": 911.8,
+      "mem_pct": 19.79,
+      "cpu_pct": 22.9
+    },
+    {
+      "t": 77.5,
+      "mem_mib": 912.0,
+      "mem_pct": 19.79,
+      "cpu_pct": 21.16
+    },
+    {
+      "t": 79.5,
+      "mem_mib": 911.7,
+      "mem_pct": 19.78,
+      "cpu_pct": 20.72
+    },
+    {
+      "t": 81.5,
+      "mem_mib": 911.6,
+      "mem_pct": 19.78,
+      "cpu_pct": 22.92
+    },
+    {
+      "t": 83.5,
+      "mem_mib": 913.2,
+      "mem_pct": 19.82,
+      "cpu_pct": 28.79
+    },
+    {
+      "t": 85.5,
+      "mem_mib": 915.2,
+      "mem_pct": 19.86,
+      "cpu_pct": 29.93
+    },
+    {
+      "t": 87.5,
+      "mem_mib": 916.1,
+      "mem_pct": 19.88,
+      "cpu_pct": 29.28
+    },
+    {
+      "t": 89.5,
+      "mem_mib": 918.1,
+      "mem_pct": 19.92,
+      "cpu_pct": 28.63
+    },
+    {
+      "t": 91.5,
+      "mem_mib": 919.9,
+      "mem_pct": 19.96,
+      "cpu_pct": 27.76
+    },
+    {
+      "t": 93.6,
+      "mem_mib": 921.5,
+      "mem_pct": 20.0,
+      "cpu_pct": 28.08
+    },
+    {
+      "t": 95.6,
+      "mem_mib": 922.5,
+      "mem_pct": 20.02,
+      "cpu_pct": 28.68
+    },
+    {
+      "t": 97.6,
+      "mem_mib": 923.9,
+      "mem_pct": 20.05,
+      "cpu_pct": 26.68
+    },
+    {
+      "t": 99.6,
+      "mem_mib": 925.4,
+      "mem_pct": 20.08,
+      "cpu_pct": 27.0
+    },
+    {
+      "t": 101.6,
+      "mem_mib": 940.8,
+      "mem_pct": 20.42,
+      "cpu_pct": 68.86
+    },
+    {
+      "t": 103.6,
+      "mem_mib": 1008.0,
+      "mem_pct": 21.87,
+      "cpu_pct": 192.36
+    },
+    {
+      "t": 105.6,
+      "mem_mib": 1163.26,
+      "mem_pct": 25.25,
+      "cpu_pct": 108.12
+    },
+    {
+      "t": 107.6,
+      "mem_mib": 1234.94,
+      "mem_pct": 26.8,
+      "cpu_pct": 106.91
+    },
+    {
+      "t": 109.6,
+      "mem_mib": 1235.97,
+      "mem_pct": 26.82,
+      "cpu_pct": 8.33
+    },
+    {
+      "t": 111.6,
+      "mem_mib": 1506.3,
+      "mem_pct": 32.69,
+      "cpu_pct": 107.62
+    },
+    {
+      "t": 113.6,
+      "mem_mib": 1031.17,
+      "mem_pct": 22.37,
+      "cpu_pct": 53.2
+    },
+    {
+      "t": 115.6,
+      "mem_mib": 1032.19,
+      "mem_pct": 22.4,
+      "cpu_pct": 30.13
+    },
+    {
+      "t": 117.6,
+      "mem_mib": 1034.24,
+      "mem_pct": 22.44,
+      "cpu_pct": 29.11
+    },
+    {
+      "t": 119.6,
+      "mem_mib": 1034.24,
+      "mem_pct": 22.45,
+      "cpu_pct": 28.78
+    },
+    {
+      "t": 121.7,
+      "mem_mib": 1036.29,
+      "mem_pct": 22.5,
+      "cpu_pct": 24.87
+    },
+    {
+      "t": 123.7,
+      "mem_mib": 1038.34,
+      "mem_pct": 22.54,
+      "cpu_pct": 27.87
+    },
+    {
+      "t": 125.7,
+      "mem_mib": 1040.38,
+      "mem_pct": 22.58,
+      "cpu_pct": 28.94
+    },
+    {
+      "t": 127.7,
+      "mem_mib": 1042.43,
+      "mem_pct": 22.61,
+      "cpu_pct": 28.19
+    },
+    {
+      "t": 129.7,
+      "mem_mib": 1042.43,
+      "mem_pct": 22.63,
+      "cpu_pct": 28.26
+    },
+    {
+      "t": 131.7,
+      "mem_mib": 1049.6,
+      "mem_pct": 22.79,
+      "cpu_pct": 31.68
+    },
+    {
+      "t": 133.7,
+      "mem_mib": 1221.63,
+      "mem_pct": 26.5,
+      "cpu_pct": 179.07
+    },
+    {
+      "t": 135.7,
+      "mem_mib": 1226.75,
+      "mem_pct": 26.63,
+      "cpu_pct": 221.9
+    },
+    {
+      "t": 137.7,
+      "mem_mib": 1295.36,
+      "mem_pct": 28.11,
+      "cpu_pct": 107.02
+    },
+    {
+      "t": 139.7,
+      "mem_mib": 1439.74,
+      "mem_pct": 31.25,
+      "cpu_pct": 85.4
+    },
+    {
+      "t": 141.7,
+      "mem_mib": 1620.99,
+      "mem_pct": 35.18,
+      "cpu_pct": 107.31
+    },
+    {
+      "t": 143.7,
+      "mem_mib": 1148.93,
+      "mem_pct": 24.93,
+      "cpu_pct": 28.34
+    },
+    {
+      "t": 145.7,
+      "mem_mib": 1150.98,
+      "mem_pct": 24.98,
+      "cpu_pct": 30.26
+    },
+    {
+      "t": 147.7,
+      "mem_mib": 1153.02,
+      "mem_pct": 25.02,
+      "cpu_pct": 37.1
+    },
+    {
+      "t": 149.8,
+      "mem_mib": 1155.07,
+      "mem_pct": 25.06,
+      "cpu_pct": 28.45
+    },
+    {
+      "t": 151.8,
+      "mem_mib": 1156.1,
+      "mem_pct": 25.1,
+      "cpu_pct": 27.17
+    },
+    {
+      "t": 153.8,
+      "mem_mib": 1159.17,
+      "mem_pct": 25.14,
+      "cpu_pct": 28.46
+    },
+    {
+      "t": 155.8,
+      "mem_mib": 1160.19,
+      "mem_pct": 25.18,
+      "cpu_pct": 27.43
+    },
+    {
+      "t": 157.8,
+      "mem_mib": 1161.22,
+      "mem_pct": 25.2,
+      "cpu_pct": 28.3
+    },
+    {
+      "t": 159.8,
+      "mem_mib": 1163.26,
+      "mem_pct": 25.24,
+      "cpu_pct": 27.68
+    },
+    {
+      "t": 161.8,
+      "mem_mib": 1164.29,
+      "mem_pct": 25.27,
+      "cpu_pct": 27.18
+    },
+    {
+      "t": 163.8,
+      "mem_mib": 1465.34,
+      "mem_pct": 31.81,
+      "cpu_pct": 292.16
+    },
+    {
+      "t": 165.8,
+      "mem_mib": 1363.97,
+      "mem_pct": 29.61,
+      "cpu_pct": 175.42
+    },
+    {
+      "t": 167.8,
+      "mem_mib": 1423.36,
+      "mem_pct": 30.89,
+      "cpu_pct": 107.14
+    },
+    {
+      "t": 169.8,
+      "mem_mib": 1726.46,
+      "mem_pct": 37.46,
+      "cpu_pct": 219.02
+    },
+    {
+      "t": 171.8,
+      "mem_mib": 1737.73,
+      "mem_pct": 37.72,
+      "cpu_pct": 106.97
+    },
+    {
+      "t": 173.8,
+      "mem_mib": 1268.74,
+      "mem_pct": 27.54,
+      "cpu_pct": 28.72
+    },
+    {
+      "t": 175.8,
+      "mem_mib": 1270.78,
+      "mem_pct": 27.58,
+      "cpu_pct": 29.86
+    },
+    {
+      "t": 177.9,
+      "mem_mib": 1272.83,
+      "mem_pct": 27.63,
+      "cpu_pct": 37.41
+    },
+    {
+      "t": 179.9,
+      "mem_mib": 1275.9,
+      "mem_pct": 27.7,
+      "cpu_pct": 29.31
+    },
+    {
+      "t": 181.9,
+      "mem_mib": 1276.93,
+      "mem_pct": 27.72,
+      "cpu_pct": 28.37
+    },
+    {
+      "t": 183.9,
+      "mem_mib": 1278.98,
+      "mem_pct": 27.76,
+      "cpu_pct": 28.25
+    },
+    {
+      "t": 185.9,
+      "mem_mib": 1281.02,
+      "mem_pct": 27.79,
+      "cpu_pct": 28.14
+    },
+    {
+      "t": 187.9,
+      "mem_mib": 1283.07,
+      "mem_pct": 27.84,
+      "cpu_pct": 28.36
+    },
+    {
+      "t": 189.9,
+      "mem_mib": 1284.1,
+      "mem_pct": 27.86,
+      "cpu_pct": 26.84
+    },
+    {
+      "t": 191.9,
+      "mem_mib": 1311.74,
+      "mem_pct": 28.48,
+      "cpu_pct": 83.94
+    },
+    {
+      "t": 193.9,
+      "mem_mib": 1359.87,
+      "mem_pct": 29.52,
+      "cpu_pct": 195.35
+    },
+    {
+      "t": 195.9,
+      "mem_mib": 1518.59,
+      "mem_pct": 32.96,
+      "cpu_pct": 107.76
+    },
+    {
+      "t": 197.9,
+      "mem_mib": 1575.94,
+      "mem_pct": 34.19,
+      "cpu_pct": 107.58
+    },
+    {
+      "t": 199.9,
+      "mem_mib": 1591.3,
+      "mem_pct": 34.54,
+      "cpu_pct": 7.46
+    },
+    {
+      "t": 201.9,
+      "mem_mib": 1849.34,
+      "mem_pct": 40.12,
+      "cpu_pct": 173.94
+    },
+    {
+      "t": 204.0,
+      "mem_mib": 1388.54,
+      "mem_pct": 30.14,
+      "cpu_pct": 24.15
+    },
+    {
+      "t": 206.0,
+      "mem_mib": 1388.54,
+      "mem_pct": 30.14,
+      "cpu_pct": 21.46
+    },
+    {
+      "t": 208.0,
+      "mem_mib": 1389.57,
+      "mem_pct": 30.15,
+      "cpu_pct": 29.97
+    },
+    {
+      "t": 210.0,
+      "mem_mib": 1388.54,
+      "mem_pct": 30.14,
+      "cpu_pct": 24.63
+    },
+    {
+      "t": 212.0,
+      "mem_mib": 1389.57,
+      "mem_pct": 30.15,
+      "cpu_pct": 21.96
+    },
+    {
+      "t": 214.0,
+      "mem_mib": 1389.57,
+      "mem_pct": 30.15,
+      "cpu_pct": 21.4
+    },
+    {
+      "t": 216.0,
+      "mem_mib": 1389.57,
+      "mem_pct": 30.16,
+      "cpu_pct": 21.69
+    },
+    {
+      "t": 218.0,
+      "mem_mib": 1388.54,
+      "mem_pct": 30.14,
+      "cpu_pct": 22.8
+    },
+    {
+      "t": 220.0,
+      "mem_mib": 1389.57,
+      "mem_pct": 30.16,
+      "cpu_pct": 27.23
+    },
+    {
+      "t": 222.0,
+      "mem_mib": 887.0,
+      "mem_pct": 19.25,
+      "cpu_pct": 12.28
+    }
+  ]
+}
