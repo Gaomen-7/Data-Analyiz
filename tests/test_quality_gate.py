@@ -546,6 +546,67 @@ def test_inject_zero_modification_fails_loudly(warehouse_small, tmp_path):
     assert sum(pq.ParquetFile(f).metadata.num_rows for f in dwd) == 36
 
 
+@pytest.mark.parametrize("fault_type,kwargs", [
+    ("dup_pk", {}), ("null_col", {"column": "customer_id"}), ("amt_mismatch", {"delta": 100}),
+    ("mongo_missing", {}), ("row_drop", {}), ("delay_spike", {}),
+])
+def test_inject_rows_zero_rejected_for_all_fault_types(warehouse_small, tmp_path, fault_type, kwargs):
+    """审计修复①：6 类故障显式 rows=0 均不得回退为默认值，必须走零改动守卫报错。"""
+    sandbox = tmp_path / f"sandbox_zero_{fault_type}"
+    shutil.copytree(warehouse_small, sandbox)
+    with pytest.raises(RuntimeError, match="未修改任何行"):
+        inject_fault.inject_fault(sandbox, fault_type, rows=0, **kwargs)
+    dwd = list((sandbox / "dwd" / "dwd_order_wide").glob("dt=*/*.parquet"))
+    assert sum(pq.ParquetFile(f).metadata.num_rows for f in dwd) == 36
+
+
+def test_inject_guard_refuses_main_subdirectory(warehouse_small, monkeypatch, tmp_path):
+    """审计修复②：指向主数仓内部子目录的副本同样必须拒绝（is_relative_to）。"""
+    sub = warehouse_small / "_tmp_inside_copy"
+    shutil.copytree(warehouse_small / "dwd" / "dwd_order_wide", sub / "dwd" / "dwd_order_wide")
+    monkeypatch.setattr(inject_fault, "default_data_root", lambda: str(warehouse_small))
+    monkeypatch.delenv("T6_ALLOW_MAIN_INJECT", raising=False)
+    with pytest.raises(inject_fault.InjectGuardError):
+        inject_fault.inject_fault(sub, "dup_pk", rows=1)
+    assert inject_fault.main(["--fault-type", "dup_pk", "--data-root", str(sub), "--rows", "1"]) == 3
+    total = sum(pq.ParquetFile(f).metadata.num_rows for f in (sub / "dwd" / "dwd_order_wide").glob("dt=*/*.parquet"))
+    assert total == 36
+
+
+def test_amt_mismatch_counts_only_non_null_rows(warehouse_small, tmp_path):
+    """审计修复③：payment_value 为 NULL 的行跳过修改且不计入 modified_rows / total_delta。"""
+    sandbox = tmp_path / "sandbox_amt_null"
+    shutil.copytree(warehouse_small, sandbox)
+    dwd_root = sandbox / "dwd" / "dwd_order_wide"
+    part_dirs = sorted(dwd_root.glob("dt=*"))
+    first_path = part_dirs[-1] / "part-00000.parquet"
+    second_path = part_dirs[-2] / "part-00000.parquet"
+    tbl = pq.ParquetFile(first_path).read()
+    values_before = tbl.column("payment_value").to_pylist()
+    order_ids = tbl.column("order_id").to_pylist()
+    nulled = [i for i, v in enumerate(values_before) if v is not None][:2]
+    for i in nulled:
+        values_before[i] = None
+    idx = tbl.schema.get_field_index("payment_value")
+    tbl = tbl.set_column(idx, "payment_value", pa.array(values_before, type=tbl.schema.field(idx).type))
+    pq.write_table(tbl, first_path, compression="snappy")
+    second_before = pq.ParquetFile(second_path).read().column("payment_value").to_pylist()
+
+    report = inject_fault.inject_fault(sandbox, "amt_mismatch", rows=3, delta=100)
+    # 最新分区剩 2 个非 NULL 行 → 修改 2 行，余下 1 行顺延到前一分区
+    assert report["rows_modified"] == 3
+    assert report["total_delta"] == 300.0
+    assert [p["rows_modified"] for p in report["partitions_touched"]] == [2, 1]
+    after_first = pq.ParquetFile(first_path).read()
+    values_after = after_first.column("payment_value").to_pylist()
+    assert all(values_after[i] is None for i in nulled)
+    changed_idx = [i for i, (a, b) in enumerate(zip(values_before, values_after)) if a is not None and a != b]
+    assert len(changed_idx) == 2 and all(values_after[i] - values_before[i] == Decimal("100.00") for i in changed_idx)
+    assert set(report["order_ids_sample"]).isdisjoint({order_ids[i] for i in nulled})
+    after_second = pq.ParquetFile(second_path).read().column("payment_value").to_pylist()
+    assert sum(1 for a, b in zip(second_before, after_second) if b - a == Decimal("100.00")) == 1
+
+
 def test_t7_fault_matrix_covers_six_classes_with_block_rules():
     cfg = load_rules(RULES_FILE)
     rules = {r["rule_id"]: r for r in cfg["rules"]}

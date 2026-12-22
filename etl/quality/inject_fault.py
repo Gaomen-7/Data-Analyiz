@@ -89,12 +89,13 @@ def _replace_column(table: pa.Table, column: str, new_values: list) -> pa.Table:
 
 def _check_data_root(data_root: str | Path) -> Path:
     resolved = Path(data_root).resolve()
-    main_roots = {Path(default_data_root()).resolve()}
+    main_root = Path(default_data_root()).resolve()
     if not (resolved / DWD_REL).exists():
         raise FileNotFoundError(f"data_root={resolved} 下不存在 {DWD_REL}，请确认是数仓根目录副本")
-    if resolved in main_roots and os.getenv("T6_ALLOW_MAIN_INJECT") != "1":
+    inside_main = resolved == main_root or resolved.is_relative_to(main_root)
+    if inside_main and os.getenv("T6_ALLOW_MAIN_INJECT") != "1":
         raise InjectGuardError(
-            f"拒绝在真实数仓 {resolved} 上直接注入故障；请先复制到临时目录后用 --data-root 指向副本"
+            f"拒绝在真实数仓 {main_root}（含其子目录 {resolved}）上直接注入故障；请先复制到临时目录后用 --data-root 指向副本"
         )
     return resolved
 
@@ -116,9 +117,11 @@ def _fault_dup_pk(data_root: Path, dt: Optional[str], rows: Optional[int], **_) 
         raise FileNotFoundError(f"dwd_order_wide 不存在目标分区 dt={target_dt}")
     path = entries[target_dt]
     table = _read_partition_table(path)
-    k = min(int(rows or 25), table.num_rows)
-    duplicated = pa.concat_tables([table, table.slice(0, k)])
-    _write_table_atomic(duplicated, path)
+    requested = int(rows) if rows is not None else 25
+    k = min(requested, table.num_rows)
+    duplicated = pa.concat_tables([table, table.slice(0, k)]) if k > 0 else table
+    if k > 0:
+        _write_table_atomic(duplicated, path)
     order_ids = table.column("order_id").slice(0, k).to_pylist()
     return {
         "fault_type": "dup_pk", "target_dt": target_dt, "partition_file": str(path.relative_to(data_root)),
@@ -130,7 +133,7 @@ def _fault_dup_pk(data_root: Path, dt: Optional[str], rows: Optional[int], **_) 
 
 def _fault_null_col(data_root: Path, dt: Optional[str], rows: Optional[int], column: Optional[str], **_) -> dict:
     target_column = column or "customer_id"
-    remaining = int(rows or 600)
+    remaining = int(rows) if rows is not None else 600
     entries = _partition_files(data_root, DWD_REL)
     if dt:
         entries = [e for e in entries if e[0] == dt]
@@ -159,7 +162,7 @@ def _fault_null_col(data_root: Path, dt: Optional[str], rows: Optional[int], col
 
 
 def _fault_amt_mismatch(data_root: Path, dt: Optional[str], rows: Optional[int], delta: Optional[float], **_) -> dict:
-    remaining = int(rows or 50)
+    remaining = int(rows) if rows is not None else 50
     delta_value = Decimal(str(delta if delta is not None else 500.0)).quantize(Decimal("0.01"))
     entries = _partition_files(data_root, DWD_REL)
     if dt:
@@ -171,22 +174,25 @@ def _fault_amt_mismatch(data_root: Path, dt: Optional[str], rows: Optional[int],
         if remaining <= 0:
             break
         table = _read_partition_table(path)
-        k = min(remaining, table.num_rows)
-        if k <= 0:
-            continue
         values = table.column("payment_value").to_pylist()
-        for i in range(k):
-            if values[i] is None:
+        order_ids = table.column("order_id").to_pylist()
+        picked = 0
+        for i, value in enumerate(values):
+            if picked >= remaining:
+                break
+            if value is None:
                 continue
-            values[i] = (Decimal(values[i]) + delta_value).quantize(Decimal("0.01"))
-        order_ids = table.column("order_id").slice(0, k).to_pylist()
-        if len(sample_order_ids) < 5:
-            sample_order_ids.extend(order_ids[: 5 - len(sample_order_ids)])
+            values[i] = (Decimal(value) + delta_value).quantize(Decimal("0.01"))
+            picked += 1
+            if len(sample_order_ids) < 5:
+                sample_order_ids.append(order_ids[i])
+        if picked <= 0:
+            continue
         table = _replace_column(table, "payment_value", values)
         _write_table_atomic(table, path)
-        modified += k
-        remaining -= k
-        touched.append({"dt": part_dt, "rows_modified": k})
+        modified += picked
+        remaining -= picked
+        touched.append({"dt": part_dt, "rows_modified": picked})
     return {
         "fault_type": "amt_mismatch", "delta_per_row": float(delta_value), "rows_modified": modified,
         "total_delta": float(delta_value * modified), "partitions_touched": touched,
@@ -196,7 +202,7 @@ def _fault_amt_mismatch(data_root: Path, dt: Optional[str], rows: Optional[int],
 
 
 def _fault_mongo_missing(data_root: Path, dt: Optional[str], rows: Optional[int], **_) -> dict:
-    remaining = int(rows or 600)
+    remaining = int(rows) if rows is not None else 600
     # 1) 污染 ODS order_reviews：payload_parse_ok=false / payload_json 截断 / MISSING_PAYLOAD_JSON
     ods_entries = _partition_files(data_root, REVIEWS_REL)
     if dt:
