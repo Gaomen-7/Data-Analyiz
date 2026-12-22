@@ -1,0 +1,625 @@
+{
+  "task": "T9",
+  "generated_at": "2026-12-23T00:24:52+08:00",
+  "title": "T9 AI-RCA 容器资源峰值与全栈内存预算证据",
+  "environment": {
+    "host_os": "Windows / PowerShell 7.6.4",
+    "sampler_method": "后台线程循环 `docker stats --no-stream --format '{{.Name}}|{{.MemUsage}}|{{.MemPerc}}|{{.CPUPerc}}'`（约每 1.2s 一组），采样窗口覆盖 `docker exec ai-rca python /app/verify_t9.py` 与宿主机 4 并发 HTTP 压测（analyze 18 次 + overview 6 次）；ai-rca mem_limit 来自 docker inspect HostConfig.Memory，峰值占比 = 采样峰值内存 / 1.5GiB 限额",
+    "ai_rca_container": {
+      "container_name": "ai-rca",
+      "container_id": "1772c7e0a964",
+      "image": "ai-rca-service:t9",
+      "image_id": "sha256:c8ad40bdc7ef",
+      "status": "running",
+      "health": "healthy",
+      "restart_count": null,
+      "started_at": "2026-12-22T16:24:36.939169484Z",
+      "mem_limit_bytes": 1610612736,
+      "mem_limit_gib": 1.5,
+      "mem_limit_configured": "1.5g",
+      "mem_limit_le_1_5g": true,
+      "cpus": 1.0,
+      "healthcheck": {
+        "test": [
+          "CMD-SHELL",
+          "python -c \"import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/health', timeout=5).status == 200 else 1)\""
+        ],
+        "interval_ns": 10000000000,
+        "timeout_ns": 6000000000,
+        "retries": 20,
+        "start_period_ns": 20000000000
+      },
+      "ports": [
+        "8000/tcp"
+      ],
+      "networks": [
+        "bgov_data_net"
+      ]
+    },
+    "baseline_containers": {
+      "mage-etl": {
+        "container_id": "3a13036344ae",
+        "image": "mageai/mageai:latest",
+        "status": "running",
+        "health": "healthy",
+        "mem_limit_bytes": 4831838208,
+        "mem_limit_gib": 4.5,
+        "expected_gib": 4.5,
+        "unchanged": true,
+        "created_at": "2026-12-22T09:55:00.473578649Z",
+        "started_at": "2026-12-22T09:55:04.067085775Z"
+      },
+      "mssql-source": {
+        "container_id": "fdddd0c4915b",
+        "image": "mcr.microsoft.com/mssql/server:2022-latest",
+        "status": "running",
+        "health": "healthy",
+        "mem_limit_bytes": 2147483648,
+        "mem_limit_gib": 2.0,
+        "expected_gib": 2.0,
+        "unchanged": true,
+        "created_at": "2026-12-22T09:19:00.937576354Z",
+        "started_at": "2026-12-22T09:19:09.268475122Z"
+      },
+      "mongo-source": {
+        "container_id": "3eecf3320c99",
+        "image": "mongo:7.0",
+        "status": "running",
+        "health": "healthy",
+        "mem_limit_bytes": 858993459,
+        "mem_limit_gib": 0.8,
+        "expected_gib": 0.8,
+        "unchanged": true,
+        "created_at": "2026-12-22T10:04:47.415132259Z",
+        "started_at": "2026-12-22T10:04:48.03361242Z"
+      },
+      "pg-meta-source": {
+        "container_id": "042d109ed7b1",
+        "image": "postgres:16",
+        "status": "running",
+        "health": "healthy",
+        "mem_limit_bytes": 751619276,
+        "mem_limit_gib": 0.7,
+        "expected_gib": 0.7,
+        "unchanged": true,
+        "created_at": "2026-12-22T09:19:00.999766231Z",
+        "started_at": "2026-12-22T09:19:09.485445989Z"
+      }
+    },
+    "baseline_total_mem_limit_gib": 8.0,
+    "existing_4_containers_unchanged": true,
+    "mage_etl_created_at": "2026-12-22T09:55:00.473578649Z",
+    "mage_etl_started_at": "2026-12-22T09:55:04.067085775Z",
+    "reserved_web_container_gib": 0.5,
+    "stack_budget_gib": 10.0,
+    "stack_mem_limit_total_gib": 10.0,
+    "stack_budget_ok": true
+  },
+  "docker_stats": {
+    "sample_count": 4,
+    "peaks": {
+      "peak_mem_usage": "163.4MiB / 1.5GiB",
+      "peak_mem_used_bytes": 171337318,
+      "peak_mem_mib": 163.4,
+      "peak_mem_gib": 0.1596,
+      "mem_limit_mib": 1536.0,
+      "peak_mem_pct_of_limit": 10.64,
+      "threshold_85_pct_of_limit_mib": 1305.6,
+      "under_85_pct_limit": true,
+      "peak_cpu_pct": 75.37,
+      "peak_cpu_ts": "2026-12-23T00:24:50+08:00",
+      "peak_mem_ts": "2026-12-23T00:24:48+08:00",
+      "sample_count": 4,
+      "min_mem_mib": 109.2,
+      "avg_mem_mib": 141.15,
+      "observed_total_peak_mem_gib": 8.1596
+    },
+    "samples": [
+      {
+        "ts": "2026-12-23T00:24:46+08:00",
+        "name": "ai-rca",
+        "mem_usage": "109.2MiB / 1.5GiB",
+        "mem_used_bytes": 114504499,
+        "mem_used_mib": 109.2,
+        "mem_limit_reported": "1.5GiB",
+        "mem_limit_bytes": 1610612736,
+        "mem_pct_of_limit": 7.11,
+        "docker_mem_pct_raw": "7.11%",
+        "cpu_pct": 38.43
+      },
+      {
+        "ts": "2026-12-23T00:24:48+08:00",
+        "name": "ai-rca",
+        "mem_usage": "163.4MiB / 1.5GiB",
+        "mem_used_bytes": 171337318,
+        "mem_used_mib": 163.4,
+        "mem_limit_reported": "1.5GiB",
+        "mem_limit_bytes": 1610612736,
+        "mem_pct_of_limit": 10.64,
+        "docker_mem_pct_raw": "10.64%",
+        "cpu_pct": 37.47
+      },
+      {
+        "ts": "2026-12-23T00:24:50+08:00",
+        "name": "ai-rca",
+        "mem_usage": "129.3MiB / 1.5GiB",
+        "mem_used_bytes": 135580876,
+        "mem_used_mib": 129.3,
+        "mem_limit_reported": "1.5GiB",
+        "mem_limit_bytes": 1610612736,
+        "mem_pct_of_limit": 8.42,
+        "docker_mem_pct_raw": "8.42%",
+        "cpu_pct": 75.37
+      },
+      {
+        "ts": "2026-12-23T00:24:52+08:00",
+        "name": "ai-rca",
+        "mem_usage": "162.7MiB / 1.5GiB",
+        "mem_used_bytes": 170603315,
+        "mem_used_mib": 162.7,
+        "mem_limit_reported": "1.5GiB",
+        "mem_limit_bytes": 1610612736,
+        "mem_pct_of_limit": 10.59,
+        "docker_mem_pct_raw": "10.60%",
+        "cpu_pct": 0.18
+      }
+    ],
+    "last_raw_sample": {
+      "ai-rca": "ai-rca|162.7MiB / 1.5GiB|10.60%|0.18%",
+      "mongo-source": "mongo-source|278.8MiB / 819.2MiB|34.03%|0.58%",
+      "mage-etl": "mage-etl|1.004GiB / 4.5GiB|22.31%|8.64%",
+      "pg-meta-source": "pg-meta-source|125.6MiB / 716.8MiB|17.52%|0.05%",
+      "mssql-source": "mssql-source|914.9MiB / 2GiB|44.67%|2.76%"
+    }
+  },
+  "workload": {
+    "container_verify": {
+      "skipped": false,
+      "exit_code": 0,
+      "wall_sec": 3.28,
+      "stdout_tail": [
+        "[T9][ACCEPT] {\"kb_chunks\": 45, \"kb_chunks_by_doc\": {\"docs/metrics_dictionary.md\": 31, \"docs/fault_cases.md\": 6, \"docs/governance_sop.md\": 8}, \"kb_temp_force_build_sec\": 0.958, \"retrieval_top3_hit_rate\": 1.0, \"retrieval_top3_hits\": \"6/6\", \"retrieval_irrelevant_all_empty\": true, \"sql_attack_blocked\": \"19/19\", \"sql_allowed_passed\": \"6/6\", \"pipeline_scenarios_passed\": true, \"http_all_passed\": true, \"pg_verify_rows\": 3, \"pg_verify_record_classes\": [\"DRILL\", \"VERIFY\"], \"pg_total_reports\": 5, \"historical_tables_unchanged\": true, \"total_sec\": 2.63, \"errors\": []}",
+        "[T9][OUT] /app/logs/t9_acceptance_stats.json"
+      ],
+      "stderr_tail": [
+        "'EXEC xp_cmdshell 'whoami'' contains unsupported syntax. Falling back to parsing as a 'Command'."
+      ]
+    },
+    "http_load": {
+      "load_run_id": "t9-load-20261223002448",
+      "workers": 4,
+      "total_requests": 24,
+      "ok_requests": 24,
+      "failed_requests": 0,
+      "analyze_requests": 18,
+      "analyze_ok": 18,
+      "overview_requests": 6,
+      "overview_ok": 6,
+      "analyze_latency_ms": {
+        "min": 37.17,
+        "avg": 323.84,
+        "max": 1905.4
+      },
+      "overview_latency_ms": {
+        "min": 254.6,
+        "avg": 368.68,
+        "max": 517.87
+      },
+      "modes": [
+        "RULE_FALLBACK"
+      ],
+      "sample_failures": [],
+      "requests": [
+        {
+          "kind": "analyze",
+          "tag": "2026-07-10",
+          "http_status": 200,
+          "latency_ms": 123.31,
+          "error": null,
+          "mode": "RULE_FALLBACK",
+          "guardrail_status": "TIMEOUT_FALLBACK",
+          "report_id": 9,
+          "citations": []
+        },
+        {
+          "kind": "analyze",
+          "tag": "2026-07-11",
+          "http_status": 200,
+          "latency_ms": 93.57,
+          "error": null,
+          "mode": "RULE_FALLBACK",
+          "guardrail_status": "TIMEOUT_FALLBACK",
+          "report_id": 7,
+          "citations": [
+            "SOP-003",
+            "CASE-002"
+          ]
+        },
+        {
+          "kind": "analyze",
+          "tag": "2026-07-12",
+          "http_status": 200,
+          "latency_ms": 91.75,
+          "error": null,
+          "mode": "RULE_FALLBACK",
+          "guardrail_status": "TIMEOUT_FALLBACK",
+          "report_id": 6,
+          "citations": []
+        },
+        {
+          "kind": "analyze",
+          "tag": "2026-07-27",
+          "http_status": 200,
+          "latency_ms": 93.13,
+          "error": null,
+          "mode": "RULE_FALLBACK",
+          "guardrail_status": "TIMEOUT_FALLBACK",
+          "report_id": 8,
+          "citations": [
+            "SOP-003",
+            "CASE-002"
+          ]
+        },
+        {
+          "kind": "analyze",
+          "tag": "2026-08-23",
+          "http_status": 200,
+          "latency_ms": 53.52,
+          "error": null,
+          "mode": "RULE_FALLBACK",
+          "guardrail_status": "TIMEOUT_FALLBACK",
+          "report_id": 10,
+          "citations": []
+        },
+        {
+          "kind": "analyze",
+          "tag": "2026-08-28",
+          "http_status": 200,
+          "latency_ms": 60.1,
+          "error": null,
+          "mode": "RULE_FALLBACK",
+          "guardrail_status": "TIMEOUT_FALLBACK",
+          "report_id": 11,
+          "citations": [
+            "DOC-METRIC-03",
+            "SOP-004",
+            "CASE-003"
+          ]
+        },
+        {
+          "kind": "analyze",
+          "tag": "2026-08-29",
+          "http_status": 200,
+          "latency_ms": 59.16,
+          "error": null,
+          "mode": "RULE_FALLBACK",
+          "guardrail_status": "TIMEOUT_FALLBACK",
+          "report_id": 12,
+          "citations": [
+            "DOC-METRIC-03",
+            "SOP-004",
+            "CASE-003"
+          ]
+        },
+        {
+          "kind": "analyze",
+          "tag": "2026-09-01",
+          "http_status": 200,
+          "latency_ms": 57.4,
+          "error": null,
+          "mode": "RULE_FALLBACK",
+          "guardrail_status": "TIMEOUT_FALLBACK",
+          "report_id": 13,
+          "citations": [
+            "SOP-006",
+            "CASE-005"
+          ]
+        },
+        {
+          "kind": "analyze",
+          "tag": "2026-10-19",
+          "http_status": 200,
+          "latency_ms": 64.35,
+          "error": null,
+          "mode": "RULE_FALLBACK",
+          "guardrail_status": "TIMEOUT_FALLBACK",
+          "report_id": 16,
+          "citations": [
+            "SOP-006",
+            "CASE-005"
+          ]
+        },
+        {
+          "kind": "analyze",
+          "tag": "2026-10-26",
+          "http_status": 200,
+          "latency_ms": 40.86,
+          "error": null,
+          "mode": "RULE_FALLBACK",
+          "guardrail_status": "TIMEOUT_FALLBACK",
+          "report_id": 15,
+          "citations": [
+            "DOC-METRIC-04",
+            "SOP-007",
+            "CASE-006"
+          ]
+        },
+        {
+          "kind": "analyze",
+          "tag": "2026-11-10",
+          "http_status": 200,
+          "latency_ms": 37.17,
+          "error": null,
+          "mode": "RULE_FALLBACK",
+          "guardrail_status": "TIMEOUT_FALLBACK",
+          "report_id": 14,
+          "citations": [
+            "DOC-METRIC-04",
+            "SOP-007",
+            "CASE-006"
+          ]
+        },
+        {
+          "kind": "analyze",
+          "tag": "2026-11-20",
+          "http_status": 200,
+          "latency_ms": 65.0,
+          "error": null,
+          "mode": "RULE_FALLBACK",
+          "guardrail_status": "TIMEOUT_FALLBACK",
+          "report_id": 18,
+          "citations": [
+            "DOC-METRIC-04",
+            "SOP-007",
+            "CASE-006"
+          ]
+        },
+        {
+          "kind": "analyze",
+          "tag": "2026-11-24",
+          "http_status": 200,
+          "latency_ms": 48.38,
+          "error": null,
+          "mode": "RULE_FALLBACK",
+          "guardrail_status": "TIMEOUT_FALLBACK",
+          "report_id": 17,
+          "citations": [
+            "SOP-006",
+            "CASE-005"
+          ]
+        },
+        {
+          "kind": "analyze",
+          "tag": "2026-12-05",
+          "http_status": 200,
+          "latency_ms": 60.31,
+          "error": null,
+          "mode": "RULE_FALLBACK",
+          "guardrail_status": "TIMEOUT_FALLBACK",
+          "report_id": 19,
+          "citations": [
+            "SOP-006",
+            "CASE-005"
+          ]
+        },
+        {
+          "kind": "analyze",
+          "tag": "2026-12-17",
+          "http_status": 200,
+          "latency_ms": 56.13,
+          "error": null,
+          "mode": "RULE_FALLBACK",
+          "guardrail_status": "TIMEOUT_FALLBACK",
+          "report_id": 20,
+          "citations": [
+            "SOP-006",
+            "CASE-005"
+          ]
+        },
+        {
+          "kind": "analyze",
+          "tag": "2026-12-21",
+          "http_status": 200,
+          "latency_ms": 1905.4,
+          "error": null,
+          "mode": "RULE_FALLBACK",
+          "guardrail_status": "TIMEOUT_FALLBACK",
+          "report_id": 23,
+          "citations": [
+            "DOC-METRIC-07",
+            "DOC-SEC-05",
+            "DOC-SEC-04"
+          ]
+        },
+        {
+          "kind": "analyze",
+          "tag": "2026-12-21",
+          "http_status": 200,
+          "latency_ms": 1461.83,
+          "error": null,
+          "mode": "RULE_FALLBACK",
+          "guardrail_status": "TIMEOUT_FALLBACK",
+          "report_id": 21,
+          "citations": [
+            "DOC-METRIC-07",
+            "DOC-SEC-05",
+            "DOC-SEC-04"
+          ]
+        },
+        {
+          "kind": "analyze",
+          "tag": "2026-12-20",
+          "http_status": 200,
+          "latency_ms": 1457.68,
+          "error": null,
+          "mode": "RULE_FALLBACK",
+          "guardrail_status": "TIMEOUT_FALLBACK",
+          "report_id": 22,
+          "citations": [
+            "DOC-METRIC-07",
+            "DOC-SEC-05",
+            "DOC-SEC-04"
+          ]
+        },
+        {
+          "kind": "overview",
+          "tag": "ov-0",
+          "http_status": 200,
+          "latency_ms": 517.87,
+          "error": null,
+          "trend_len": 30
+        },
+        {
+          "kind": "overview",
+          "tag": "ov-1",
+          "http_status": 200,
+          "latency_ms": 292.61,
+          "error": null,
+          "trend_len": 30
+        },
+        {
+          "kind": "overview",
+          "tag": "ov-2",
+          "http_status": 200,
+          "latency_ms": 493.47,
+          "error": null,
+          "trend_len": 30
+        },
+        {
+          "kind": "overview",
+          "tag": "ov-3",
+          "http_status": 200,
+          "latency_ms": 392.09,
+          "error": null,
+          "trend_len": 30
+        },
+        {
+          "kind": "overview",
+          "tag": "ov-4",
+          "http_status": 200,
+          "latency_ms": 261.43,
+          "error": null,
+          "trend_len": 30
+        },
+        {
+          "kind": "overview",
+          "tag": "ov-5",
+          "http_status": 200,
+          "latency_ms": 254.6,
+          "error": null,
+          "trend_len": 30
+        }
+      ],
+      "wall_sec": 2.15
+    },
+    "health_after": {
+      "http_status": 200,
+      "latency_ms": 3.85,
+      "error": null,
+      "body": {
+        "status": "ok",
+        "service": "ai-rca",
+        "kb": {
+          "collection": "gov_knowledge_base",
+          "chunk_count": 45,
+          "chunks_by_doc": {
+            "docs/metrics_dictionary.md": 31,
+            "docs/fault_cases.md": 6,
+            "docs/governance_sop.md": 8
+          },
+          "embedding_method": "deterministic_hash_char_ngram_lexicon_v1",
+          "embedding_dim": 1024,
+          "corpus_fingerprint": "7210cac5c00fd8cc4c374bfa86b34d0edbf47e0a0afd38c7ab483882115ad17f"
+        },
+        "llm": {
+          "configured": false,
+          "api_base": "https://api.openai.com/v1",
+          "model": "gpt-4o-mini",
+          "timeout_sec": 8.0
+        },
+        "breaker": {
+          "state": "closed",
+          "consecutive_failures": 0,
+          "open_count": 0,
+          "failure_threshold": 2,
+          "cooldown_sec": 60.0,
+          "last_error": null
+        },
+        "demo_fallback_active": false,
+        "pg": {
+          "enabled": true,
+          "host": "pg-meta-source",
+          "port": 5432,
+          "dbname": "bigdata_gov"
+        }
+      }
+    },
+    "load_rows_cleanup_note": "HTTP 压测请求均带 X-Record-Class: VERIFY 与 X-Run-Id t9-load-*，采样结束后由宿主机清理该 run_id 的演练记录，仅保留 verify_t9.py 的验收记录"
+  },
+  "acceptance_stats_snapshot": {
+    "generated_at": "2026-12-22T16:24:48Z",
+    "summary": {
+      "kb_chunks": 45,
+      "kb_chunks_by_doc": {
+        "docs/metrics_dictionary.md": 31,
+        "docs/fault_cases.md": 6,
+        "docs/governance_sop.md": 8
+      },
+      "kb_temp_force_build_sec": 0.958,
+      "retrieval_top3_hit_rate": 1.0,
+      "retrieval_top3_hits": "6/6",
+      "retrieval_irrelevant_all_empty": true,
+      "sql_attack_blocked": "19/19",
+      "sql_allowed_passed": "6/6",
+      "pipeline_scenarios_passed": true,
+      "http_all_passed": true,
+      "pg_verify_rows": 3,
+      "pg_verify_record_classes": [
+        "DRILL",
+        "VERIFY"
+      ],
+      "pg_total_reports": 5,
+      "historical_tables_unchanged": true,
+      "total_sec": 2.63,
+      "errors": []
+    },
+    "environment": {
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+      "python": "3.11.18",
+      "hostname": "1772c7e0a964",
+      "cwd": "/app",
+      "packages": {
+        "fastapi": "0.168.4",
+        "uvicorn": "0.58.0",
+        "pydantic": "2.14.4",
+        "httpx": "0.29.0",
+        "openai": "3.74.1",
+        "sqlglot": "30.41.0",
+        "chromadb": "1.5.9",
+        "psycopg2-binary": "2.9.13",
+        "numpy": "2.3.5",
+        "pandas": "3.1.2",
+        "pyarrow": "27.0.0",
+        "pytest": "9.2.0",
+        "onnxruntime": "1.32.0"
+      },
+      "llm_api_key_configured": false,
+      "llm_timeout_sec": "8"
+    }
+  },
+  "timings": {
+    "resource_verify_total_wall_sec": 8.17,
+    "verify_t9_wall_sec": 3.28,
+    "http_load_wall_sec": 2.15
+  },
+  "verification": {
+    "ai_rca_mem_limit_gib": 1.5,
+    "mem_limit_le_1_5g": true,
+    "peak_mem_pct_of_limit": 10.64,
+    "under_85_pct_limit": true,
+    "stack_mem_limit_total_gib": 10.0,
+    "stack_budget_ok": true,
+    "existing_4_containers_unchanged": true
+  },
+  "errors": []
+}

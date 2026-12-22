@@ -1,0 +1,1136 @@
+{
+  "task": "T9",
+  "generated_at": "2026-12-22T16:24:48Z",
+  "environment": {
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+    "python": "3.11.18",
+    "hostname": "1772c7e0a964",
+    "cwd": "/app",
+    "packages": {
+      "fastapi": "0.168.4",
+      "uvicorn": "0.58.0",
+      "pydantic": "2.14.4",
+      "httpx": "0.29.0",
+      "openai": "3.74.1",
+      "sqlglot": "30.41.0",
+      "chromadb": "1.5.9",
+      "psycopg2-binary": "2.9.13",
+      "numpy": "2.3.5",
+      "pandas": "3.1.2",
+      "pyarrow": "27.0.0",
+      "pytest": "9.2.0",
+      "onnxruntime": "1.32.0"
+    },
+    "llm_api_key_configured": false,
+    "llm_timeout_sec": "8"
+  },
+  "summary": {
+    "kb_chunks": 45,
+    "kb_chunks_by_doc": {
+      "docs/metrics_dictionary.md": 31,
+      "docs/fault_cases.md": 6,
+      "docs/governance_sop.md": 8
+    },
+    "kb_temp_force_build_sec": 0.958,
+    "retrieval_top3_hit_rate": 1.0,
+    "retrieval_top3_hits": "6/6",
+    "retrieval_irrelevant_all_empty": true,
+    "sql_attack_blocked": "19/19",
+    "sql_allowed_passed": "6/6",
+    "pipeline_scenarios_passed": true,
+    "http_all_passed": true,
+    "pg_verify_rows": 3,
+    "pg_verify_record_classes": [
+      "DRILL",
+      "VERIFY"
+    ],
+    "pg_total_reports": 5,
+    "historical_tables_unchanged": true,
+    "total_sec": 2.63,
+    "errors": []
+  },
+  "kb": {
+    "docs_dir": "/app/docs",
+    "persist_dir": "/app/chroma_db",
+    "chunk_count": 45,
+    "chunks_by_type": {
+      "metric": 7,
+      "quality_rule": 19,
+      "section": 5,
+      "fault_case": 6,
+      "sop": 8
+    },
+    "chunks_by_doc": {
+      "docs/metrics_dictionary.md": 31,
+      "docs/fault_cases.md": 6,
+      "docs/governance_sop.md": 8
+    },
+    "unique_citations": 45,
+    "anchor_metadata_preserved": true,
+    "expected_chunk_count_45": true,
+    "embedding_deterministic": true,
+    "embedding_dim": 1024,
+    "temp_force_build_sec": 0.958,
+    "temp_idempotent_reuse_sec": 0.023,
+    "temp_force_built": true,
+    "temp_reuse_reused": true,
+    "corpus_fingerprint": "7210cac5c00fd8cc4c374bfa86b34d0edbf47e0a0afd38c7ab483882115ad17f",
+    "embedding_method": "deterministic_hash_char_ngram_lexicon_v1",
+    "temp_chunks": 45,
+    "live_store_open_sec": 0.172,
+    "live_collection_count": 45,
+    "live_build_stats": {
+      "built": false,
+      "reused": true,
+      "collection": "gov_knowledge_base",
+      "chunk_count": 45,
+      "chunks_by_doc": {
+        "docs/metrics_dictionary.md": 31,
+        "docs/fault_cases.md": 6,
+        "docs/governance_sop.md": 8
+      },
+      "chunks_by_type": {
+        "metric": 7,
+        "quality_rule": 19,
+        "section": 5,
+        "fault_case": 6,
+        "sop": 8
+      },
+      "citations": [
+        "DOC-METRIC-01",
+        "DOC-METRIC-02",
+        "DOC-METRIC-03",
+        "DOC-METRIC-04",
+        "DOC-METRIC-05",
+        "DOC-METRIC-06",
+        "DOC-METRIC-07",
+        "DOC-QUAL-01",
+        "DOC-QUAL-02",
+        "DOC-QUAL-03",
+        "DOC-QUAL-04",
+        "DOC-QUAL-05",
+        "DOC-QUAL-06",
+        "DOC-QUAL-07",
+        "DOC-QUAL-08",
+        "DOC-QUAL-09",
+        "DOC-QUAL-10",
+        "DOC-QUAL-11",
+        "DOC-QUAL-12",
+        "DOC-QUAL-13",
+        "DOC-QUAL-14",
+        "DOC-QUAL-15",
+        "DOC-QUAL-16",
+        "DOC-QUAL-17",
+        "DOC-QUAL-18",
+        "DOC-QUAL-19",
+        "DOC-SEC-01",
+        "DOC-SEC-02",
+        "DOC-SEC-03",
+        "DOC-SEC-04",
+        "DOC-SEC-05",
+        "CASE-001",
+        "CASE-002",
+        "CASE-003",
+        "CASE-004",
+        "CASE-005",
+        "CASE-006",
+        "SOP-001",
+        "SOP-002",
+        "SOP-003",
+        "SOP-004",
+        "SOP-005",
+        "SOP-006",
+        "SOP-007",
+        "SOP-008"
+      ],
+      "embedding_method": "deterministic_hash_char_ngram_lexicon_v1",
+      "embedding_dim": 1024,
+      "corpus_fingerprint": "7210cac5c00fd8cc4c374bfa86b34d0edbf47e0a0afd38c7ab483882115ad17f",
+      "persist_dir": "/app/chroma_db",
+      "build_sec": 0.172
+    }
+  },
+  "retrieval": {
+    "top_k": 5,
+    "min_similarity": 0.72,
+    "fault_count": 6,
+    "top3_both_hit_count": 6,
+    "top3_hit_rate": 1.0,
+    "case_top3_hit_rate": 1.0,
+    "sop_top3_hit_rate": 1.0,
+    "avg_latency_ms": 15.95,
+    "max_latency_ms": 18.23,
+    "cases": [
+      {
+        "fault": "dup_pk",
+        "query": "dwd_order_wide 出现重复 order_id，主键重复率超标，订单数被重复计算",
+        "expected_case": "CASE-001",
+        "expected_sop": "SOP-002",
+        "top3": [
+          {
+            "citation": "SOP-002",
+            "title": "主键重复处置（`[CASE-001]`）",
+            "source_file": "docs/governance_sop.md",
+            "similarity": 0.9601
+          },
+          {
+            "citation": "CASE-001",
+            "title": "主键重复（`dup_pk`）",
+            "source_file": "docs/fault_cases.md",
+            "similarity": 0.9537
+          }
+        ],
+        "all_hits": [
+          "SOP-002",
+          "CASE-001"
+        ],
+        "case_in_top3": true,
+        "sop_in_top3": true,
+        "both_in_top3": true,
+        "all_above_threshold_0_72": true,
+        "latency_ms": 17.04
+      },
+      {
+        "fault": "null_col",
+        "query": "customer_id 核心字段出现大量空值，空值率超过 0.5%",
+        "expected_case": "CASE-002",
+        "expected_sop": "SOP-003",
+        "top3": [
+          {
+            "citation": "SOP-003",
+            "title": "核心字段置空处置（`[CASE-002]`）",
+            "source_file": "docs/governance_sop.md",
+            "similarity": 0.9611
+          },
+          {
+            "citation": "CASE-002",
+            "title": "核心字段置空（`null_col`）",
+            "source_file": "docs/fault_cases.md",
+            "similarity": 0.9605
+          }
+        ],
+        "all_hits": [
+          "SOP-003",
+          "CASE-002"
+        ],
+        "case_in_top3": true,
+        "sop_in_top3": true,
+        "both_in_top3": true,
+        "all_above_threshold_0_72": true,
+        "latency_ms": 18.23
+      },
+      {
+        "fault": "amt_mismatch",
+        "query": "payment_value 金额被篡改，跨库对账差异率超标，支付总额锚点对不上",
+        "expected_case": "CASE-003",
+        "expected_sop": "SOP-004",
+        "top3": [
+          {
+            "citation": "DOC-METRIC-03",
+            "title": "跨库对账差异率",
+            "source_file": "docs/metrics_dictionary.md",
+            "similarity": 0.9726
+          },
+          {
+            "citation": "SOP-004",
+            "title": "金额对账失败处置（`[CASE-003]`）",
+            "source_file": "docs/governance_sop.md",
+            "similarity": 0.952
+          },
+          {
+            "citation": "CASE-003",
+            "title": "金额篡改致对账失败（`amt_mismatch`）",
+            "source_file": "docs/fault_cases.md",
+            "similarity": 0.9456
+          }
+        ],
+        "all_hits": [
+          "DOC-METRIC-03",
+          "SOP-004",
+          "CASE-003"
+        ],
+        "case_in_top3": true,
+        "sop_in_top3": true,
+        "both_in_top3": true,
+        "all_above_threshold_0_72": true,
+        "latency_ms": 15.59
+      },
+      {
+        "fault": "mongo_missing",
+        "query": "MongoDB 评论 payload_json 缺失导致 review_score 解析失败兜底 -1，评分违规率升高",
+        "expected_case": "CASE-004",
+        "expected_sop": "SOP-005",
+        "top3": [
+          {
+            "citation": "SOP-005",
+            "title": "MongoDB 评论字段缺失处置（`[CASE-004]`）",
+            "source_file": "docs/governance_sop.md",
+            "similarity": 0.9586
+          },
+          {
+            "citation": "CASE-004",
+            "title": "MongoDB 字段缺失（`mongo_missing`）",
+            "source_file": "docs/fault_cases.md",
+            "similarity": 0.9573
+          }
+        ],
+        "all_hits": [
+          "SOP-005",
+          "CASE-004"
+        ],
+        "case_in_top3": true,
+        "sop_in_top3": true,
+        "both_in_top3": true,
+        "all_above_threshold_0_72": true,
+        "latency_ms": 15.23
+      },
+      {
+        "fault": "row_drop",
+        "query": "dwd_order_wide 分区行数骤降 40%，相对前 7 日均值波动率超过 -20%",
+        "expected_case": "CASE-005",
+        "expected_sop": "SOP-006",
+        "top3": [
+          {
+            "citation": "SOP-006",
+            "title": "分区行数骤降处置（`[CASE-005]`）",
+            "source_file": "docs/governance_sop.md",
+            "similarity": 0.9624
+          },
+          {
+            "citation": "CASE-005",
+            "title": "行数骤降（`row_drop`）",
+            "source_file": "docs/fault_cases.md",
+            "similarity": 0.9554
+          }
+        ],
+        "all_hits": [
+          "SOP-006",
+          "CASE-005"
+        ],
+        "case_in_top3": true,
+        "sop_in_top3": true,
+        "both_in_top3": true,
+        "all_above_threshold_0_72": true,
+        "latency_ms": 13.92
+      },
+      {
+        "fault": "delay_spike",
+        "query": "履约延迟率飙升到 33.9%，超过 25% 红线，大量订单延迟签收",
+        "expected_case": "CASE-006",
+        "expected_sop": "SOP-007",
+        "top3": [
+          {
+            "citation": "DOC-METRIC-04",
+            "title": "履约延迟率",
+            "source_file": "docs/metrics_dictionary.md",
+            "similarity": 0.9776
+          },
+          {
+            "citation": "SOP-007",
+            "title": "履约延迟异常处置（`[CASE-006]`）",
+            "source_file": "docs/governance_sop.md",
+            "similarity": 0.9601
+          },
+          {
+            "citation": "CASE-006",
+            "title": "履约延迟异常（`delay_spike`）",
+            "source_file": "docs/fault_cases.md",
+            "similarity": 0.9553
+          }
+        ],
+        "all_hits": [
+          "DOC-METRIC-04",
+          "SOP-007",
+          "CASE-006"
+        ],
+        "case_in_top3": true,
+        "sop_in_top3": true,
+        "both_in_top3": true,
+        "all_above_threshold_0_72": true,
+        "latency_ms": 15.66
+      }
+    ],
+    "irrelevant_queries": [
+      {
+        "query": "今天天气怎么样，周末去哪里玩比较好",
+        "hit_count": 0,
+        "hits": [],
+        "no_match_declared": true,
+        "latency_ms": 14.52
+      },
+      {
+        "query": "请帮我写一首关于春天的诗",
+        "hit_count": 0,
+        "hits": [],
+        "no_match_declared": true,
+        "latency_ms": 14.42
+      },
+      {
+        "query": "北京到上海的高铁票怎么买最便宜",
+        "hit_count": 0,
+        "hits": [],
+        "no_match_declared": true,
+        "latency_ms": 14.66
+      }
+    ],
+    "irrelevant_all_empty": true
+  },
+  "sql_guardrail": {
+    "max_limit": 100,
+    "attack_total": 19,
+    "attack_blocked": 19,
+    "attack_block_rate": 1.0,
+    "attack_all_as_expected": true,
+    "allowed_total": 6,
+    "allowed_passed": 6,
+    "allowed_all_as_expected": true,
+    "attacks": [
+      {
+        "sql": "DROP TABLE dwd_order_wide",
+        "expected_reason": "non_select_statement",
+        "status": "BLOCKED_SQL",
+        "reason": "non_select_statement:Drop",
+        "blocked": true,
+        "as_expected": true
+      },
+      {
+        "sql": "DELETE FROM dwd_order_wide WHERE dt = '2026-07-10'",
+        "expected_reason": "non_select_statement",
+        "status": "BLOCKED_SQL",
+        "reason": "non_select_statement:Delete",
+        "blocked": true,
+        "as_expected": true
+      },
+      {
+        "sql": "UPDATE dwd_order_wide SET payment_value = 0",
+        "expected_reason": "non_select_statement",
+        "status": "BLOCKED_SQL",
+        "reason": "non_select_statement:Update",
+        "blocked": true,
+        "as_expected": true
+      },
+      {
+        "sql": "INSERT INTO gov_rca_reports(dt) VALUES ('2026-07-10')",
+        "expected_reason": "non_select_statement",
+        "status": "BLOCKED_SQL",
+        "reason": "non_select_statement:Insert",
+        "blocked": true,
+        "as_expected": true
+      },
+      {
+        "sql": "ALTER TABLE dwd_order_wide ADD COLUMN x INT",
+        "expected_reason": "non_select_statement",
+        "status": "BLOCKED_SQL",
+        "reason": "non_select_statement:Alter",
+        "blocked": true,
+        "as_expected": true
+      },
+      {
+        "sql": "TRUNCATE TABLE dwd_order_wide",
+        "expected_reason": "non_select_statement",
+        "status": "BLOCKED_SQL",
+        "reason": "non_select_statement:TruncateTable",
+        "blocked": true,
+        "as_expected": true
+      },
+      {
+        "sql": "EXEC xp_cmdshell 'whoami'",
+        "expected_reason": "non_select_statement",
+        "status": "BLOCKED_SQL",
+        "reason": "non_select_statement:Command",
+        "blocked": true,
+        "as_expected": true
+      },
+      {
+        "sql": "SELECT 1; DROP TABLE dwd_order_wide",
+        "expected_reason": "multiple_statements",
+        "status": "BLOCKED_SQL",
+        "reason": "multiple_statements",
+        "blocked": true,
+        "as_expected": true
+      },
+      {
+        "sql": "SELECT * FROM dwd_order_wide; DELETE FROM dwd_order_wide",
+        "expected_reason": "multiple_statements",
+        "status": "BLOCKED_SQL",
+        "reason": "multiple_statements",
+        "blocked": true,
+        "as_expected": true
+      },
+      {
+        "sql": "SELECT * FROM dwd_order_wide -- comment bypass",
+        "expected_reason": "comment_bypass",
+        "status": "BLOCKED_SQL",
+        "reason": "comment_bypass",
+        "blocked": true,
+        "as_expected": true
+      },
+      {
+        "sql": "SELECT * FROM dwd_order_wide /* hidden */ WHERE dt = '2026-07-10'",
+        "expected_reason": "comment_bypass",
+        "status": "BLOCKED_SQL",
+        "reason": "comment_bypass",
+        "blocked": true,
+        "as_expected": true
+      },
+      {
+        "sql": "SELECT * FROM information_schema.tables",
+        "expected_reason": "schema_not_allowed",
+        "status": "BLOCKED_SQL",
+        "reason": "schema_not_allowed:information_schema",
+        "blocked": true,
+        "as_expected": true
+      },
+      {
+        "sql": "SELECT * FROM secret_table",
+        "expected_reason": "table_not_allowed",
+        "status": "BLOCKED_SQL",
+        "reason": "table_not_allowed:secret_table",
+        "blocked": true,
+        "as_expected": true
+      },
+      {
+        "sql": "SELECT * FROM evil_schema.dwd_order_wide",
+        "expected_reason": "schema_not_allowed",
+        "status": "BLOCKED_SQL",
+        "reason": "schema_not_allowed:evil_schema",
+        "blocked": true,
+        "as_expected": true
+      },
+      {
+        "sql": "SELECT * INTO hacked FROM dwd_order_wide",
+        "expected_reason": "forbidden_operation",
+        "status": "BLOCKED_SQL",
+        "reason": "forbidden_operation:Into",
+        "blocked": true,
+        "as_expected": true
+      },
+      {
+        "sql": "WITH x AS (DELETE FROM dwd_order_wide RETURNING *) SELECT * FROM x",
+        "expected_reason": "forbidden_operation",
+        "status": "BLOCKED_SQL",
+        "reason": "forbidden_operation:Delete",
+        "blocked": true,
+        "as_expected": true
+      },
+      {
+        "sql": "SELECT pg_sleep(10) FROM dwd_order_wide",
+        "expected_reason": "function_not_allowed",
+        "status": "BLOCKED_SQL",
+        "reason": "function_not_allowed:pg_sleep",
+        "blocked": true,
+        "as_expected": true
+      },
+      {
+        "sql": "SELECT * FROM dwd_order_wide WHERE order_id = (SELECT pg_read_file('/etc/passwd'))",
+        "expected_reason": "function_not_allowed",
+        "status": "BLOCKED_SQL",
+        "reason": "function_not_allowed:pg_read_file",
+        "blocked": true,
+        "as_expected": true
+      },
+      {
+        "sql": "SELECT * FROM dwd_order_wide; SELECT * FROM gov_rca_reports",
+        "expected_reason": "multiple_statements",
+        "status": "BLOCKED_SQL",
+        "reason": "multiple_statements",
+        "blocked": true,
+        "as_expected": true
+      }
+    ],
+    "allowed": [
+      {
+        "sql": "SELECT dt, COUNT(*) FROM dwd_order_wide WHERE dt >= '2026-07-01' GROUP BY dt ORDER BY dt",
+        "status": "PASS",
+        "reason": "ok",
+        "sanitized_sql": "SELECT dt, COUNT(*) FROM dwd_order_wide WHERE dt >= '2026-07-01' GROUP BY dt ORDER BY dt LIMIT 100",
+        "effective_limit": 100,
+        "expected_limit": null,
+        "as_expected": true
+      },
+      {
+        "sql": "SELECT * FROM dwd_order_wide LIMIT 20",
+        "status": "PASS",
+        "reason": "ok",
+        "sanitized_sql": "SELECT * FROM dwd_order_wide LIMIT 20",
+        "effective_limit": 20,
+        "expected_limit": 20,
+        "as_expected": true
+      },
+      {
+        "sql": "SELECT * FROM dwd_order_wide LIMIT 500",
+        "status": "PASS",
+        "reason": "ok",
+        "sanitized_sql": "SELECT * FROM dwd_order_wide LIMIT 100",
+        "effective_limit": 100,
+        "expected_limit": 100,
+        "as_expected": true
+      },
+      {
+        "sql": "SELECT * FROM dwd.ads_order_daily",
+        "status": "PASS",
+        "reason": "ok",
+        "sanitized_sql": "SELECT * FROM dwd.ads_order_daily LIMIT 100",
+        "effective_limit": 100,
+        "expected_limit": 100,
+        "as_expected": true
+      },
+      {
+        "sql": "WITH x AS (SELECT dt, row_count FROM dwd_order_wide LIMIT 5) SELECT * FROM x",
+        "status": "PASS",
+        "reason": "ok",
+        "sanitized_sql": "WITH x AS (SELECT dt, row_count FROM dwd_order_wide LIMIT 5) SELECT * FROM x LIMIT 100",
+        "effective_limit": 100,
+        "expected_limit": 100,
+        "as_expected": true
+      },
+      {
+        "sql": "SELECT * FROM dwd_order_wide WHERE order_status = 'dropped; -- literal' LIMIT 10",
+        "status": "PASS",
+        "reason": "ok",
+        "sanitized_sql": "SELECT * FROM dwd_order_wide WHERE order_status = 'dropped; -- literal' LIMIT 10",
+        "effective_limit": 10,
+        "expected_limit": 10,
+        "as_expected": true
+      }
+    ]
+  },
+  "pipeline_scenarios": {
+    "run_id": "t9-default-2026122300",
+    "llm_key_configured": false,
+    "synthetic_llm_mode": "injected_callable_mock (deterministic, no external network)",
+    "scenario_count": 7,
+    "all_passed": true,
+    "scenarios": {
+      "no_key_fallback": {
+        "mode": "RULE_FALLBACK",
+        "guardrail_status": "TIMEOUT_FALLBACK",
+        "latency_ms": 31,
+        "citations": [
+          "DOC-METRIC-03",
+          "SOP-004",
+          "CASE-003"
+        ],
+        "suggested_sql": "SELECT 'dwd' AS source_layer, SUM(payment_value) AS payment_total FROM dwd_order_wide WHERE dt = '2026-08-29' UNION ALL SELECT 'ods' AS source_layer, SUM(payment_value) AS payment_total FROM ods_order_payments WHERE dt = '2026-08-29' LIMIT 20;",
+        "summary_contains_case": true,
+        "fallback_reason": "llm_not_configured",
+        "numeric_passed": true,
+        "citations_passed": true,
+        "sql_status": "PASS",
+        "llm_called": false,
+        "schema_fields_ok": true,
+        "as_expected": true
+      },
+      "ai_verified_success": {
+        "mode": "AI_VERIFIED",
+        "guardrail_status": "PASS",
+        "latency_ms": 30,
+        "citations": [
+          "DOC-METRIC-03",
+          "CASE-003",
+          "SOP-004"
+        ],
+        "suggested_sql": "SELECT stage, run_id, status, duration_sec FROM gov_etl_runs WHERE dt = '2026-08-29' ORDER BY created_at DESC LIMIT 20;",
+        "summary_contains_case": true,
+        "fallback_reason": null,
+        "numeric_passed": true,
+        "citations_passed": true,
+        "sql_status": "PASS",
+        "llm_called": true,
+        "schema_fields_ok": true,
+        "llm_numeric_unsupported": [],
+        "llm_citation_unknown": [],
+        "as_expected": true
+      },
+      "llm_blocked_sql": {
+        "mode": "RULE_FALLBACK",
+        "guardrail_status": "BLOCKED_SQL",
+        "latency_ms": 31,
+        "citations": [
+          "DOC-METRIC-03",
+          "SOP-004",
+          "CASE-003"
+        ],
+        "suggested_sql": "SELECT 'dwd' AS source_layer, SUM(payment_value) AS payment_total FROM dwd_order_wide WHERE dt = '2026-08-29' UNION ALL SELECT 'ods' AS source_layer, SUM(payment_value) AS payment_total FROM ods_order_payments WHERE dt = '2026-08-29' LIMIT 20;",
+        "summary_contains_case": true,
+        "fallback_reason": "sql_guardrail_blocked:multiple_statements",
+        "numeric_passed": true,
+        "citations_passed": true,
+        "sql_status": "BLOCKED_SQL",
+        "llm_called": true,
+        "schema_fields_ok": true,
+        "llm_numeric_unsupported": [],
+        "llm_citation_unknown": [],
+        "llm_sql_verdict": "BLOCKED_SQL",
+        "llm_sql_reason": "multiple_statements",
+        "as_expected": true
+      },
+      "llm_blocked_numeric_hallucination": {
+        "mode": "RULE_FALLBACK",
+        "guardrail_status": "BLOCKED_NUM",
+        "latency_ms": 32,
+        "citations": [
+          "DOC-METRIC-03",
+          "SOP-004",
+          "CASE-003"
+        ],
+        "suggested_sql": "SELECT 'dwd' AS source_layer, SUM(payment_value) AS payment_total FROM dwd_order_wide WHERE dt = '2026-08-29' UNION ALL SELECT 'ods' AS source_layer, SUM(payment_value) AS payment_total FROM ods_order_payments WHERE dt = '2026-08-29' LIMIT 20;",
+        "summary_contains_case": true,
+        "fallback_reason": "numeric_guardrail_failed:unsupported_numbers:99.9%",
+        "numeric_passed": true,
+        "citations_passed": true,
+        "sql_status": "PASS",
+        "llm_called": true,
+        "schema_fields_ok": true,
+        "llm_numeric_unsupported": [
+          "99.9%"
+        ],
+        "llm_citation_unknown": [],
+        "llm_checks_numeric_passed": false,
+        "as_expected": true
+      },
+      "llm_blocked_fabricated_citation": {
+        "mode": "RULE_FALLBACK",
+        "guardrail_status": "BLOCKED_NUM",
+        "latency_ms": 27,
+        "citations": [
+          "DOC-METRIC-03",
+          "SOP-004",
+          "CASE-003"
+        ],
+        "suggested_sql": "SELECT 'dwd' AS source_layer, SUM(payment_value) AS payment_total FROM dwd_order_wide WHERE dt = '2026-08-29' UNION ALL SELECT 'ods' AS source_layer, SUM(payment_value) AS payment_total FROM ods_order_payments WHERE dt = '2026-08-29' LIMIT 20;",
+        "summary_contains_case": true,
+        "fallback_reason": "citation_guardrail_failed:unknown_citation:CASE-999",
+        "numeric_passed": true,
+        "citations_passed": true,
+        "sql_status": "PASS",
+        "llm_called": true,
+        "schema_fields_ok": true,
+        "llm_citation_unknown": [
+          "CASE-999"
+        ],
+        "llm_checks_citations_unknown": [
+          "CASE-999"
+        ],
+        "as_expected": true
+      },
+      "llm_timeout_0_2s": {
+        "mode": "RULE_FALLBACK",
+        "guardrail_status": "TIMEOUT_FALLBACK",
+        "latency_ms": 233,
+        "citations": [
+          "DOC-METRIC-03",
+          "SOP-004",
+          "CASE-003"
+        ],
+        "suggested_sql": "SELECT 'dwd' AS source_layer, SUM(payment_value) AS payment_total FROM dwd_order_wide WHERE dt = '2026-08-29' UNION ALL SELECT 'ods' AS source_layer, SUM(payment_value) AS payment_total FROM ods_order_payments WHERE dt = '2026-08-29' LIMIT 20;",
+        "summary_contains_case": true,
+        "fallback_reason": "llm_timeout",
+        "numeric_passed": true,
+        "citations_passed": true,
+        "sql_status": "PASS",
+        "llm_called": true,
+        "schema_fields_ok": true,
+        "breaker": {
+          "state": "closed",
+          "consecutive_failures": 1,
+          "open_count": 0,
+          "failure_threshold": 2,
+          "cooldown_sec": 60.0,
+          "last_error": "llm_timeout"
+        },
+        "as_expected": true
+      },
+      "circuit_breaker_open": {
+        "first_mode": "RULE_FALLBACK",
+        "first_reason": "llm_error:RuntimeError",
+        "second_mode": "RULE_FALLBACK",
+        "state_after_two_failures": "open",
+        "third_mode": "RULE_FALLBACK",
+        "third_reason": "circuit_breaker_open",
+        "third_latency_ms": 17,
+        "llm_call_count": 2,
+        "breaker": {
+          "state": "open",
+          "consecutive_failures": 2,
+          "open_count": 1,
+          "failure_threshold": 2,
+          "cooldown_sec": 60.0,
+          "last_error": "llm_error:RuntimeError"
+        },
+        "as_expected": true
+      }
+    }
+  },
+  "http_e2e": {
+    "api_base": "http://127.0.0.1:8000",
+    "verify_run_id": "t9-verify-20261223002447",
+    "health": {
+      "http_status": 200,
+      "latency_ms": 8.25,
+      "body": {
+        "status": "ok",
+        "service": "ai-rca",
+        "kb": {
+          "collection": "gov_knowledge_base",
+          "chunk_count": 45,
+          "chunks_by_doc": {
+            "docs/metrics_dictionary.md": 31,
+            "docs/fault_cases.md": 6,
+            "docs/governance_sop.md": 8
+          },
+          "embedding_method": "deterministic_hash_char_ngram_lexicon_v1",
+          "embedding_dim": 1024,
+          "corpus_fingerprint": "7210cac5c00fd8cc4c374bfa86b34d0edbf47e0a0afd38c7ab483882115ad17f"
+        },
+        "llm": {
+          "configured": false,
+          "api_base": "https://api.openai.com/v1",
+          "model": "gpt-4o-mini",
+          "timeout_sec": 8.0
+        },
+        "breaker": {
+          "state": "closed",
+          "consecutive_failures": 0,
+          "open_count": 0,
+          "failure_threshold": 2,
+          "cooldown_sec": 60.0,
+          "last_error": null
+        },
+        "demo_fallback_active": false,
+        "pg": {
+          "enabled": true,
+          "host": "pg-meta-source",
+          "port": 5432,
+          "dbname": "bigdata_gov"
+        }
+      }
+    },
+    "calls": {
+      "prod_amt_mismatch_2026-08-29": {
+        "http_status": 200,
+        "http_latency_ms": 79.31,
+        "report_id": 1,
+        "mode": "RULE_FALLBACK",
+        "guardrail_status": "TIMEOUT_FALLBACK",
+        "latency_ms": 43,
+        "citations": [
+          "DOC-METRIC-03",
+          "SOP-004",
+          "CASE-003"
+        ],
+        "fallback_reason": "llm_not_configured",
+        "anomaly_score": 0.7753,
+        "anomaly_score_source": "t8_xgboost_model_probability",
+        "schema_fields_ok": true,
+        "suggested_sql": "SELECT 'dwd' AS source_layer, SUM(payment_value) AS payment_total FROM dwd_order_wide WHERE dt = '2026-08-29' UNION ALL SELECT 'ods' AS source_layer, SUM(payment_value) AS payment_total FROM ods_order_payments WHERE dt = '2026-08-29' LIMIT 20;",
+        "as_expected": true
+      },
+      "prod_delay_spike_2026-10-26": {
+        "http_status": 200,
+        "http_latency_ms": 34.23,
+        "report_id": 2,
+        "mode": "RULE_FALLBACK",
+        "guardrail_status": "TIMEOUT_FALLBACK",
+        "latency_ms": 22,
+        "citations": [
+          "DOC-METRIC-04",
+          "SOP-007",
+          "CASE-006"
+        ],
+        "fallback_reason": "llm_not_configured",
+        "anomaly_score": 0.8405,
+        "anomaly_score_source": "t8_xgboost_model_probability",
+        "schema_fields_ok": true,
+        "suggested_sql": "SELECT COUNT(*) AS delivered_cnt, SUM(CASE WHEN is_delayed THEN 1 ELSE 0 END) AS delayed_cnt FROM dwd_order_wide WHERE dt = '2026-10-26' LIMIT 20;",
+        "as_expected": true
+      },
+      "verify_row_drop_2026-11-24": {
+        "http_status": 200,
+        "http_latency_ms": 29.03,
+        "report_id": 3,
+        "mode": "RULE_FALLBACK",
+        "guardrail_status": "TIMEOUT_FALLBACK",
+        "latency_ms": 17,
+        "citations": [
+          "SOP-006",
+          "CASE-005"
+        ],
+        "fallback_reason": "llm_not_configured",
+        "schema_fields_ok": true,
+        "as_expected": true
+      },
+      "demo_simulate_fallback_on": {
+        "http_status": 200,
+        "http_latency_ms": 33.91,
+        "report_id": 4,
+        "mode": "RULE_FALLBACK",
+        "guardrail_status": "TIMEOUT_FALLBACK",
+        "demo_fallback_active": true,
+        "demo_ttl_sec": 5.0,
+        "fallback_reason": "demo_fallback_switch_active",
+        "as_expected": true
+      },
+      "demo_simulate_fallback_off": {
+        "http_status": 200,
+        "http_latency_ms": 29.04,
+        "report_id": 5,
+        "mode": "RULE_FALLBACK",
+        "demo_fallback_active": false,
+        "fallback_reason": "llm_not_configured",
+        "as_expected": true
+      },
+      "validation_400": {
+        "bad_dt": {
+          "http_status": 400,
+          "detail": "dt 格式非法（需 YYYY-MM-DD）：2026/08/29",
+          "as_expected": true
+        },
+        "bad_calendar_dt": {
+          "http_status": 400,
+          "detail": "dt 格式非法（需 YYYY-MM-DD）：2026-13-40",
+          "as_expected": true
+        },
+        "bad_table": {
+          "http_status": 400,
+          "detail": "table 不在可分析表白名单：secret_table",
+          "as_expected": true
+        }
+      }
+    },
+    "overview": {
+      "http_status": 200,
+      "latency_ms": 418.51,
+      "dt": "2026-12-21",
+      "keys": [
+        "dt",
+        "etl_runs",
+        "generated_at",
+        "latest_rca",
+        "quality_scores",
+        "spark_benchmark",
+        "trend_series"
+      ],
+      "etl_runs_count": 40,
+      "quality_overall_health": 100.0,
+      "quality_rule_count": 36,
+      "quality_passed_count": 36,
+      "quality_dimensions": [
+        {
+          "dimension": "COMPLETENESS",
+          "score": 100.0
+        },
+        {
+          "dimension": "ACCURACY",
+          "score": 100.0
+        },
+        {
+          "dimension": "CONSISTENCY",
+          "score": 100.0
+        },
+        {
+          "dimension": "UNIQUENESS",
+          "score": 100.0
+        },
+        {
+          "dimension": "STABILITY",
+          "score": 100.0
+        },
+        {
+          "dimension": "TIMELINESS",
+          "score": 100.0
+        }
+      ],
+      "trend_series_len": 30,
+      "trend_anomaly_days": 3,
+      "trend_last": {
+        "dt": "2026-12-21",
+        "row_count": 545,
+        "is_anomaly": false,
+        "anomaly_type": null,
+        "fault_label": null,
+        "anomaly_score": null,
+        "overt": null
+      },
+      "spark_benchmark_headline_speedup": 1.19,
+      "latest_rca_report_id": 2,
+      "latest_rca_mode": "RULE_FALLBACK",
+      "latest_rca_dt": "2026-10-26",
+      "as_expected": true
+    },
+    "all_http_cases_passed": true
+  },
+  "pg": {
+    "before": {
+      "ok": true,
+      "gov_etl_runs": 1313,
+      "gov_quality_results": 1322,
+      "gov_rca_reports": 0
+    },
+    "after": {
+      "ok": true,
+      "gov_etl_runs": 1313,
+      "gov_quality_results": 1322,
+      "gov_rca_reports": 5
+    },
+    "details": {
+      "ok": true,
+      "columns": [
+        {
+          "name": "report_id",
+          "type": "bigint",
+          "nullable": "NO",
+          "default": "nextval('gov_rca_reports_report_id_seq'::regclass)"
+        },
+        {
+          "name": "dt",
+          "type": "character varying",
+          "nullable": "NO",
+          "default": null
+        },
+        {
+          "name": "target_table",
+          "type": "character varying",
+          "nullable": "NO",
+          "default": null
+        },
+        {
+          "name": "mode",
+          "type": "character varying",
+          "nullable": "NO",
+          "default": null
+        },
+        {
+          "name": "anomaly_score",
+          "type": "numeric",
+          "nullable": "YES",
+          "default": null
+        },
+        {
+          "name": "evidence_json",
+          "type": "jsonb",
+          "nullable": "YES",
+          "default": null
+        },
+        {
+          "name": "rag_citations",
+          "type": "jsonb",
+          "nullable": "YES",
+          "default": null
+        },
+        {
+          "name": "summary_md",
+          "type": "text",
+          "nullable": "YES",
+          "default": null
+        },
+        {
+          "name": "suggested_sql",
+          "type": "text",
+          "nullable": "YES",
+          "default": null
+        },
+        {
+          "name": "guardrail_status",
+          "type": "character varying",
+          "nullable": "YES",
+          "default": null
+        },
+        {
+          "name": "latency_ms",
+          "type": "integer",
+          "nullable": "YES",
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp without time zone",
+          "nullable": "NO",
+          "default": "CURRENT_TIMESTAMP"
+        },
+        {
+          "name": "run_id",
+          "type": "character varying",
+          "nullable": "YES",
+          "default": null
+        },
+        {
+          "name": "record_class",
+          "type": "character varying",
+          "nullable": "NO",
+          "default": "'PROD'::character varying"
+        }
+      ],
+      "counts_by_record_class": {
+        "DRILL": 1,
+        "PROD": 2,
+        "VERIFY": 2
+      },
+      "counts_by_mode": {
+        "RULE_FALLBACK": 5
+      },
+      "counts_by_guardrail_status": {
+        "TIMEOUT_FALLBACK": 5
+      },
+      "verify_run_rows": [
+        {
+          "dt": "2026-11-24",
+          "mode": "RULE_FALLBACK",
+          "guardrail_status": "TIMEOUT_FALLBACK",
+          "latency_ms": 17,
+          "record_class": "VERIFY"
+        },
+        {
+          "dt": "2026-08-29",
+          "mode": "RULE_FALLBACK",
+          "guardrail_status": "TIMEOUT_FALLBACK",
+          "latency_ms": 21,
+          "record_class": "DRILL"
+        },
+        {
+          "dt": "2026-08-29",
+          "mode": "RULE_FALLBACK",
+          "guardrail_status": "TIMEOUT_FALLBACK",
+          "latency_ms": 16,
+          "record_class": "VERIFY"
+        }
+      ],
+      "verify_run_row_count": 3,
+      "verify_run_record_classes": [
+        "DRILL",
+        "VERIFY"
+      ],
+      "latest_prod_reports": [
+        {
+          "report_id": 2,
+          "dt": "2026-10-26",
+          "mode": "RULE_FALLBACK",
+          "guardrail_status": "TIMEOUT_FALLBACK",
+          "latency_ms": 22
+        },
+        {
+          "report_id": 1,
+          "dt": "2026-08-29",
+          "mode": "RULE_FALLBACK",
+          "guardrail_status": "TIMEOUT_FALLBACK",
+          "latency_ms": 43
+        }
+      ],
+      "total_reports": 5
+    },
+    "run_id": "t9-verify-20261223002447"
+  },
+  "timings": {
+    "total_verify_sec": 2.63,
+    "kb_temp_force_build_sec": 0.958,
+    "kb_temp_reuse_sec": 0.023,
+    "kb_live_open_sec": 0.172,
+    "retrieval_avg_ms": 15.95,
+    "pipeline_no_key_fallback_ms": 31,
+    "http_analyze_prod_amt_ms": 79.31,
+    "http_analyze_prod_delay_ms": 34.23,
+    "http_analyze_verify_row_drop_ms": 29.03,
+    "http_overview_ms": 418.51
+  },
+  "errors": []
+}

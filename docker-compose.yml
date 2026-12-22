@@ -140,6 +140,55 @@ services:
     networks:
       - data-net
 
+# ---------- T9 AI-RCA 服务：限源 RAG 异动归因 + sqlglot 安全门禁 + LLM 8s 超时熔断自动降级 ----------
+  # 内存预算：ai-rca 1.5g + web 预留 0.5g + 现有 4 容器 8.0g = 10.0G（不改动现有 4 容器 mem_limit，不重建 mage-etl）
+  ai-rca:
+    build:
+      context: ./ai-rca-service
+      dockerfile: Dockerfile
+    image: ai-rca-service:t9
+    container_name: ai-rca
+    restart: unless-stopped
+    environment:
+      PG_HOST: pg-meta-source
+      PG_PORT: "5432"
+      PG_USER: ${PG_USER:-dataops}
+      PG_PASSWORD: ${PG_PASSWORD:-dataops123}
+      PG_DB: ${PG_DB:-bigdata_gov}
+      # 外部 LLM（可选）：未配置/占位值/超时/限流时自动走 RULE_FALLBACK，不阻塞离线演示
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_API_BASE: ${LLM_API_BASE:-https://api.openai.com/v1}
+      LLM_MODEL: ${LLM_MODEL:-deepseek-chat}
+      LLM_TIMEOUT_SEC: ${LLM_TIMEOUT_SEC:-8}
+      DOCS_DIR: /app/docs
+      LOGS_DIR: /app/logs
+      CHROMA_DB_DIR: /app/chroma_db
+      DQ_DATA_ROOT: /data/hdfs_warehouse
+      RCA_RECORD_CLASS: ${RCA_RECORD_CLASS:-PROD}
+      TZ: Asia/Shanghai
+    ports:
+      - "${AI_RCA_PORT:-8000}:8000"
+    volumes:
+      - ./docs:/app/docs:ro
+      - ./logs:/app/logs
+      - ./warehouse_hdfs:/data/hdfs_warehouse:ro
+      - ./chroma_db:/app/chroma_db
+      - ./tests:/app/tests:ro
+      - ./etl:/app/etl:ro
+    depends_on:
+      pg-meta-source:
+        condition: service_healthy
+    mem_limit: 1.5g
+    cpus: 1
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/health', timeout=5).status == 200 else 1)\""]
+      interval: 10s
+      timeout: 6s
+      retries: 20
+      start_period: 20s
+    networks:
+      - data-net
+
 volumes:
   pg_data:
     name: bgov_pg_data

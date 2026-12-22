@@ -10,6 +10,8 @@ data/raw/
 warehouse_hdfs/
 logs/*.log
 chroma_db/
+# 容器内全量 pytest 的本地 wheel 缓存（大二进制，不入库；缺失时 Dockerfile 自动回退在线安装）
+ai-rca-service/test_wheels/*.whl
 web-dashboard/node_modules/
 web-dashboard/dist/
 .DS_Store
