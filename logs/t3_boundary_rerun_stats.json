@@ -1,0 +1,282 @@
+{
+  "generated_at": "2026-12-22T18:13:17+08:00",
+  "data_source_tag": "SYNTHETIC_OLIST_SCHEMA",
+  "engine": "mage_project/pipelines/multi_source_ods_loader + etl.ingestion.ods_ingest",
+  "mode": "dt",
+  "scope": {
+    "dt": "2026-12-01",
+    "start_dt": null,
+    "end_dt": null,
+    "snapshot_dt": null,
+    "include_dims": false,
+    "tables_requested": [
+      "orders",
+      "order_items",
+      "order_payments",
+      "order_reviews"
+    ],
+    "available_dt_range": [
+      "2026-06-25",
+      "2026-12-21"
+    ],
+    "available_dt_count": 180
+  },
+  "storage": {
+    "ods_root": "/data/hdfs_warehouse/ods",
+    "partition_layout": "ods/<table>/dt=<dt>/part-00000.snappy.parquet",
+    "compression": "snappy"
+  },
+  "streaming": {
+    "batch_size": 2000,
+    "mongo_cursor_batch_size": 2000,
+    "pg_cursor_itersize": 2000,
+    "mssql_fetchmany": 2000,
+    "mongo_sort_used": false
+  },
+  "durations_sec": {
+    "total": 20.006,
+    "extract_only": 0.31,
+    "per_table": {
+      "orders": 0.049,
+      "order_items": 0.045,
+      "order_payments": 0.076,
+      "order_reviews": 0.14
+    }
+  },
+  "tables": {
+    "orders": {
+      "source": "postgresql",
+      "kind": "fact",
+      "target_dts": [
+        "2026-12-01"
+      ],
+      "partitions_processed": 1,
+      "rows_written_this_run": 548,
+      "rows_by_dt": {
+        "2026-12-01": 548
+      },
+      "duration_sec": 0.049,
+      "source_rows_total": 100000,
+      "ods_rows_total": 100000,
+      "source_rows_scoped": 548,
+      "ods_rows_scoped": 548,
+      "rows_match": true,
+      "full_total_match": true,
+      "ods_partitions_on_disk": 180
+    },
+    "order_items": {
+      "source": "postgresql",
+      "kind": "fact",
+      "target_dts": [
+        "2026-12-01"
+      ],
+      "partitions_processed": 1,
+      "rows_written_this_run": 624,
+      "rows_by_dt": {
+        "2026-12-01": 624
+      },
+      "duration_sec": 0.045,
+      "source_rows_total": 114191,
+      "ods_rows_total": 114191,
+      "source_rows_scoped": 624,
+      "ods_rows_scoped": 624,
+      "rows_match": true,
+      "full_total_match": true,
+      "ods_partitions_on_disk": 180
+    },
+    "order_payments": {
+      "source": "mssql",
+      "kind": "fact",
+      "target_dts": [
+        "2026-12-01"
+      ],
+      "partitions_processed": 1,
+      "rows_written_this_run": 577,
+      "rows_by_dt": {
+        "2026-12-01": 577
+      },
+      "duration_sec": 0.076,
+      "source_rows_total": 105315,
+      "ods_rows_total": 105315,
+      "source_rows_scoped": 577,
+      "ods_rows_scoped": 577,
+      "rows_match": true,
+      "full_total_match": true,
+      "ods_partitions_on_disk": 180
+    },
+    "order_reviews": {
+      "source": "mongodb",
+      "kind": "fact",
+      "target_dts": [
+        "2026-12-01"
+      ],
+      "partitions_processed": 1,
+      "rows_written_this_run": 546,
+      "rows_by_dt": {
+        "2026-12-01": 546
+      },
+      "duration_sec": 0.14,
+      "source_rows_total": 98721,
+      "ods_rows_total": 98721,
+      "source_rows_scoped": 546,
+      "ods_rows_scoped": 546,
+      "rows_match": true,
+      "full_total_match": true,
+      "ods_partitions_on_disk": 180
+    }
+  },
+  "reconciliation": {
+    "basis": "scoped_dts",
+    "all_match": true,
+    "mismatches": [],
+    "summary": {
+      "orders": {
+        "source_rows": 100000,
+        "ods_rows": 100000,
+        "scope_rows_match": true,
+        "full_total_match": true
+      },
+      "order_items": {
+        "source_rows": 114191,
+        "ods_rows": 114191,
+        "scope_rows_match": true,
+        "full_total_match": true
+      },
+      "order_payments": {
+        "source_rows": 105315,
+        "ods_rows": 105315,
+        "scope_rows_match": true,
+        "full_total_match": true
+      },
+      "order_reviews": {
+        "source_rows": 98721,
+        "ods_rows": 98721,
+        "scope_rows_match": true,
+        "full_total_match": true
+      }
+    }
+  },
+  "boundary_checks": {
+    "orders": {
+      "scope": "scoped_dts",
+      "source": {
+        "at_00:00:00": 1,
+        "at_23:59:59": 1
+      },
+      "ods": {
+        "at_00:00:00": 1,
+        "at_23:59:59": 1
+      },
+      "match": true
+    },
+    "order_payments": {
+      "scope": "scoped_dts",
+      "source": {
+        "at_00:00:00": 1,
+        "at_23:59:59": 1
+      },
+      "ods": {
+        "at_00:00:00": 1,
+        "at_23:59:59": 1
+      },
+      "match": true
+    }
+  },
+  "schema_drift_ods": {
+    "order_reviews": {
+      "total_docs": 98721,
+      "payload_parse_ok": 98294,
+      "parse_rate_pct": 99.5675,
+      "missing_payload_json": 349,
+      "malformed_payload_json": 78,
+      "review_score_as_string": 220,
+      "review_score_is_numeric": 98074,
+      "missing_tags": 174,
+      "legacy_extra_fields": 196,
+      "flag_distribution": {
+        "OK": 97704,
+        "MISSING_PAYLOAD_JSON": 349,
+        "REVIEW_SCORE_AS_STRING": 220,
+        "LEGACY_EXTRA_FIELDS": 196,
+        "MISSING_TAGS": 174,
+        "MALFORMED_PAYLOAD_JSON": 78
+      },
+      "matches_t2_injected": {
+        "missing_payload_json": true,
+        "malformed_payload_json": true,
+        "review_score_as_string": true,
+        "missing_tags": true,
+        "legacy_extra_fields": true
+      }
+    },
+    "product_attributes": {
+      "total_docs": 33000,
+      "missing_physical": 336,
+      "missing_tags": 326,
+      "weight_g_as_string": 164,
+      "flag_distribution": {
+        "OK": 32174,
+        "PHYSICAL_MISSING": 336,
+        "TAGS_MISSING": 326,
+        "WEIGHT_G_AS_STRING": 164
+      },
+      "matches_t2_injected": {
+        "missing_physical": true,
+        "missing_tags": true,
+        "weight_g_as_string": true
+      }
+    }
+  },
+  "watermark_state": {
+    "tables": {
+      "customers": {
+        "last_rows": 100000,
+        "last_run_at": "2026-12-22T18:11:29+08:00",
+        "snapshot_dt": "2026-12-21"
+      },
+      "geolocation": {
+        "last_rows": 5000,
+        "last_run_at": "2026-12-22T18:11:32+08:00",
+        "snapshot_dt": "2026-12-21"
+      },
+      "order_items": {
+        "last_dt": "2026-12-21",
+        "last_rows": 624,
+        "last_run_at": "2026-12-22T18:12:57+08:00"
+      },
+      "order_payments": {
+        "last_dt": "2026-12-21",
+        "last_rows": 577,
+        "last_run_at": "2026-12-22T18:12:57+08:00"
+      },
+      "order_reviews": {
+        "last_dt": "2026-12-21",
+        "last_rows": 546,
+        "last_run_at": "2026-12-22T18:12:57+08:00"
+      },
+      "orders": {
+        "last_dt": "2026-12-21",
+        "last_rows": 548,
+        "last_run_at": "2026-12-22T18:12:57+08:00"
+      },
+      "product_attributes": {
+        "last_rows": 33000,
+        "last_run_at": "2026-12-22T18:11:32+08:00",
+        "snapshot_dt": "2026-12-21"
+      },
+      "products": {
+        "last_rows": 33000,
+        "last_run_at": "2026-12-22T18:11:30+08:00",
+        "snapshot_dt": "2026-12-21"
+      },
+      "sellers": {
+        "last_rows": 3000,
+        "last_run_at": "2026-12-22T18:11:29+08:00",
+        "snapshot_dt": "2026-12-21"
+      }
+    },
+    "updated_at": "2026-12-22T18:12:57+08:00",
+    "version": 1
+  },
+  "gov_etl_runs_inserted": 1
+}

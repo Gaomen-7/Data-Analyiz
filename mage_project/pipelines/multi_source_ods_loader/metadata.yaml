@@ -1,0 +1,15 @@
+created_at: '2026-12-22T18:00:00+00:00'
+description: T3 多源异构数据抽取至 ODS Parquet（PG 5 表 + SQL Server 1 表 + MongoDB 3 集合；按 dt 闭开区间分区、覆盖写幂等、Mongo 游标分批流式写出）
+name: multi_source_ods_loader
+tags:
+- t3
+- ods
+- ingestion
+type: python
+uuid: multi_source_ods_loader
+blocks:
+- name: load_ods_tables
+  uuid: load_ods_tables
+  type: data_loader
+  upstream_blocks: []
+  downstream_blocks: []
