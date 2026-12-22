@@ -1,0 +1,17 @@
+.env
+*.pem
+*.key
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+data/raw/
+warehouse_hdfs/
+logs/*.log
+chroma_db/
+web-dashboard/node_modules/
+web-dashboard/dist/
+.DS_Store
+.vscode/
+.idea/
