@@ -1,0 +1,130 @@
+# BigData-Governance-AI-Ops —— T1 基础设施编排
+# 资源预算依据 docs/fsr.md §3（宿主机 24GB / Docker 16GB 配额）：
+#   mssql-source 2.5G + mongo-source 1.0G + pg-meta-source 1.0G + mage-etl 6.0G = 10.5G
+# 使用方式：复制 .env.example 为 .env 后执行 `docker compose up -d`
+name: bigdata-governance-ai-ops
+
+services:
+  # ---------- PostgreSQL 16：订单/客户/商品/卖家源表 + 治理元数据库 bigdata_gov ----------
+  pg-meta-source:
+    image: postgres:16
+    container_name: pg-meta-source
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${PG_USER:-dataops}
+      POSTGRES_PASSWORD: ${PG_PASSWORD:-dataops123}
+      POSTGRES_DB: ${PG_DB:-bigdata_gov}
+      TZ: Asia/Shanghai
+    ports:
+      - "${PG_PORT:-5432}:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    mem_limit: 1g
+    cpus: 1
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+    networks:
+      - data-net
+
+  # ---------- SQL Server 2022：支付流水 order_payments + 订单明细 order_items ----------
+  mssql-source:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: mssql-source
+    restart: unless-stopped
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: ${MSSQL_PASSWORD:-StrongPass123!}
+      MSSQL_AGENT_ENABLED: "false"
+      TZ: Asia/Shanghai
+    ports:
+      - "${MSSQL_PORT:-1433}:1433"
+    volumes:
+      - mssql_data:/var/opt/mssql
+    mem_limit: 2560m
+    cpus: 2
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -Q \"SELECT 1\" -b -o /dev/null || /opt/mssql-tools/bin/sqlcmd -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -Q \"SELECT 1\" -b -o /dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+    networks:
+      - data-net
+
+  # ---------- MongoDB 7：用户评价与非结构化扩展属性 order_reviews ----------
+  mongo-source:
+    image: mongo:7.0
+    container_name: mongo-source
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_USER:-dataops}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD:-dataops123}
+      TZ: Asia/Shanghai
+    ports:
+      - "${MONGO_PORT:-27017}:27017"
+    volumes:
+      - mongo_data:/data/db
+    mem_limit: 1g
+    cpus: 1
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --username \"$$MONGO_INITDB_ROOT_USERNAME\" --password \"$$MONGO_INITDB_ROOT_PASSWORD\" --authenticationDatabase admin --eval \"db.adminCommand('ping').ok\" | grep -q 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 15s
+    networks:
+      - data-net
+
+  # ---------- Mage OSS：ETL 多源抽取编排 / Cron 调度（元数据复用 PostgreSQL 的 mage_metadata 库） ----------
+  mage-etl:
+    image: mageai/mageai:latest
+    container_name: mage-etl
+    restart: unless-stopped
+    command: ["/app/run_app.sh", "mage", "start", "mage_project"]
+    working_dir: /home/src
+    environment:
+      ENV: dev
+      DEFAULT_EXECUTOR: local_python
+      MAGE_DATABASE_CONNECTION_URL: postgresql+psycopg2://${PG_USER:-dataops}:${PG_PASSWORD:-dataops123}@pg-meta-source:5432/${PG_DB:-bigdata_gov}
+      TZ: Asia/Shanghai
+    ports:
+      - "${MAGE_PORT:-6789}:6789"
+    volumes:
+      - ./mage_project:/home/src/mage_project
+      - ./warehouse_hdfs:/data/hdfs_warehouse
+      - ./data:/home/src/data
+    depends_on:
+      pg-meta-source:
+        condition: service_healthy
+      mssql-source:
+        condition: service_healthy
+      mongo-source:
+        condition: service_healthy
+    mem_limit: 6g
+    cpus: 4
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:6789/api/statuses', timeout=4).status == 200 else 1)\""]
+      interval: 15s
+      timeout: 8s
+      retries: 20
+      start_period: 40s
+    networks:
+      - data-net
+
+volumes:
+  pg_data:
+    name: bgov_pg_data
+  mssql_data:
+    name: bgov_mssql_data
+  mongo_data:
+    name: bgov_mongo_data
+
+networks:
+  data-net:
+    name: bgov_data_net
+    driver: bridge
