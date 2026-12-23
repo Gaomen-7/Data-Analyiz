@@ -180,7 +180,7 @@ import {
   modeMeta,
   reportCitationTokens,
 } from '../utils/labels.js'
-import { renderSummaryMarkdown, stripSqlSection } from '../utils/markdown.js'
+import { renderSummaryMarkdown, shapTooltipHtml, stripSqlSection } from '../utils/markdown.js'
 
 const props = defineProps({
   report: { type: Object, default: null },
@@ -261,13 +261,7 @@ const shapOption = computed(() => {
       axisPointer: { type: 'shadow' },
       formatter: (params) => {
         const p = Array.isArray(params) ? params[0] : params
-        const r = p?.data?.raw || {}
-        const dim = r.business_dimension ? `业务维度：${r.business_dimension}` : ''
-        const dir = r.direction ? `方向：${r.direction}` : ''
-        const shap = r.shap_value !== null && r.shap_value !== undefined ? `shap_value：${r.shap_value}` : ''
-        return [`<b>${r.feature || p?.name || ''}</b>`, `贡献：${r.contribution || `${p?.value}%`}`, dim, dir, shap]
-          .filter(Boolean)
-          .join('<br/>')
+        return shapTooltipHtml(p?.data?.raw || {}, p?.name || '', `${p?.value}%`)
       },
     },
     xAxis: {

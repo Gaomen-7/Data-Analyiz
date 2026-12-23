@@ -197,7 +197,8 @@ class EvidenceBuilder:
             raise ValueError("无法确定分析日期 dt")
         self._validate_dt(target_dt)
 
-        if target_dt in self._t8_by_dt:
+        # T8 的 TreeSHAP 产物只针对 dwd_order_wide 事实宽表；其他表不得借用 dwd_order_wide 的归因证据
+        if target_table == "dwd_order_wide" and target_dt in self._t8_by_dt:
             return self._from_t8(target_table, target_dt)
         live = self._from_live(target_table, target_dt)
         if live is not None:

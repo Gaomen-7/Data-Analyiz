@@ -13,6 +13,41 @@ export function escapeHtml(text) {
     .replace(/'/g, '&#39;')
 }
 
+// ECharts tooltip 的 HTML 拼接：后端返回的 dt / fault_label / feature / direction 等字段一律先转义再插值
+export function trendTooltipHtml(t, formatRowCount = (v) => v) {
+  if (!t) return ''
+  const lines = [`<b>${escapeHtml(t.dt)}</b>`, `分区行数：${escapeHtml(formatRowCount(t.row_count))}`]
+  if (t.is_anomaly) {
+    lines.push(`<span style="color:#d93025">异常：${escapeHtml(t.fault_label || t.anomaly_type)}</span>`)
+    lines.push(`anomaly_type：${escapeHtml(t.anomaly_type)}`)
+    lines.push(`异常分：${escapeHtml(t.anomaly_score)}（overt=${escapeHtml(t.overt)}）`)
+  } else {
+    lines.push('状态：正常（未命中 T8 异常标注）')
+  }
+  return lines.join('<br/>')
+}
+
+export function anomalyPointTooltipHtml(d, score, formatRowCount = (v) => v) {
+  const item = d || {}
+  return `<b>${escapeHtml(item.dt || '')}</b><br/>${escapeHtml(item.fault || '')}（${escapeHtml(item.type || '')}）<br/>异常分：${escapeHtml(score)}<br/>行数：${escapeHtml(formatRowCount(item.rowCount))}`
+}
+
+export function shapTooltipHtml(r, fallbackName = '', fallbackContribution = '') {
+  const item = r || {}
+  const dim = item.business_dimension ? `业务维度：${escapeHtml(item.business_dimension)}` : ''
+  const dir = item.direction ? `方向：${escapeHtml(item.direction)}` : ''
+  const shap = item.shap_value !== null && item.shap_value !== undefined ? `shap_value：${escapeHtml(item.shap_value)}` : ''
+  return [
+    `<b>${escapeHtml(item.feature || fallbackName || '')}</b>`,
+    `贡献：${escapeHtml(item.contribution || fallbackContribution || '')}`,
+    dim,
+    dir,
+    shap,
+  ]
+    .filter(Boolean)
+    .join('<br/>')
+}
+
 function citationChip(token) {
   const code = String(token).replace(/^\[/, '').replace(/\]$/, '')
   return `<button type="button" class="cite-chip" data-citation="${escapeHtml(code)}" title="点击查看引用来源 ${escapeHtml(code)}">[${escapeHtml(code)}]</button>`

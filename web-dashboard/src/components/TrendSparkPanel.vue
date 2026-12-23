@@ -90,6 +90,7 @@
 import { computed, ref, watch } from 'vue'
 import EChart from './EChart.vue'
 import { formatBytes, formatDateTime, formatNumber, formatScore } from '../utils/format.js'
+import { anomalyPointTooltipHtml, trendTooltipHtml } from '../utils/markdown.js'
 
 const props = defineProps({
   trend: { type: Array, default: () => [] },
@@ -138,16 +139,7 @@ const trendOption = computed(() => {
         const list = Array.isArray(params) ? params : [params]
         const idx = list[0]?.dataIndex
         if (idx === undefined) return ''
-        const t = series[idx]
-        const lines = [`<b>${t.dt}</b>`, `分区行数：${formatNumber(t.row_count)}`]
-        if (t.is_anomaly) {
-          lines.push(`<span style="color:#d93025">异常：${t.fault_label || t.anomaly_type}</span>`)
-          lines.push(`anomaly_type：${t.anomaly_type}`)
-          lines.push(`异常分：${t.anomaly_score}（overt=${t.overt}）`)
-        } else {
-          lines.push('状态：正常（未命中 T8 异常标注）')
-        }
-        return lines.join('<br/>')
+        return trendTooltipHtml(series[idx], (v) => formatNumber(v))
       },
     },
     legend: { top: 2, data: ['分区行数', '异常日（异常分）'], textStyle: { color: '#475569', fontSize: 12 } },
@@ -195,10 +187,7 @@ const trendOption = computed(() => {
         symbolSize: 13,
         itemStyle: { color: '#d93025', borderColor: '#fff', borderWidth: 1.5 },
         tooltip: {
-          formatter: (p) => {
-            const d = p.data || {}
-            return `<b>${d.dt || ''}</b><br/>${d.fault || ''}（${d.type || ''}）<br/>异常分：${p.value?.[1]}<br/>行数：${formatNumber(d.rowCount)}`
-          },
+          formatter: (p) => anomalyPointTooltipHtml(p.data || {}, p.value?.[1], (v) => formatNumber(v)),
         },
         z: 5,
       },
