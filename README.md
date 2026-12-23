@@ -381,7 +381,7 @@ T11 通过 `web-dashboard/verify_t11.py` 重新逐项实算：`diff = 0.00`（�
 - **终验资源采样**（`logs/t12_resource_peak.json`）：4 并发 × 24 轮 = **96 只读请求全部 200**（2.62s，36.64 rps；overall p50 19.92ms / p95 334.42ms / max 362.69ms）；全栈 6 容器峰值：mssql 1,184.77 MiB（57.85%）、mage-etl 857.10 MiB（18.60%）、ai-rca 166.80 MiB（10.86%）、mongo 84.71 MiB（10.34%）、pg 52.53 MiB（7.33%）、web 20.59 MiB（4.02%），合计 **2,366.5 MiB = 2.311 GiB / 10.0 GiB（23.11%）**，任意容器峰值 < 85% 限额；PG 负载前后计数一致（零写入）。
 - **T11 端到端回归（T12 模式复跑）**：`verify_t11.py --rebuild-expectation t12 --out logs/t12_verify_t11_rerun.json` → **60/60 通过**（6 容器相对 T10 基线全部重建、mem_limit 不变；Nginx 反代/降级/TreeSHAP/37 条只读门禁/对账 diff=0.00/PG 隔离清理全过，压测 DRILL 记录清理后仍为 5 行：2 PROD + 2 VERIFY + 1 DRILL）。
 - **四端全量测试**（`logs/t12_test_results.json`）：宿主机 `205 passed, 2 skipped`；ai-rca 容器 `189 passed, 18 skipped`；**mage-etl 固化容器 `220 passed, 6 skipped`（含 Spark 集成）**；前端 Vitest `5 文件 31 passed`。
-- **仓库安全洁净扫描**：`git ls-files` 141 个受跟踪文件 → `.env`、`.ssh_tunnel/`、真实密钥、`warehouse_hdfs/`、`chroma_db/`、`node_modules/`、`dist/`、`metastore_db/`、`derby.log`、`*.whl` 命中 **0**；>10MB 受跟踪文件 **0**（`demo_60s.gif` 7.63MB 为唯一大文件）；真实密钥特征命中 **0**（`verify_t9.py` 中 6 处 `sk-t9-verify-valid-key-000N` 为单测显式占位假 Key，已单独记录忽略）。
+- **仓库安全洁净扫描**：`git ls-files` 155 个受跟踪文件 → `.env`、`.ssh_tunnel/`、真实密钥、`warehouse_hdfs/`、`chroma_db/`、`node_modules/`、`dist/`、`metastore_db/`、`derby.log`、`*.whl` 命中 **0**；>10MB 受跟踪文件 **0**（`demo_60s.gif` 7.63MB 为唯一大文件）；真实密钥特征命中 **0**（`verify_t9.py` 中 6 处 `sk-t9-verify-valid-key-000N` 为单测显式占位假 Key，已单独记录忽略）。
 
 ---
 
