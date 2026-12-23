@@ -1,0 +1,8 @@
+# T12 mage-etl 固化依赖（仅仓库全量 pytest 的 T9/T11 单测运行期导入；服务运行期不导入本层包）
+# 与 ai-rca 容器运行态版本对齐（Python 3.10 兼容；不升级 numpy/pydantic，避免影响 Mage 运行时）
+fastapi==0.162.5
+sqlglot==30.41.0
+chromadb==1.5.9
+# 必须锁回基线 click 8.1.8：chromadb→typer 会把 click 拉到 8.5.x，Mage CLI 启动即报
+# "TypeError: Secondary flag is not valid for non-boolean flag."（T12 首次重建实测踩坑）
+click==8.1.8

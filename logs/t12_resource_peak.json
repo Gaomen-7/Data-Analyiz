@@ -1,0 +1,230 @@
+{
+  "task": "T12",
+  "title": "T12 终验资源采样（6 容器健康/127.0.0.1 端口/10.0 GiB 限额 + 48 只读请求下 docker stats 峰值）",
+  "generated_at": "2026-12-23T15:40:21+08:00",
+  "base_url": "http://127.0.0.1:8080",
+  "load": {
+    "concurrency": 4,
+    "per_worker": 24,
+    "total_requests": 96,
+    "wall_sec": 2.62,
+    "rps": 36.64,
+    "status_counts": {
+      "200": 96
+    },
+    "all_200": true,
+    "by_path": {
+      "/api/dashboard/overview?dt=2026-12-21": {
+        "count": 32,
+        "min_ms": 247.85,
+        "avg_ms": 289.0,
+        "p50_ms": 280.85,
+        "p95_ms": 343.59,
+        "max_ms": 362.69
+      },
+      "/api/health": {
+        "count": 32,
+        "min_ms": 2.05,
+        "avg_ms": 13.89,
+        "p50_ms": 14.81,
+        "p95_ms": 27.79,
+        "max_ms": 38.86
+      },
+      "/": {
+        "count": 32,
+        "min_ms": 1.22,
+        "avg_ms": 8.25,
+        "p50_ms": 2.2,
+        "p95_ms": 22.39,
+        "max_ms": 34.88
+      }
+    },
+    "overall": {
+      "count": 96,
+      "min_ms": 1.22,
+      "avg_ms": 103.71,
+      "p50_ms": 19.92,
+      "p95_ms": 334.42,
+      "max_ms": 362.69
+    }
+  },
+  "containers": {
+    "pg-meta-source": {
+      "container_id": "ffd8afd1f200",
+      "image": "postgres:16",
+      "status": "running",
+      "health": "healthy",
+      "mem_limit_bytes": 751619276,
+      "mem_limit_gib": 0.7,
+      "mem_limit_mib": 716.8,
+      "port_bindings": [
+        {
+          "container_port": "5432/tcp",
+          "host_ip": "127.0.0.1",
+          "host_port": "5432"
+        }
+      ],
+      "loopback_127_0_0_1_only": true
+    },
+    "mssql-source": {
+      "container_id": "01f4f09f593c",
+      "image": "mcr.microsoft.com/mssql/server:2022-latest",
+      "status": "running",
+      "health": "healthy",
+      "mem_limit_bytes": 2147483648,
+      "mem_limit_gib": 2.0,
+      "mem_limit_mib": 2048.0,
+      "port_bindings": [
+        {
+          "container_port": "1433/tcp",
+          "host_ip": "127.0.0.1",
+          "host_port": "1433"
+        }
+      ],
+      "loopback_127_0_0_1_only": true
+    },
+    "mongo-source": {
+      "container_id": "855ddf2067cc",
+      "image": "mongo:7.0",
+      "status": "running",
+      "health": "healthy",
+      "mem_limit_bytes": 858993459,
+      "mem_limit_gib": 0.8,
+      "mem_limit_mib": 819.2,
+      "port_bindings": [
+        {
+          "container_port": "27017/tcp",
+          "host_ip": "127.0.0.1",
+          "host_port": "27017"
+        }
+      ],
+      "loopback_127_0_0_1_only": true
+    },
+    "mage-etl": {
+      "container_id": "b7cff78bffc8",
+      "image": "mage-etl:t12",
+      "status": "running",
+      "health": "healthy",
+      "mem_limit_bytes": 4831838208,
+      "mem_limit_gib": 4.5,
+      "mem_limit_mib": 4608.0,
+      "port_bindings": [
+        {
+          "container_port": "6789/tcp",
+          "host_ip": "127.0.0.1",
+          "host_port": "6789"
+        }
+      ],
+      "loopback_127_0_0_1_only": true
+    },
+    "ai-rca": {
+      "container_id": "e44d9471c75b",
+      "image": "ai-rca-service:t9",
+      "status": "running",
+      "health": "healthy",
+      "mem_limit_bytes": 1610612736,
+      "mem_limit_gib": 1.5,
+      "mem_limit_mib": 1536.0,
+      "port_bindings": [
+        {
+          "container_port": "8000/tcp",
+          "host_ip": "127.0.0.1",
+          "host_port": "8000"
+        }
+      ],
+      "loopback_127_0_0_1_only": true
+    },
+    "web-dashboard": {
+      "container_id": "0ecbc0c19625",
+      "image": "web-dashboard:t10",
+      "status": "running",
+      "health": "healthy",
+      "mem_limit_bytes": 536870912,
+      "mem_limit_gib": 0.5,
+      "mem_limit_mib": 512.0,
+      "port_bindings": [
+        {
+          "container_port": "80/tcp",
+          "host_ip": "127.0.0.1",
+          "host_port": "8080"
+        }
+      ],
+      "loopback_127_0_0_1_only": true
+    }
+  },
+  "docker_stats_samples": 3,
+  "sampler_errors": [],
+  "peaks": {
+    "pg-meta-source": {
+      "peak_mem_mib": 52.53,
+      "peak_mem_pct_of_limit": 7.33,
+      "peak_cpu_pct": 43.6,
+      "limit_mib": 716.8,
+      "samples": 3,
+      "under_85pct_limit": true
+    },
+    "mssql-source": {
+      "peak_mem_mib": 1184.77,
+      "peak_mem_pct_of_limit": 57.85,
+      "peak_cpu_pct": 6.58,
+      "limit_mib": 2048.0,
+      "samples": 3,
+      "under_85pct_limit": true
+    },
+    "mongo-source": {
+      "peak_mem_mib": 84.71,
+      "peak_mem_pct_of_limit": 10.34,
+      "peak_cpu_pct": 56.7,
+      "limit_mib": 819.2,
+      "samples": 3,
+      "under_85pct_limit": true
+    },
+    "mage-etl": {
+      "peak_mem_mib": 857.1,
+      "peak_mem_pct_of_limit": 18.6,
+      "peak_cpu_pct": 10.21,
+      "limit_mib": 4608.0,
+      "samples": 3,
+      "under_85pct_limit": true
+    },
+    "ai-rca": {
+      "peak_mem_mib": 166.8,
+      "peak_mem_pct_of_limit": 10.86,
+      "peak_cpu_pct": 77.56,
+      "limit_mib": 1536.0,
+      "samples": 3,
+      "under_85pct_limit": true
+    },
+    "web-dashboard": {
+      "peak_mem_mib": 20.59,
+      "peak_mem_pct_of_limit": 4.02,
+      "peak_cpu_pct": 2.53,
+      "limit_mib": 512.0,
+      "samples": 3,
+      "under_85pct_limit": true
+    }
+  },
+  "stack": {
+    "mem_limit_total_bytes": 10737418239,
+    "mem_limit_total_gib": 10.0,
+    "budget_gib": 10.0,
+    "stack_budget_ok": true,
+    "sum_of_container_peaks_mib": 2366.5,
+    "sum_of_container_peaks_gib": 2.311,
+    "all_six_healthy": true,
+    "all_six_ports_loopback_only": true,
+    "all_peaks_under_85pct": true
+  },
+  "pg_counts_before": {
+    "gov_rca_reports": 5,
+    "gov_etl_runs": 1313,
+    "gov_quality_results": 1322
+  },
+  "pg_counts_after": {
+    "gov_rca_reports": 5,
+    "gov_etl_runs": 1313,
+    "gov_quality_results": 1322
+  },
+  "pg_counts_unchanged": true,
+  "errors": []
+}

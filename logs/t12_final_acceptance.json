@@ -1,0 +1,622 @@
+{
+  "task": "T12",
+  "title": "T12 代码冻结终验（mage-etl 镜像固化 / 6 端口 127.0.0.1 / 重建后数据无损 / 37 条门禁 / HTTP / 仓库洁净）",
+  "generated_at": "2026-12-23T15:34:55+08:00",
+  "web_base_url": "http://127.0.0.1:8080",
+  "baseline_path": "D:\\Project\\Data Analyist\\bigdata-governance-ai-ops\\logs\\t12_pre_rebuild_baseline.json",
+  "checks": {
+    "container_pg-meta-source_healthy": {
+      "passed": true,
+      "detail": "status=running health=healthy"
+    },
+    "container_pg-meta-source_mem_limit_0.7g": {
+      "passed": true,
+      "detail": "751619276 bytes"
+    },
+    "container_pg-meta-source_port_loopback_only_5432": {
+      "passed": true,
+      "detail": "[{\"container_port\": \"5432/tcp\", \"host_ip\": \"127.0.0.1\", \"host_port\": \"5432\"}]"
+    },
+    "container_pg-meta-source_rebuilt_in_t12": {
+      "passed": true,
+      "detail": "pre=042d109ed7b1 now=ffd8afd1f200"
+    },
+    "container_mssql-source_healthy": {
+      "passed": true,
+      "detail": "status=running health=healthy"
+    },
+    "container_mssql-source_mem_limit_2.0g": {
+      "passed": true,
+      "detail": "2147483648 bytes"
+    },
+    "container_mssql-source_port_loopback_only_1433": {
+      "passed": true,
+      "detail": "[{\"container_port\": \"1433/tcp\", \"host_ip\": \"127.0.0.1\", \"host_port\": \"1433\"}]"
+    },
+    "container_mssql-source_rebuilt_in_t12": {
+      "passed": true,
+      "detail": "pre=fdddd0c4915b now=01f4f09f593c"
+    },
+    "container_mongo-source_healthy": {
+      "passed": true,
+      "detail": "status=running health=healthy"
+    },
+    "container_mongo-source_mem_limit_0.8g": {
+      "passed": true,
+      "detail": "858993459 bytes"
+    },
+    "container_mongo-source_port_loopback_only_27017": {
+      "passed": true,
+      "detail": "[{\"container_port\": \"27017/tcp\", \"host_ip\": \"127.0.0.1\", \"host_port\": \"27017\"}]"
+    },
+    "container_mongo-source_rebuilt_in_t12": {
+      "passed": true,
+      "detail": "pre=3eecf3320c99 now=855ddf2067cc"
+    },
+    "container_mage-etl_healthy": {
+      "passed": true,
+      "detail": "status=running health=healthy"
+    },
+    "container_mage-etl_mem_limit_4.5g": {
+      "passed": true,
+      "detail": "4831838208 bytes"
+    },
+    "container_mage-etl_port_loopback_only_6789": {
+      "passed": true,
+      "detail": "[{\"container_port\": \"6789/tcp\", \"host_ip\": \"127.0.0.1\", \"host_port\": \"6789\"}]"
+    },
+    "container_mage-etl_rebuilt_in_t12": {
+      "passed": true,
+      "detail": "pre=3a13036344ae now=b7cff78bffc8"
+    },
+    "container_ai-rca_healthy": {
+      "passed": true,
+      "detail": "status=running health=healthy"
+    },
+    "container_ai-rca_mem_limit_1.5g": {
+      "passed": true,
+      "detail": "1610612736 bytes"
+    },
+    "container_ai-rca_port_loopback_only_8000": {
+      "passed": true,
+      "detail": "[{\"container_port\": \"8000/tcp\", \"host_ip\": \"127.0.0.1\", \"host_port\": \"8000\"}]"
+    },
+    "container_ai-rca_rebuilt_in_t12": {
+      "passed": true,
+      "detail": "pre=1cec91f26d64 now=e44d9471c75b"
+    },
+    "container_web-dashboard_healthy": {
+      "passed": true,
+      "detail": "status=running health=healthy"
+    },
+    "container_web-dashboard_mem_limit_0.5g": {
+      "passed": true,
+      "detail": "536870912 bytes"
+    },
+    "container_web-dashboard_port_loopback_only_8080": {
+      "passed": true,
+      "detail": "[{\"container_port\": \"80/tcp\", \"host_ip\": \"127.0.0.1\", \"host_port\": \"8080\"}]"
+    },
+    "container_web-dashboard_rebuilt_in_t12": {
+      "passed": true,
+      "detail": "pre=bc0a68d829d0 now=0ecbc0c19625"
+    },
+    "stack_mem_limit_10gib": {
+      "passed": true,
+      "detail": "10737418239 bytes"
+    },
+    "all_six_containers_healthy": {
+      "passed": true,
+      "detail": ""
+    },
+    "all_six_ports_127_0_0_1_only": {
+      "passed": true,
+      "detail": ""
+    },
+    "mage_image_is_baked_mage-etl_t12": {
+      "passed": true,
+      "detail": "mage-etl:t12"
+    },
+    "mage_java_17_ok": {
+      "passed": true,
+      "detail": "openjdk version \"17.0.21.1\" 2026-11-17"
+    },
+    "mage_pyspark_3_5_3_import_ok": {
+      "passed": true,
+      "detail": "rc=0 pyspark=3.5.3 py4j=0.10.9.7"
+    },
+    "mage_pytest_9_2_0": {
+      "passed": true,
+      "detail": "9.2.0"
+    },
+    "mage_xgboost_2_1_4_shap_0_49_1": {
+      "passed": true,
+      "detail": "xgboost=2.1.4 shap=0.49.1"
+    },
+    "mage_rag_test_deps_baked": {
+      "passed": true,
+      "detail": "fastapi=0.162.5 sqlglot=30.41.0 chromadb=1.5.9"
+    },
+    "warehouse_fingerprint_unchanged": {
+      "passed": true,
+      "detail": "6eabb5b4026a3671668f9bb1c37361cd7f4adfff7d56faf04ca5b3cee49312d7 -> 6eabb5b4026a3671668f9bb1c37361cd7f4adfff7d56faf04ca5b3cee49312d7 files=2165"
+    },
+    "warehouse_data_files_2167_unchanged": {
+      "passed": true,
+      "detail": "{\"ods\": {\"exists\": true, \"files\": 725, \"bytes\": 79376537, \"partition_dirs\": 725}, \"dwd\": {\"exists\": true, \"files\": 360, \"bytes\": 30221466, \"partition_dirs\": 180}, \"dws\": {\"exists\": true, \"files\": 360, \"bytes\": 3019967, \"partition_dirs\": 180}, \"ads\": {\"exists\": true, \"files\": 720, \"bytes\": 2092580, \"partition_dirs\": 360}}"
+    },
+    "pg_counts_unchanged_vs_baseline": {
+      "passed": true,
+      "detail": "before={'gov_etl_runs': 1313, 'gov_quality_results': 1322, 'gov_rca_reports': 5, 'gov_rca_reports_prod': 2, 'gov_rca_reports_latest_prod_id': 2} after={'gov_etl_runs': 1313, 'gov_quality_results': 1322, 'gov_rca_reports': 5, 'gov_rca_reports_prod': 2, 'gov_rca_reports_latest_prod_id': 2}"
+    },
+    "pg_rca_reports_5_rows_baseline": {
+      "passed": true,
+      "detail": "{\"gov_etl_runs\": 1313, \"gov_quality_results\": 1322, \"gov_rca_reports\": 5, \"gov_rca_reports_prod\": 2, \"gov_rca_reports_latest_prod_id\": 2}"
+    },
+    "pg_etl_and_quality_counts_baseline": {
+      "passed": true,
+      "detail": "{\"gov_etl_runs\": 1313, \"gov_quality_results\": 1322, \"gov_rca_reports\": 5, \"gov_rca_reports_prod\": 2, \"gov_rca_reports_latest_prod_id\": 2}"
+    },
+    "recon_total_payment_15081711_48": {
+      "passed": true,
+      "detail": "{\"pg_order_items_price_plus_freight\": \"15081711.48\", \"mssql_order_payments_payment_value\": \"15081711.48\", \"dwd_total_item_amount\": \"15081711.48\", \"dwd_total_payment_value\": \"15081711.48\", \"ads_total_payment_value\": \"15081711.48\", \"ads_gmv_delivered\": \"14576143.85\", \"expected_total_payment\": \"15081711.48\", \"expected_gmv\": \"14576143.85\", \"diff\": \"0.00\"}"
+    },
+    "recon_diff_0_00": {
+      "passed": true,
+      "detail": "0.00"
+    },
+    "recon_gmv_14576143_85": {
+      "passed": true,
+      "detail": "14576143.85"
+    },
+    "quality_gate_exit_0": {
+      "passed": true,
+      "detail": 0
+    },
+    "quality_gate_37_of_37_pass": {
+      "passed": true,
+      "detail": "{\"total_rules_configured\": 37, \"evaluated_rules\": 37, \"passed\": 37, \"warn_failed\": 0, \"block_failed\": 0, \"skipped_rules\": 0}"
+    },
+    "quality_gate_no_pg_write": {
+      "passed": true,
+      "detail": false
+    },
+    "quality_gate_mssql_live_provider": {
+      "passed": true,
+      "detail": "mssql_live"
+    },
+    "http_index_200": {
+      "passed": true,
+      "detail": 200
+    },
+    "http_healthz_200_ok": {
+      "passed": true,
+      "detail": "200 'ok'"
+    },
+    "http_api_health_200_ok": {
+      "passed": true,
+      "detail": 200
+    },
+    "http_overview_200": {
+      "passed": true,
+      "detail": 200
+    },
+    "http_overview_quality_all_pass_health_100": {
+      "passed": true,
+      "detail": "rule_count=36 passed=36"
+    },
+    "http_overview_latest_rca_prod": {
+      "passed": true,
+      "detail": 2
+    },
+    "repo_no_forbidden_tracked_files": {
+      "passed": true,
+      "detail": "[]"
+    },
+    "repo_no_tracked_file_over_10mb": {
+      "passed": true,
+      "detail": "[]"
+    },
+    "repo_no_secret_pattern_hits": {
+      "passed": true,
+      "detail": "[]"
+    },
+    "env_ignored_by_gitignore": {
+      "passed": true,
+      "detail": true
+    }
+  },
+  "errors": [],
+  "containers": [
+    {
+      "name": "pg-meta-source",
+      "container_id": "ffd8afd1f200",
+      "pre_rebuild_container_id": "042d109ed7b1",
+      "rebuilt_since_baseline": true,
+      "image": "postgres:16",
+      "image_id": "ecbbbb045309",
+      "status": "running",
+      "health": "healthy",
+      "restart_count": null,
+      "started_at": "2026-12-23T07:31:19.645886132Z",
+      "mem_limit_bytes": 751619276,
+      "mem_limit_gib": 0.7,
+      "expected_mem_limit_gib": 0.7,
+      "port_bindings": [
+        {
+          "container_port": "5432/tcp",
+          "host_ip": "127.0.0.1",
+          "host_port": "5432"
+        }
+      ],
+      "loopback_127_0_0_1_only": true
+    },
+    {
+      "name": "mssql-source",
+      "container_id": "01f4f09f593c",
+      "pre_rebuild_container_id": "fdddd0c4915b",
+      "rebuilt_since_baseline": true,
+      "image": "mcr.microsoft.com/mssql/server:2022-latest",
+      "image_id": "aa8b3d8c1fcf",
+      "status": "running",
+      "health": "healthy",
+      "restart_count": null,
+      "started_at": "2026-12-23T07:31:19.885196968Z",
+      "mem_limit_bytes": 2147483648,
+      "mem_limit_gib": 2.0,
+      "expected_mem_limit_gib": 2.0,
+      "port_bindings": [
+        {
+          "container_port": "1433/tcp",
+          "host_ip": "127.0.0.1",
+          "host_port": "1433"
+        }
+      ],
+      "loopback_127_0_0_1_only": true
+    },
+    {
+      "name": "mongo-source",
+      "container_id": "855ddf2067cc",
+      "pre_rebuild_container_id": "3eecf3320c99",
+      "rebuilt_since_baseline": true,
+      "image": "mongo:7.0",
+      "image_id": "2e7d41a1f44c",
+      "status": "running",
+      "health": "healthy",
+      "restart_count": null,
+      "started_at": "2026-12-23T07:31:20.140061236Z",
+      "mem_limit_bytes": 858993459,
+      "mem_limit_gib": 0.8,
+      "expected_mem_limit_gib": 0.8,
+      "port_bindings": [
+        {
+          "container_port": "27017/tcp",
+          "host_ip": "127.0.0.1",
+          "host_port": "27017"
+        }
+      ],
+      "loopback_127_0_0_1_only": true
+    },
+    {
+      "name": "mage-etl",
+      "container_id": "b7cff78bffc8",
+      "pre_rebuild_container_id": "3a13036344ae",
+      "rebuilt_since_baseline": true,
+      "image": "mage-etl:t12",
+      "image_id": "2cb3a8e80605",
+      "status": "running",
+      "health": "healthy",
+      "restart_count": null,
+      "started_at": "2026-12-23T07:33:37.096075354Z",
+      "mem_limit_bytes": 4831838208,
+      "mem_limit_gib": 4.5,
+      "expected_mem_limit_gib": 4.5,
+      "port_bindings": [
+        {
+          "container_port": "6789/tcp",
+          "host_ip": "127.0.0.1",
+          "host_port": "6789"
+        }
+      ],
+      "loopback_127_0_0_1_only": true
+    },
+    {
+      "name": "ai-rca",
+      "container_id": "e44d9471c75b",
+      "pre_rebuild_container_id": "1cec91f26d64",
+      "rebuilt_since_baseline": true,
+      "image": "ai-rca-service:t9",
+      "image_id": "5f6b3f384aea",
+      "status": "running",
+      "health": "healthy",
+      "restart_count": null,
+      "started_at": "2026-12-23T07:31:25.394088065Z",
+      "mem_limit_bytes": 1610612736,
+      "mem_limit_gib": 1.5,
+      "expected_mem_limit_gib": 1.5,
+      "port_bindings": [
+        {
+          "container_port": "8000/tcp",
+          "host_ip": "127.0.0.1",
+          "host_port": "8000"
+        }
+      ],
+      "loopback_127_0_0_1_only": true
+    },
+    {
+      "name": "web-dashboard",
+      "container_id": "0ecbc0c19625",
+      "pre_rebuild_container_id": "bc0a68d829d0",
+      "rebuilt_since_baseline": true,
+      "image": "web-dashboard:t10",
+      "image_id": "cd6cbe35089b",
+      "status": "running",
+      "health": "healthy",
+      "restart_count": null,
+      "started_at": "2026-12-23T07:31:31.155234796Z",
+      "mem_limit_bytes": 536870912,
+      "mem_limit_gib": 0.5,
+      "expected_mem_limit_gib": 0.5,
+      "port_bindings": [
+        {
+          "container_port": "80/tcp",
+          "host_ip": "127.0.0.1",
+          "host_port": "8080"
+        }
+      ],
+      "loopback_127_0_0_1_only": true
+    }
+  ],
+  "stack_memory_and_ports": {
+    "mem_limit_total_bytes": 10737418239,
+    "mem_limit_total_gib": 10.0,
+    "budget_gib": 10.0,
+    "within_budget_bytes_diff": -1,
+    "stack_budget_ok": true,
+    "all_six_healthy": true,
+    "all_six_ports_loopback_only": true
+  },
+  "docker_ps_ports": [
+    "mage-etl|127.0.0.1:6789->6789/tcp",
+    "web-dashboard|127.0.0.1:8080->80/tcp",
+    "ai-rca|127.0.0.1:8000->8000/tcp",
+    "mongo-source|127.0.0.1:27017->27017/tcp",
+    "pg-meta-source|127.0.0.1:5432->5432/tcp",
+    "mssql-source|127.0.0.1:1433->1433/tcp"
+  ],
+  "mage_etl_baked_runtime": {
+    "image": "mage-etl:t12",
+    "image_id": "2cb3a8e80605",
+    "image_created": "2026-12-23T07:33:20.25563954Z",
+    "java_version_line": "openjdk version \"17.0.21.1\" 2026-11-17",
+    "java_exit_code": 0,
+    "python": "3.10.19",
+    "packages": {
+      "pyspark": "3.5.3",
+      "pytest": "9.2.0",
+      "py4j": "0.10.9.7",
+      "xgboost": "2.1.4",
+      "shap": "0.49.1",
+      "numba": "0.68.1",
+      "llvmlite": "0.50.0",
+      "fastapi": "0.162.5",
+      "sqlglot": "30.41.0",
+      "chromadb": "1.5.9",
+      "pyarrow": "23.0.0",
+      "pandas": "1.5.3",
+      "numpy": "1.26.4",
+      "pyodbc": "4.0.35",
+      "psycopg2": "2.9.3",
+      "pymongo": "4.3.3",
+      "scikit-learn": "1.7.2",
+      "scipy": "1.15.3",
+      "openai": "1.82.0",
+      "httpx": "0.27.2"
+    },
+    "pyspark_import": {
+      "exit_code": 0,
+      "stdout": "pyspark_import_ok 3.5.3",
+      "stderr_tail": ""
+    }
+  },
+  "integrity": {
+    "warehouse": {
+      "tree_sha256": "6eabb5b4026a3671668f9bb1c37361cd7f4adfff7d56faf04ca5b3cee49312d7",
+      "total_data_files": 2165,
+      "total_data_bytes": 114710550,
+      "layers": {
+        "ods": {
+          "exists": true,
+          "files": 725,
+          "bytes": 79376537,
+          "partition_dirs": 725
+        },
+        "dwd": {
+          "exists": true,
+          "files": 360,
+          "bytes": 30221466,
+          "partition_dirs": 180
+        },
+        "dws": {
+          "exists": true,
+          "files": 360,
+          "bytes": 3019967,
+          "partition_dirs": 180
+        },
+        "ads": {
+          "exists": true,
+          "files": 720,
+          "bytes": 2092580,
+          "partition_dirs": 360
+        }
+      },
+      "state_files_count": 2,
+      "state_has_metastore_db": false
+    },
+    "warehouse_matches_baseline": true,
+    "pg_counts": {
+      "gov_etl_runs": 1313,
+      "gov_quality_results": 1322,
+      "gov_rca_reports": 5,
+      "gov_rca_reports_prod": 2,
+      "gov_rca_reports_latest_prod_id": 2
+    },
+    "pg_matches_baseline": true
+  },
+  "reconciliation": {
+    "pg_order_items_price_plus_freight": "15081711.48",
+    "mssql_order_payments_payment_value": "15081711.48",
+    "dwd_total_item_amount": "15081711.48",
+    "dwd_total_payment_value": "15081711.48",
+    "ads_total_payment_value": "15081711.48",
+    "ads_gmv_delivered": "14576143.85",
+    "expected_total_payment": "15081711.48",
+    "expected_gmv": "14576143.85",
+    "diff": "0.00"
+  },
+  "quality_gate": {
+    "exit_code": 0,
+    "wall_sec": 17.09,
+    "run_id": "prod-full-20261223153503-54ed32",
+    "dt": "2026-12-21",
+    "decision": "PASS",
+    "source_provider_used": "mssql_live",
+    "pg_enabled": false,
+    "data_source_tag": "SYNTHETIC_OLIST_SCHEMA",
+    "summary": {
+      "total_rules_configured": 37,
+      "evaluated_rules": 37,
+      "passed": 37,
+      "warn_failed": 0,
+      "block_failed": 0,
+      "skipped_rules": 0
+    }
+  },
+  "http_e2e": {
+    "index": {
+      "status": 200,
+      "ms": 17.72,
+      "contains_app_mount": true,
+      "bytes": 813
+    },
+    "healthz": {
+      "status": 200,
+      "ms": 1.62,
+      "body": "ok"
+    },
+    "api_health": {
+      "status": 200,
+      "ms": 2.93,
+      "body_status": "ok",
+      "kb_chunks": 45
+    },
+    "overview_2026_12_21": {
+      "status": 200,
+      "ms": 397.08,
+      "keys": [
+        "dt",
+        "etl_runs",
+        "generated_at",
+        "latest_rca",
+        "quality_scores",
+        "spark_benchmark",
+        "trend_series"
+      ],
+      "quality": {
+        "dt": "2026-12-21",
+        "overall_health": 100.0,
+        "rule_count": 36,
+        "passed_count": 36
+      },
+      "etl_runs_count": 40,
+      "latest_rca": {
+        "report_id": 2,
+        "mode": "RULE_FALLBACK",
+        "guardrail_status": "TIMEOUT_FALLBACK",
+        "record_class": "PROD"
+      },
+      "trend_days": 30
+    }
+  },
+  "repo_hygiene": {
+    "tracked_file_count": 141,
+    "forbidden_tracked_hits": [],
+    "large_tracked_files_over_10mb": [],
+    "secret_pattern_hits": [],
+    "secret_placeholder_matches_ignored": [
+      {
+        "file": "ai-rca-service/verify_t9.py",
+        "rule": "openai_or_sk_key",
+        "match_head": "sk-t9-verify-valid-key-0..."
+      },
+      {
+        "file": "ai-rca-service/verify_t9.py",
+        "rule": "openai_or_sk_key",
+        "match_head": "sk-t9-verify-valid-key-0..."
+      },
+      {
+        "file": "ai-rca-service/verify_t9.py",
+        "rule": "openai_or_sk_key",
+        "match_head": "sk-t9-verify-valid-key-0..."
+      },
+      {
+        "file": "ai-rca-service/verify_t9.py",
+        "rule": "openai_or_sk_key",
+        "match_head": "sk-t9-verify-valid-key-0..."
+      },
+      {
+        "file": "ai-rca-service/verify_t9.py",
+        "rule": "openai_or_sk_key",
+        "match_head": "sk-t9-verify-valid-key-0..."
+      },
+      {
+        "file": "ai-rca-service/verify_t9.py",
+        "rule": "openai_or_sk_key",
+        "match_head": "sk-t9-verify-valid-key-0..."
+      }
+    ],
+    "working_tree_status_lines": [
+      " M docker-compose.yml",
+      "?? docker/",
+      "?? docs/t12_mock_interview_10qa.md",
+      "?? docs/t12_resume_star.md",
+      "?? logs/t12_final_acceptance.json",
+      "?? logs/t12_pre_rebuild_baseline.json",
+      "?? tests/test_t12_freeze_contract.py",
+      "?? web-dashboard/verify_t12.py",
+      "?? web-dashboard/verify_t12_resource.py",
+      "?? web-dashboard/verify_t12_tests.py"
+    ],
+    "working_tree_clean": false,
+    "tracked_demo_gif_bytes": 7998265,
+    "gitignore_ignores_env": true
+  },
+  "repo_hygiene_notes": {
+    "secret_placeholder_matches_ignored_count": 6,
+    "secret_placeholder_matches_ignored_sample": [
+      {
+        "file": "ai-rca-service/verify_t9.py",
+        "rule": "openai_or_sk_key",
+        "match_head": "sk-t9-verify-valid-key-0..."
+      },
+      {
+        "file": "ai-rca-service/verify_t9.py",
+        "rule": "openai_or_sk_key",
+        "match_head": "sk-t9-verify-valid-key-0..."
+      },
+      {
+        "file": "ai-rca-service/verify_t9.py",
+        "rule": "openai_or_sk_key",
+        "match_head": "sk-t9-verify-valid-key-0..."
+      }
+    ],
+    "note": "ai-rca-service/verify_t9.py 中的 sk-t9-verify-valid-key-000N 为单测显式占位假 Key（用于验证占位 Key 自动降级），不是真实密钥"
+  },
+  "summary": {
+    "checks_passed": 55,
+    "checks_total": 55,
+    "all_passed": true,
+    "errors": 0
+  },
+  "finished_at": "2026-12-23T15:35:19+08:00"
+}

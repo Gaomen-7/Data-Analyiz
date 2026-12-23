@@ -1,6 +1,6 @@
 # BigData Governance · AI-Ops 治理平台
 
-> 面向 Olist 表结构电商场景的**端到端大数据治理与 AI 根因分析（RCA）平台**：三源异构库抽取 → 分层数仓（ODS / DWD / DWS / ADS）→ 六维质量门禁与脏数据阻断 → Spark 倾斜调优 A/B → XGBoost 异常检测 + TreeSHAP 归因 → 限源 RAG 与 sqlglot 安全护栏的 AI-RCA 服务 → Vue3 四视图治理看板。全栈本地 `docker compose` 一键拉起，**6 容器 `mem_limit` 精确封顶 10.0 GiB**。
+> 面向 Olist 表结构电商场景的**端到端大数据治理与 AI 根因分析（RCA）平台**：三源异构库抽取 → 分层数仓（ODS / DWD / DWS / ADS）→ 六维质量门禁与脏数据阻断 → Spark 倾斜调优 A/B → XGBoost 异常检测 + TreeSHAP 归因 → 限源 RAG 与 sqlglot 安全护栏的 AI-RCA 服务 → Vue3 四视图治理看板。全栈本地 `docker compose` 一键拉起，**6 容器 `mem_limit` 精确封顶 10.0 GiB**；`mage-etl` 镜像由仓库内 `docker/mage-etl/Dockerfile` 固化（Java 17 + PySpark 3.5.3 + pytest + ML/测试依赖，可重建），6 服务宿主端口统一仅绑定 `127.0.0.1:`。
 
 > **数据来源声明（必读）**
 > - 仓库全部订单 / 支付 / 评价 / 商品等业务数据均为按 Olist 表结构生成的**脱敏仿真数据 `SYNTHETIC_OLIST_SCHEMA`**（`seed=42`、`scale=1.0`、180 个日分区 `2026-06-25` ~ `2026-12-21`），**不是真实 Olist 交易统计**；`init_sources.py --mode raw` 可切换为真实 CSV（届时标注 `OLIST_RAW_CSV`）。
@@ -15,7 +15,7 @@
 
 ## 1. 核心实测结果一览
 
-| 能力域 | 实测结果（截止 T11，2026-12-23） | 证据 |
+| 能力域 | 实测结果（截止 T12 代码冻结，2026-12-23） | 证据 |
 | :--- | :--- | :--- |
 | 数据源与 ODS | 3 源库（PostgreSQL 16 / SQL Server 2022 / MongoDB 7）9 张表；`orders` 100,000、`order_items` 114,191、`order_payments` 105,315、`order_reviews` 98,721；ODS 180 分区全量抽取 72.02s（T2 造数 98.72s） | `logs/t2_source_stats.json`、`logs/t3_ods_stats.json` |
 | 分层数仓 | `dwd_order_wide` **100,000 行**（180 分区）、`dwd_order_quarantine` 0 行、`dws_seller_daily` 50,136 行、`ads_order_daily` 180 行、`ads_payment_daily` 720 行；T4 全量构建 350.98s（`local[2]`，`driver.memory=1536m`） | `logs/t4_dwd_stats.json` |
@@ -27,7 +27,8 @@
 | AI-RCA 服务 | 默认无 Key：`mode=RULE_FALLBACK`、`guardrail_status=TIMEOUT_FALLBACK`、`fallback_reason=llm_not_configured`，附 `[DOC]/[SOP]/[CASE]` 引用；降级开关 `demo_fallback_switch_active` 开/关可演示；非 `dwd_order_wide` 表返回 `MINIMAL_EVIDENCE` 不借用 TreeSHAP | `logs/t9_acceptance_stats.json`、`logs/t11_acceptance_stats.json` |
 | 治理看板 | Vue3 + Vite + ECharts + Element Plus 中文 locale，四视图同页 + 归因抽屉 + 演示降级开关；T10 无头 Chrome 41/41、T11 端到端 **60/60**；Nginx `/api` 反代读超时 45s | `logs/t10_ui_check.json`、`logs/t11_acceptance_stats.json` |
 | 全栈压测与资源 | 8 并发 × 36 轮 = **288 请求全部 HTTP 200**，26.54 rps（10.85s）；10x Spark 压测时全栈 6 容器峰值 **4.208 GiB / 10.0 GiB（42.08%）**；HTTP 压测窗口峰值 **2.842 GiB（28.42%）**；任意容器峰值均 < 85% 限额 | `logs/t11_resource_peak.json`、`logs/t11_skew_resource_peak.json` |
-| 自动化测试 | 宿主机 `pytest tests -q`：**199 passed, 2 skipped**；`ai-rca` 容器 `pytest /app/tests -q`：**189 passed, 12 skipped**；前端 `npm test`：**5 文件 31 passed** | 本轮 T11 实测 |
+| 自动化测试（四端） | 宿主机 `pytest tests -q`：**205 passed, 2 skipped**；`ai-rca` 容器：**189 passed, 18 skipped**；`mage-etl` 固化容器（含 Spark 集成）：**220 passed, 6 skipped**；前端 `npm test`：**5 文件 31 passed** | `logs/t12_test_results.json` |
+| T12 冻结与加固 | `mage-etl:t12` 镜像由 Dockerfile 固化重建；6 服务宿主端口全部仅监听 **`127.0.0.1`**；6 容器 healthy、`mem_limit` 合计 **10.0 GiB**；重建前后 2,165 个数仓文件 SHA256 树指纹一致、PG 计数不变、对账 diff=0.00、只读门禁 **37/37 PASS**、`/`+`/api/health`+`/api/dashboard/overview` 全 200；仓库无敏感/大体积产物被跟踪 | `logs/t12_final_acceptance.json`、`logs/t12_resource_peak.json` |
 
 ---
 
@@ -77,8 +78,8 @@ flowchart LR
 | 机器学习 | XGBoost 2.1.4 + SHAP（TreeSHAP）+ scikit-learn | 9 维日级特征；`ai-rca-service/ml/*` |
 | AI-RCA | FastAPI + ChromaDB + 确定性字符 n-gram 词向量 + sqlglot 30.x + OpenAI 兼容客户端（可选） | 无 API Key / 超时 / 熔断自动 `RULE_FALLBACK` |
 | 前端 | Vue 3 + Vite 6 + ECharts + Element Plus（中文 locale） | 零外网 CDN/字体；`src/api/client.js` 统一 `DRILL` 头与 40s 超时 |
-| 部署 | Docker Compose（6 容器，合计 10.0 GiB）、Nginx 1.27-alpine 静态托管 + `/api` 反代 | 全容器 healthcheck；web 多阶段构建（`node:22-alpine` → nginx） |
-| 测试 | pytest 9.x（宿主机 + 容器）、Vitest 5.x、Playwright-core 无头 Chrome 验收 | 199 + 189 + 31 项自动化测试；脚本化验收证据 |
+| 部署 | Docker Compose（6 容器，合计 10.0 GiB；宿主端口全部绑定 `127.0.0.1:`）、Nginx 1.27-alpine 静态托管 + `/api` 反代 | 全容器 healthcheck；`mage-etl:t12` 由 `docker/mage-etl/Dockerfile` 构建固化（Java 17 + PySpark 3.5.3 + pytest + ML/测试依赖）；web 多阶段构建（`node:22-alpine` → nginx） |
+| 测试 | pytest 9.x（宿主机 + ai-rca 容器 + mage-etl 固化容器含 Spark 集成）、Vitest 5.x、Playwright-core 无头 Chrome 验收 | 四端合计 **205 + 189 + 220 + 31** 项自动化测试通过；脚本化验收证据 |
 
 ---
 
@@ -93,17 +94,19 @@ flowchart LR
 
 ```powershell
 # 仓库根目录；.env 可用 .env.example 复制（默认值即可离线运行）
-docker compose up -d
+# mage-etl 镜像（mage-etl:t12）由仓库内 docker/mage-etl/Dockerfile 固化构建，可随时重建；其余 5 服务用本地已有镜像
+docker compose up -d --build
 docker ps --format 'table {{.Names}}\t{{.Status}}\t{{.Ports}}'
 # 期望 6 个容器全部 Up (healthy)：pg-meta-source、mssql-source、mongo-source、mage-etl、ai-rca、web-dashboard
+# 且端口列均为 127.0.0.1:<端口>-><容器端口>/tcp（仅本机可访问，不暴露到局域网）
 ```
 
-| 服务 | 地址 | 说明 |
+| 服务 | 地址（仅本机回环） | 说明 |
 | :--- | :--- | :--- |
-| 治理看板 | <http://localhost:8080> | Nginx 静态站点 + `/api` 反代 `ai-rca` |
-| AI-RCA API | <http://localhost:8000>（`/docs` 可看 OpenAPI） | `GET /health`、`POST /api/rca/analyze`、`GET /api/dashboard/overview` |
-| Mage UI | <http://localhost:6789> | ETL 管道编排界面 |
-| PostgreSQL / SQL Server / MongoDB | 5432 / 1433 / 27017 | 库名均为 `bigdata_gov`，凭据见 `.env` |
+| 治理看板 | <http://127.0.0.1:8080>（`http://localhost:8080` 等价） | Nginx 静态站点 + `/api` 反代 `ai-rca` |
+| AI-RCA API | <http://127.0.0.1:8000>（`/docs` 可看 OpenAPI） | `GET /health`、`POST /api/rca/analyze`、`GET /api/dashboard/overview` |
+| Mage UI | <http://127.0.0.1:6789> | ETL 管道编排界面 |
+| PostgreSQL / SQL Server / MongoDB | `127.0.0.1:5432` / `127.0.0.1:1433` / `127.0.0.1:27017` | 库名均为 `bigdata_gov`，凭据见 `.env` |
 
 ### 4.3 初始化数据（可选，仓库镜像不含 `warehouse_hdfs/`）
 
@@ -127,10 +130,19 @@ docker exec mage-etl bash -lc 'cd /home/src && python -m etl.quality.quality_gat
 .\.venv\Scripts\python.exe -m pytest tests -q
 # 容器内全量单测（tests/ 已只读挂载进 ai-rca）
 docker exec ai-rca python -m pytest /app/tests -q -p no:cacheprovider
+# mage-etl 固化容器全量单测（含 Spark 集成；自动打包仓库测试子集进容器 /tmp，跑完清理）
+.\.venv\Scripts\python.exe web-dashboard\verify_t12_tests.py --only mage-etl
 # 前端单测
 Push-Location web-dashboard; npm test; Pop-Location
 
-# T11 端到端验收（60 项检查：6 容器 / 反代接口 / 37 条门禁 / 跨源对账 / 降级 / PG 隔离）
+# T12 代码冻结终验（6 容器 healthy / 127.0.0.1 端口 / 10.0 GiB / 数仓指纹与基线一致 / 37 条门禁 / 对账 / HTTP / 仓库洁净）
+.\.venv\Scripts\python.exe web-dashboard\verify_t12.py
+# T12 终验资源采样（6 容器健康+端口+48 只读请求下 docker stats 峰值 + PG 零污染）
+.\.venv\Scripts\python.exe web-dashboard\verify_t12_resource.py
+# T12 四端全量测试采集（host / ai-rca / mage-etl / web；写 logs/t12_test_results.json）
+.\.venv\Scripts\python.exe web-dashboard\verify_t12_tests.py
+
+# T11 端到端验收（60 项检查：6 容器 / 反代接口 / 37 条门禁 / 跨源对账 / 降级 / PG 隔离；T12 重建容器后需加 --rebuild-expectation t12 复跑）
 .\.venv\Scripts\python.exe web-dashboard\verify_t11.py
 # T11 扩量并发压测 + 6 容器 docker stats 峰值（8 并发 × 36 轮 = 288 请求）
 .\.venv\Scripts\python.exe web-dashboard\verify_t11_resource.py
@@ -144,7 +156,8 @@ Push-Location web-dashboard; npm test; Pop-Location
 
 ```text
 .
-├── docker-compose.yml            # 6 容器编排（mem_limit 10.0 GiB 封顶、healthcheck、data-net）
+├── docker-compose.yml            # 6 容器编排（mem_limit 10.0 GiB 封顶、6 端口仅绑定 127.0.0.1、healthcheck、data-net）
+├── docker/mage-etl/              # T12 mage-etl 固化镜像：Dockerfile + requirements.txt（pyspark/pytest/xgboost/shap）+ requirements-test.txt（fastapi/sqlglot/chromadb/click）
 ├── .env.example                  # 凭据/可选 LLM 配置模板（.env 不入库）
 ├── etl/
 │   ├── ingestion/                # init_sources.py（三源仿真造数）、ods_ingest.py（ODS 抽取）
@@ -162,10 +175,10 @@ Push-Location web-dashboard; npm test; Pop-Location
 │   ├── src/api/client.js         # 真实接口客户端（DRILL 头、40s 超时）
 │   ├── nginx.conf / Dockerfile   # 静态托管 + /api 反代（proxy_read_timeout 45s）
 │   ├── tests/                    # Vitest 单测（5 文件 31 项）
-│   └── verify_t10*.py|cjs、verify_t11*.py、capture_t11_demo.cjs、build_demo_gif.py
-├── docs/                         # SRS / HLD / 功能设计 / 指标字典 / 故障案例 / 治理 SOP / 任务 DAG / 交接 / demo GIF
-├── logs/                         # 各节点实测证据 JSON（t2 ~ t11、ml_eval_metrics.json 等）
-├── tests/                        # pytest 全量单测（13 个测试模块 + conftest.py，含 T11 审计修复回归）
+│   └── verify_t10*.py|cjs、verify_t11*.py、verify_t12*.py、capture_t11_demo.cjs、build_demo_gif.py
+├── docs/                         # SRS / HLD / 功能设计 / 指标字典 / 故障案例 / 治理 SOP / 任务 DAG / 交接 / demo GIF / T12 简历 STAR 与 10 问模拟面试
+├── logs/                         # 各节点实测证据 JSON（t2 ~ t12、ml_eval_metrics.json 等）
+├── tests/                        # pytest 全量单测（14 个测试模块 + conftest.py，含 T11 审计修复与 T12 冻结契约）
 └── warehouse_hdfs/               # 本地数仓（ODS/DWD/DWS/ADS Parquet + 水位线/状态，gitignore）
 ```
 
@@ -324,12 +337,12 @@ T11 通过 `web-dashboard/verify_t11.py` 重新逐项实算：`diff = 0.00`（�
 | 容器 | 镜像/角色 | `mem_limit` | `cpus` | 健康检查 |
 | :--- | :--- | ---: | ---: | :--- |
 | `mssql-source` | SQL Server 2022（支付源库） | 2.0 GiB | 2 | sqlcmd SELECT 1 |
-| `mage-etl` | Mage OSS + PySpark 3.5.3（ETL/质量/压测） | 4.5 GiB | 4 | `:6789/api/statuses` |
+| `mage-etl` | `mage-etl:t12`（仓库 Dockerfile 固化：Mage OSS + Java 17 + PySpark 3.5.3 + pytest/ML/测试依赖） | 4.5 GiB | 4 | `:6789/api/statuses` |
 | `ai-rca` | FastAPI AI-RCA 服务 | 1.5 GiB | 1 | `:8000/health` |
 | `mongo-source` | MongoDB 7（评价/属性/地域，WiredTiger 缓存 0.25G） | 0.8 GiB | 1 | `ping` |
 | `pg-meta-source` | PostgreSQL 16（订单源 + 治理元库） | 0.7 GiB | 1 | `pg_isready` |
 | `web-dashboard` | Nginx 1.27 + Vue3 静态看板 | 0.5 GiB | 1 | `/healthz` |
-| **合计** | — | **10.0 GiB** | 10 | 6/6 healthy |
+| **合计** | 全部仅监听 `127.0.0.1:`（5432 / 1433 / 27017 / 6789 / 8000 / 8080） | **10.0 GiB** | 10 | 6/6 healthy |
 
 ### 12.2 HTTP 扩量并发压测（`logs/t11_resource_peak.json`）
 
@@ -357,8 +370,18 @@ T11 通过 `web-dashboard/verify_t11.py` 重新逐项实算：`diff = 0.00`（�
 | **全栈合计** | **10.0 GiB** | **2,910.07 MiB = 2.842 GiB** | **28.42%** | **4,309.30 MiB = 4.208 GiB** | **42.08%** |
 
 - 所有容器峰值均低于 85% 红线；`mage-etl` 46.78% 远低于 T6/T7 收紧的 80% 守卫线（T5 峰值 44.39%，T11 10x 46.78%）。
-- 预算/隔离核验：4 个基础容器（pg / mssql / mongo / mage-etl）container_id 与 T10 证据完全一致（未重建）；`ai-rca` 与 `web-dashboard` 仅因 T10 审计修复 #1/#2/#4 按 `docker compose up -d --no-deps ai-rca web` 重建，`mem_limit` 全部未改。
+- 预算/隔离核验（T11 当时）：4 个基础容器（pg / mssql / mongo / mage-etl）container_id 与 T10 证据完全一致（未重建）；`ai-rca` 与 `web-dashboard` 仅因 T10 审计修复 #1/#2/#4 按 `docker compose up -d --no-deps ai-rca web` 重建，`mem_limit` 全部未改。
 - 端到端回归（`logs/t11_acceptance_stats.json`）：**60/60 检查通过**，`errors=[]`；质量门禁 37/37 PASS；对账 diff 0.00；压测产生的 `t11-load-*`/`t11-e2e-*` DRILL 记录已全部清理，PG 基线保持 `gov_rca_reports PROD=2 / 共 5 行`、`gov_etl_runs=1313`、`gov_quality_results=1322`。
+
+### 12.4 T12 代码冻结终验（镜像固化 + 端口加固 + 数据无损）
+
+- **镜像固化**：`docker/mage-etl/Dockerfile`（`FROM mageai/mageai:latest` + apt `openjdk-17-jre-headless` + pip 固定版本）构建 `mage-etl:t12`（8.48 GB）；`docker-compose.yml` 的 `mage-etl` 改为 `build: ./docker/mage-etl`（`mem_limit: 4.5g` 未变）。构建期 import 自检通过，独立冒烟容器实测 Java `17.0.21.1` + PySpark 3.5.3 真实 Job `range(5).count()=5`；**先构建成功再切换重建**，并保留 `mage-etl:rollback-t11` 快照镜像。首次重建踩坑：`chromadb→typer` 将 `click` 升到 8.5.x 导致 Mage CLI 启动报 `TypeError: Secondary flag is not valid for non-boolean flag.`，已在 `requirements-test.txt` 锁回 `click==8.1.8` 后健康启动。
+- **端口加固（T10 审计 #3 闭环）**：6 服务宿主端口全部改为 `127.0.0.1:`；`docker inspect` 校验 6/6 端口绑定 `HostIp=127.0.0.1`、`docker ps` 端口列为 `127.0.0.1:<port>-><container_port>/tcp`。
+- **重建后无损核验**（`logs/t12_final_acceptance.json`，**55/55 通过**）：6 容器全部 running+healthy、总 `mem_limit` 10,737,418,239 bytes（10.0 GiB）；重建前对 2,165 个数仓数据文件做 SHA256 树指纹（`logs/t12_pre_rebuild_baseline.json`），重建后指纹完全一致（`6eabb5b4…9312d7`）；PG 计数不变（`gov_etl_runs=1313`、`gov_quality_results=1322`、`gov_rca_reports=5 / PROD=2`）；跨源对账五处 15,081,711.48（diff=0.00）、GMV 14,576,143.85；固化容器内只读门禁 37/37 PASS（17.24s，exit 0，`mssql_live`）；`/`、`/healthz`、`/api/health`、`/api/dashboard/overview?dt=2026-12-21` 经 `127.0.0.1:8080` 全 200（overview `quality_scores` 为 PG 最近落库的 36/36 PASS、健康度 100，`latest_rca` 为 PROD #2 `RULE_FALLBACK`、30 天趋势、40 条 ETL run）。
+- **终验资源采样**（`logs/t12_resource_peak.json`）：4 并发 × 24 轮 = **96 只读请求全部 200**（2.62s，36.64 rps；overall p50 19.92ms / p95 334.42ms / max 362.69ms）；全栈 6 容器峰值：mssql 1,184.77 MiB（57.85%）、mage-etl 857.10 MiB（18.60%）、ai-rca 166.80 MiB（10.86%）、mongo 84.71 MiB（10.34%）、pg 52.53 MiB（7.33%）、web 20.59 MiB（4.02%），合计 **2,366.5 MiB = 2.311 GiB / 10.0 GiB（23.11%）**，任意容器峰值 < 85% 限额；PG 负载前后计数一致（零写入）。
+- **T11 端到端回归（T12 模式复跑）**：`verify_t11.py --rebuild-expectation t12 --out logs/t12_verify_t11_rerun.json` → **60/60 通过**（6 容器相对 T10 基线全部重建、mem_limit 不变；Nginx 反代/降级/TreeSHAP/37 条只读门禁/对账 diff=0.00/PG 隔离清理全过，压测 DRILL 记录清理后仍为 5 行：2 PROD + 2 VERIFY + 1 DRILL）。
+- **四端全量测试**（`logs/t12_test_results.json`）：宿主机 `205 passed, 2 skipped`；ai-rca 容器 `189 passed, 18 skipped`；**mage-etl 固化容器 `220 passed, 6 skipped`（含 Spark 集成）**；前端 Vitest `5 文件 31 passed`。
+- **仓库安全洁净扫描**：`git ls-files` 141 个受跟踪文件 → `.env`、`.ssh_tunnel/`、真实密钥、`warehouse_hdfs/`、`chroma_db/`、`node_modules/`、`dist/`、`metastore_db/`、`derby.log`、`*.whl` 命中 **0**；>10MB 受跟踪文件 **0**（`demo_60s.gif` 7.63MB 为唯一大文件）；真实密钥特征命中 **0**（`verify_t9.py` 中 6 处 `sk-t9-verify-valid-key-000N` 为单测显式占位假 Key，已单独记录忽略）。
 
 ---
 
@@ -366,8 +389,9 @@ T11 通过 `web-dashboard/verify_t11.py` 重新逐项实算：`diff = 0.00`（�
 
 | 测试/验收 | 命令 | 结果 |
 | :--- | :--- | :--- |
-| 宿主机全量单测 | `.\.venv\Scripts\python.exe -m pytest tests -q` | **199 passed, 2 skipped**（23.60s；2 skipped 为宿主机无 pyspark 的 Spark 集成） |
-| 容器内全量单测 | `docker exec ai-rca python -m pytest /app/tests -q -p no:cacheprovider` | **189 passed, 12 skipped**（19.59s；skipped 为未挂载 `web-dashboard` 的前端契约、需 pyspark 的 Spark 集成等环境相关用例） |
+| 宿主机全量单测 | `.\.venv\Scripts\python.exe -m pytest tests -q` | **205 passed, 2 skipped**（2 skipped 为宿主机无 pyspark 的 Spark 集成；新增 T12 冻结契约 6 项） |
+| ai-rca 容器全量单测 | `docker exec ai-rca python -m pytest /app/tests -q -p no:cacheprovider` | **189 passed, 18 skipped**（skipped 为未挂载 compose/docker/web-dashboard 的契约测试、需 pyspark 的 Spark 集成等环境相关用例） |
+| mage-etl 固化容器全量单测 | `.\.venv\Scripts\python.exe web-dashboard\verify_t12_tests.py --only mage-etl` | **220 passed, 6 skipped**（含 PySpark 集成/倾斜/ML/RAG 护栏；72.75s） |
 | 前端单测 | `cd web-dashboard; npm test` | **5 文件 31 passed**（format 7、labels 7、markdown 6、tooltip 5、client 6） |
 | T2 造数与源库校验 | `etl/ingestion/init_sources.py` | `logs/t2_source_stats.json`（三源对账一致） |
 | T3 ODS 抽取 / 边界幂等 | `mage run ... multi_source_ods_loader` | `logs/t3_ods_stats.json`、`logs/t3_boundary_rerun_stats.json` |
@@ -379,10 +403,15 @@ T11 通过 `web-dashboard/verify_t11.py` 重新逐项实算：`diff = 0.00`（�
 | T9 AI-RCA 验收 | `verify_t9.py` / `verify_t9_resource.py` | `logs/t9_acceptance_stats.json`、`logs/t9_resource_peak.json` |
 | T10 看板验收 | `verify_t10.py` / `verify_t10_resource.py` / `verify_t10_ui.cjs` | `logs/t10_acceptance_stats.json`（55/55）、`logs/t10_resource_peak.json`、`logs/t10_ui_check.json`（41/41） |
 | **T11 端到端与扩量压测** | `verify_t11.py` / `verify_t11_resource.py` / `run_t11_scale_benchmark.py` / `capture_t11_demo.cjs` + `build_demo_gif.py` | `logs/t11_acceptance_stats.json`（**60/60**）、`logs/t11_resource_peak.json`、`logs/t11_skew_benchmark_10x.json`、`logs/t11_skew_resource_peak.json`、`logs/t11_demo_meta.json` |
+| **T12 代码冻结终验** | `verify_t12.py` / `verify_t12_tests.py` / `verify_t12_resource.py` / `verify_t11.py --rebuild-expectation t12`；`pytest tests/test_t12_freeze_contract.py` | `logs/t12_pre_rebuild_baseline.json`、`logs/t12_final_acceptance.json`（**55/55**）、`logs/t12_test_results.json`（四端 205/189/220/31）、`logs/t12_resource_peak.json`、`logs/t12_verify_t11_rerun.json`（**60/60**） |
 
 **关键验收脚本清单（宿主机运行，均内置 docker 路径回退）**
 
-- `web-dashboard/verify_t11.py`：6 容器健康/限额/T10 基线 ID 对比 → Nginx 反代 `/healthz`、`/api/health`、`/api/dashboard/overview`、非法 dt=400 → RCA 默认降级 / `force_fallback` / `ads_order_daily`（MINIMAL_EVIDENCE）→ 演示开关开/关 → `mage-etl` 只读 37 条门禁 → 跨源对账 → PG 定时清理与基线校验。
+- **T12 冻结终验脚本**：
+  - `web-dashboard/verify_t12.py`：`--capture-baseline` 记录重建前 6 容器状态 + 2,165 个数仓文件 SHA256 树指纹 + PG 计数；默认模式核验 6 容器 healthy、6 端口 `127.0.0.1`、10.0 GiB 限额、`mage-etl:t12` 固化运行时（Java/PySpark/依赖版本）、数仓指纹与 PG 计数一致、跨源对账、固化容器内只读 37 条门禁、`127.0.0.1:8080` HTTP 200、仓库敏感/大文件/密钥扫描（55 项检查）。
+  - `web-dashboard/verify_t12_tests.py`：依次跑 host / ai-rca 容器 / mage-etl 固化容器（自动打包仓库测试所需子集进 `/tmp/t12_pytest`，含 Spark 集成）/ 前端 Vitest，解析计数写 `logs/t12_test_results.json`。
+  - `web-dashboard/verify_t12_resource.py`：校验 6 容器 healthy、端口仅 `127.0.0.1`、10.0 GiB 限额；发 48~96 个只读 GET 并后台每 0.5s 采样 `docker stats`，核对 PG 零写入，写 `logs/t12_resource_peak.json`。
+- `web-dashboard/verify_t11.py`：6 容器健康/限额/T10 基线 ID 对比 → Nginx 反代 `/healthz`、`/api/health`、`/api/dashboard/overview`、非法 dt=400 → RCA 默认降级 / `force_fallback` / `ads_order_daily`（MINIMAL_EVIDENCE）→ 演示开关开/关 → `mage-etl` 只读 37 条门禁 → 跨源对账 → PG 定时清理与基线校验；T12 全栈重建后可用 `--rebuild-expectation t12` 复跑（6 容器相对 T10 基线均已重建，限额不变）。
 - `web-dashboard/verify_t11_resource.py`：`docker restart ai-rca`（清理页缓存）→ 8 并发 × 36 轮混合压测 → 后台 `docker stats` 采样 → 6 容器峰值与 10 GiB 预算核算 → `t11-%` 清理与 PROD 基线校验。
 - `etl/spark/run_t11_scale_benchmark.py`：`mage-etl` 内顺序执行 10x Baseline / Optimized（独立子进程 + `spark.stop()`，结果只写 `logs/t11_skew_benchmark_10x.json`，校验 T5 证据 SHA256 未被覆盖）+ 全栈资源峰值采样。
 - `web-dashboard/capture_t11_demo.cjs` + `web-dashboard/build_demo_gif.py`：无头 Chrome 真实交互采集约 60s 帧序列（`playwright-core` 临时目录运行，不写入 `package.json`），Pillow 合成 GIF，去掉首屏空白/淡入帧并保持总时长约 60s。
@@ -395,7 +424,7 @@ T11 通过 `web-dashboard/verify_t11.py` 重新逐项实算：`diff = 0.00`（�
 2. **Spark 耗时的规模效应**：当前数据量下 5x/10x 压测的墙钟耗时优化不明显（0.99x），收益主要体现在倾斜消除、Shuffle 量下降与小文件合并；结论不外推到大数据量场景。
 3. **AI 归因默认是确定性降级**：离线无 LLM API Key，所有诊断均为 `RULE_FALLBACK`（`TIMEOUT_FALLBACK`）规则模板 + TreeSHAP + 限源 RAG 引用，**不是大模型生成内容**；配置真实 Key 后 LLM 输出仍须通过 SQL/引用/数值后置校验，否则自动降级。
 4. **XGBoost 满分来自合成数据可分性**：15 个标注异常日特征信号清晰，AUC 1.0 是合成数据上的实测结果，不代表真实生产场景效果；时序 holdout（后 55 天）Recall 0.8 更能反映泛化差距。
-5. **端口暴露**：当前 compose 将 `5432/1433/27017/6789/8000/8080` 映射到宿主 `0.0.0.0`；生产化部署应改为 `127.0.0.1:` 绑定或走内网隔离（计划在 T12 维护窗口统一调整，不在 T11 改动以免影响验收）。
+5. **端口暴露（T12 已收敛）**：6 服务宿主端口已全部统一绑定 `127.0.0.1:`（仅本机回环可访问），不再暴露到局域网；跨机演示请用 SSH 隧道或带鉴权的反代，生产化仍需补 TLS/鉴权/审计，**不要改回全网卡绑定**。
 6. **单机单副本**：FastAPI `--workers 1`、Spark `local[2]`、Mage `local_python`，为 24 GB 单机演示规模；高可用与水平扩展不在本仓库范围内。
 7. **仓库不包含运行产物**：`warehouse_hdfs/`、`data/raw/`、`chroma_db/`、`.env`、`logs/*.log`、`web-dashboard/node_modules/` 均被 `.gitignore` 忽略；`logs/*.json` 结构化实测证据与 `docs/assets/demo_60s.gif` 入库。
 
@@ -418,6 +447,11 @@ T11 通过 `web-dashboard/verify_t11.py` 重新逐项实算：`diff = 0.00`（�
 | `t11_resource_peak.json` | T11 8 并发×36 轮压测延迟分布 + 6 容器峰值 + 预算核算 |
 | `t11_skew_benchmark_10x.json` / `t11_skew_resource_peak.json` | Spark 10x 受控放大 A/B 全量结果 + 容器峰值 + T5 证据未覆盖校验 |
 | `t11_demo_meta.json` | 60s 演示 GIF 元数据、交互记录、演练记录清理说明 |
+| `t12_pre_rebuild_baseline.json` | T12 重建前基线：6 容器 ID/端口/限额、2,165 个数仓文件 SHA256 树指纹、PG 计数 |
+| `t12_final_acceptance.json` | T12 终验 55/55：容器健康/127.0.0.1 端口/10.0 GiB/镜像固化运行时/数据无损/对账/37 条门禁/HTTP/仓库洁净扫描 |
+| `t12_test_results.json` | T12 四端全量测试：host 205 passed / ai-rca 189 passed / mage-etl(含 Spark) 220 passed / web 31 passed |
+| `t12_resource_peak.json` | T12 只读负载 96/96 HTTP 200 + 6 容器健康/端口/限额/副本峰值 + PG 零写入 |
+| `t12_verify_t11_rerun.json` | T12 重建后 T11 端到端回归复跑（`--rebuild-expectation t12`）：60/60 通过 |
 
 ---
 
@@ -431,7 +465,9 @@ T11 通过 `web-dashboard/verify_t11.py` 重新逐项实算：`diff = 0.00`（�
 - [`docs/governance_sop.md`](docs/governance_sop.md) — 8 条治理处置 SOP `[SOP-001]~[SOP-008]`（RAG 引用源）
 - [`docs/task_dag.md`](docs/task_dag.md) — 任务 DAG 与各节点交付物
 - [`docs/git_init_and_workflow.md`](docs/git_init_and_workflow.md) — Git 工作流与提交规范
-- [`docs/handoff_2026-12-22.md`](docs/handoff_2026-12-22.md) — 阶段交接与全流程命令备忘
+- [`docs/handoff_2026-12-22.md`](docs/handoff_2026-12-22.md) — 阶段交接与全流程命令备忘（含 T12 收尾与维护窗口记录）
+- [`docs/t12_resume_star.md`](docs/t12_resume_star.md) — T12 最终简历 STAR 定稿（可直接粘贴条目 + 2 分钟口述稿 + 数字速查 + 诚实边界）
+- [`docs/t12_mock_interview_10qa.md`](docs/t12_mock_interview_10qa.md) — T12 10 问模拟面试复盘（30 秒骨架 / 讲稿 / 追问与诚实边界）
 
 ---
 

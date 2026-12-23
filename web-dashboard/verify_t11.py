@@ -174,9 +174,11 @@ def cleanup_t11_reports() -> dict[str, Any]:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--base-url", default=os.environ.get("WEB_BASE_URL", "http://localhost:8080"))
+    parser.add_argument("--base-url", default=os.environ.get("WEB_BASE_URL", "http://127.0.0.1:8080"))
     parser.add_argument("--out", default=str(_LOGS_DIR / "t11_acceptance_stats.json"))
     parser.add_argument("--t10-evidence", default=str(_LOGS_DIR / "t10_resource_peak.json"))
+    parser.add_argument("--rebuild-expectation", choices=["t11", "t12"], default="t11",
+                        help="t11=原语义（T10 基建 4 容器未重建、ai-rca/web 重建）；t12=T12 维护窗口重建后复跑（6 容器相对 T10 基线均已重建，mem_limit 不变）")
     args = parser.parse_args()
     base = args.base_url.rstrip("/")
     run_prefix = f"t11-e2e-{_dt.datetime.now().strftime('%Y%m%d%H%M%S')}"
@@ -196,6 +198,7 @@ def main() -> int:
         "generated_at": now_iso(),
         "web_base_url": base,
         "run_prefix": run_prefix,
+        "rebuild_expectation": args.rebuild_expectation,
         "checks": checks,
         "errors": errors,
     }
@@ -238,7 +241,10 @@ def main() -> int:
         check(f"container_{name}_healthy", state.get("Status") == "running" and health == "healthy", f"status={state.get('Status')} health={health}")
         check(f"container_{name}_mem_limit_{expected_gib}g", round(mem_limit / (1024 ** 3), 3) == expected_gib, f"{mem_limit} bytes")
         check(f"container_{name}_mem_limit_unchanged", entry["mem_limit_unchanged_since_t10"], f"prev={prev.get('mem_limit_bytes')} now={mem_limit}")
-        if name in INFRA_FOUR:
+        if args.rebuild_expectation == "t12":
+            # T12 维护窗口：mage-etl 镜像固化 + 6 服务端口统一 127.0.0.1，全部 6 容器按 compose 重建（数据在卷/宿主机挂载，不丢）
+            check(f"t12_{name}_rebuilt_for_image_and_loopback_ports", entry["rebuilt_in_t11"], f"id={cid} prev={entry['t10_container_id']}")
+        elif name in INFRA_FOUR:
             check(f"infra_{name}_not_rebuilt_in_t11", not entry["rebuilt_in_t11"], f"id={cid} prev={entry['t10_container_id']}")
         else:
             check(f"t11_{name}_rebuilt_for_audit_fix", entry["rebuilt_in_t11"], f"id={cid} prev={entry['t10_container_id']}")

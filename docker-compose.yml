@@ -2,6 +2,9 @@
 # 资源预算依据总设计师 T2 架构决策（全栈 mem_limit 合计 ≤ 10.0 GiB，不改动宿主机 .wslconfig）：
 #   mssql-source 2.0G + mongo-source 0.8G + pg-meta-source 0.7G + mage-etl 4.5G = 8.0G
 #   预留 ai-rca-service 1.5G + web-dashboard 0.5G = 2.0G（T9/T10 加入后合计 10.0G）
+# T12 收尾加固：
+#   1) mage-etl 改为 build ./docker/mage-etl（Java 17 + PySpark 3.5.3 + pytest + ML/测试依赖已固化，不再依赖容器内手工装包）
+#   2) 全部 6 个服务的宿主机端口统一绑定 127.0.0.1:（仅本机可访问，杜绝局域网裸奔；容器间仍走 data-net 内部服务名）
 name: bigdata-governance-ai-ops
 
 services:
@@ -16,7 +19,7 @@ services:
       POSTGRES_DB: ${PG_DB:-bigdata_gov}
       TZ: Asia/Shanghai
     ports:
-      - "${PG_PORT:-5432}:5432"
+      - "127.0.0.1:${PG_PORT:-5432}:5432"
     volumes:
       - pg_data:/var/lib/postgresql/data
     mem_limit: 0.7g
@@ -42,7 +45,7 @@ services:
       MSSQL_AGENT_ENABLED: "false"
       TZ: Asia/Shanghai
     ports:
-      - "${MSSQL_PORT:-1433}:1433"
+      - "127.0.0.1:${MSSQL_PORT:-1433}:1433"
     volumes:
       - mssql_data:/var/opt/mssql
     mem_limit: 2g
@@ -68,7 +71,7 @@ services:
       MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD:-dataops123}
       TZ: Asia/Shanghai
     ports:
-      - "${MONGO_PORT:-27017}:27017"
+      - "127.0.0.1:${MONGO_PORT:-27017}:27017"
     volumes:
       - mongo_data:/data/db
     mem_limit: 0.8g
@@ -83,8 +86,15 @@ services:
       - data-net
 
   # ---------- Mage OSS：ETL 多源抽取编排 / Cron 调度（元数据复用 PostgreSQL 的 mage_metadata 库） ----------
+  # T12：镜像由本仓库 docker/mage-etl/Dockerfile 构建（tag mage-etl:t12），Java 17 + PySpark 3.5.3 + pytest + ML/测试依赖
+  #      全部固化进镜像层，可随时 `docker compose build mage-etl` 重建，不再依赖“容器内手工装包”。
   mage-etl:
-    image: mageai/mageai:latest
+    build:
+      context: ./docker/mage-etl
+      dockerfile: Dockerfile
+      args:
+        PIP_INDEX_URL: ${PIP_INDEX_URL:-https://pypi.tuna.tsinghua.edu.cn/simple}
+    image: mage-etl:t12
     container_name: mage-etl
     restart: unless-stopped
     command: ["/app/run_app.sh", "mage", "start", "mage_project"]
@@ -115,7 +125,7 @@ services:
       ODS_STATS_FILE: /home/src/logs/t3_ods_stats.json
       TZ: Asia/Shanghai
     ports:
-      - "${MAGE_PORT:-6789}:6789"
+      - "127.0.0.1:${MAGE_PORT:-6789}:6789"
     volumes:
       - ./mage_project:/home/src/mage_project
       - ./warehouse_hdfs:/data/hdfs_warehouse
@@ -167,7 +177,7 @@ services:
       RCA_RECORD_CLASS: ${RCA_RECORD_CLASS:-PROD}
       TZ: Asia/Shanghai
     ports:
-      - "${AI_RCA_PORT:-8000}:8000"
+      - "127.0.0.1:${AI_RCA_PORT:-8000}:8000"
     volumes:
       - ./docs:/app/docs:ro
       - ./logs:/app/logs
@@ -204,7 +214,7 @@ services:
     environment:
       TZ: Asia/Shanghai
     ports:
-      - "${WEB_PORT:-8080}:80"
+      - "127.0.0.1:${WEB_PORT:-8080}:80"
     depends_on:
       ai-rca:
         condition: service_healthy

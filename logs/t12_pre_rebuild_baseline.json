@@ -1,0 +1,173 @@
+{
+  "task": "T12",
+  "kind": "pre_rebuild_baseline",
+  "captured_at": "2026-12-23T15:15:57+08:00",
+  "containers": {
+    "pg-meta-source": {
+      "container_id": "042d109ed7b1",
+      "image": "postgres:16",
+      "image_id": "ecbbbb045309",
+      "created": "2026-12-22T09:19:00.999766231Z",
+      "status": "running",
+      "health": "healthy",
+      "mem_limit_bytes": 751619276,
+      "ports": {
+        "5432/tcp": [
+          {
+            "HostIp": "0.0.0.0",
+            "HostPort": "5432"
+          },
+          {
+            "HostIp": "::",
+            "HostPort": "5432"
+          }
+        ]
+      }
+    },
+    "mssql-source": {
+      "container_id": "fdddd0c4915b",
+      "image": "mcr.microsoft.com/mssql/server:2022-latest",
+      "image_id": "aa8b3d8c1fcf",
+      "created": "2026-12-22T09:19:00.937576354Z",
+      "status": "running",
+      "health": "healthy",
+      "mem_limit_bytes": 2147483648,
+      "ports": {
+        "1433/tcp": [
+          {
+            "HostIp": "0.0.0.0",
+            "HostPort": "1433"
+          },
+          {
+            "HostIp": "::",
+            "HostPort": "1433"
+          }
+        ]
+      }
+    },
+    "mongo-source": {
+      "container_id": "3eecf3320c99",
+      "image": "mongo:7.0",
+      "image_id": "2e7d41a1f44c",
+      "created": "2026-12-22T10:04:47.415132259Z",
+      "status": "running",
+      "health": "healthy",
+      "mem_limit_bytes": 858993459,
+      "ports": {
+        "27017/tcp": [
+          {
+            "HostIp": "0.0.0.0",
+            "HostPort": "27017"
+          },
+          {
+            "HostIp": "::",
+            "HostPort": "27017"
+          }
+        ]
+      }
+    },
+    "mage-etl": {
+      "container_id": "3a13036344ae",
+      "image": "mageai/mageai:latest",
+      "image_id": "440970d14b6e",
+      "created": "2026-12-22T09:55:00.473578649Z",
+      "status": "running",
+      "health": "healthy",
+      "mem_limit_bytes": 4831838208,
+      "ports": {
+        "6789/tcp": [
+          {
+            "HostIp": "0.0.0.0",
+            "HostPort": "6789"
+          },
+          {
+            "HostIp": "::",
+            "HostPort": "6789"
+          }
+        ]
+      }
+    },
+    "ai-rca": {
+      "container_id": "1cec91f26d64",
+      "image": "ai-rca-service:t9",
+      "image_id": "5f6b3f384aea",
+      "created": "2026-12-23T06:29:57.258419284Z",
+      "status": "running",
+      "health": "healthy",
+      "mem_limit_bytes": 1610612736,
+      "ports": {
+        "8000/tcp": [
+          {
+            "HostIp": "0.0.0.0",
+            "HostPort": "8000"
+          },
+          {
+            "HostIp": "::",
+            "HostPort": "8000"
+          }
+        ]
+      }
+    },
+    "web-dashboard": {
+      "container_id": "bc0a68d829d0",
+      "image": "web-dashboard:t10",
+      "image_id": "cd6cbe35089b",
+      "created": "2026-12-23T06:30:00.43827464Z",
+      "status": "running",
+      "health": "healthy",
+      "mem_limit_bytes": 536870912,
+      "ports": {
+        "80/tcp": [
+          {
+            "HostIp": "0.0.0.0",
+            "HostPort": "8080"
+          },
+          {
+            "HostIp": "::",
+            "HostPort": "8080"
+          }
+        ]
+      }
+    }
+  },
+  "warehouse": {
+    "tree_sha256": "6eabb5b4026a3671668f9bb1c37361cd7f4adfff7d56faf04ca5b3cee49312d7",
+    "total_data_files": 2165,
+    "total_data_bytes": 114710550,
+    "layers": {
+      "ods": {
+        "exists": true,
+        "files": 725,
+        "bytes": 79376537,
+        "partition_dirs": 725
+      },
+      "dwd": {
+        "exists": true,
+        "files": 360,
+        "bytes": 30221466,
+        "partition_dirs": 180
+      },
+      "dws": {
+        "exists": true,
+        "files": 360,
+        "bytes": 3019967,
+        "partition_dirs": 180
+      },
+      "ads": {
+        "exists": true,
+        "files": 720,
+        "bytes": 2092580,
+        "partition_dirs": 360
+      }
+    },
+    "state_files_count": 2,
+    "state_has_metastore_db": false
+  },
+  "pg_counts": {
+    "gov_etl_runs": 1313,
+    "gov_quality_results": 1322,
+    "gov_rca_reports": 5,
+    "gov_rca_reports_prod": 2,
+    "gov_rca_reports_latest_prod_id": 2
+  }
+}
