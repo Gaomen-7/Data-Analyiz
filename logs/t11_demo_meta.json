@@ -1,0 +1,141 @@
+{
+  "task": "T11",
+  "title": "T11 60 秒离线演示 GIF 元数据（无头 Chrome 真实交互采集 → Pillow 合成）",
+  "generated_at": "2026-12-23T14:46:08+08:00",
+  "gif_path": "docs/assets/demo_60s.gif",
+  "gif_bytes": 7998265,
+  "gif_size": {
+    "width": 1152,
+    "height": 720
+  },
+  "gif_frames": 30,
+  "gif_duration_sec": 60.44,
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "capture_duration_ms": 60691,
+  "raw_frames_captured": 86,
+  "console_errors": [],
+  "page_errors": [],
+  "request_failures": [],
+  "interactions": {
+    "rca_analyze": {
+      "status": 200,
+      "report_id": 314,
+      "mode": "RULE_FALLBACK",
+      "guardrail_status": "TIMEOUT_FALLBACK"
+    },
+    "demo_switch_on": {
+      "status": 200,
+      "report_id": 315,
+      "demo_fallback_active": true,
+      "fallback_reason": "demo_fallback_switch_active"
+    },
+    "demo_switch_off": {
+      "status": 200,
+      "report_id": 316,
+      "demo_fallback_active": false
+    },
+    "dt_switch_1": {
+      "status": 200,
+      "dt": "2026-12-17"
+    },
+    "dt_switch_2": {
+      "status": 200,
+      "dt": "2026-12-21"
+    }
+  },
+  "actions_timeline_ms": [
+    {
+      "name": "initial_load",
+      "t_ms": 1232
+    },
+    {
+      "name": "scroll_quality",
+      "t_ms": 5018
+    },
+    {
+      "name": "scroll_trend_spark",
+      "t_ms": 9520
+    },
+    {
+      "name": "scroll_rca",
+      "t_ms": 14029
+    },
+    {
+      "name": "rca_analyze_done",
+      "t_ms": 17445
+    },
+    {
+      "name": "scroll_treeshap",
+      "t_ms": 21510
+    },
+    {
+      "name": "drawer_open",
+      "t_ms": 26077
+    },
+    {
+      "name": "drawer_scrolled",
+      "t_ms": 29136
+    },
+    {
+      "name": "citation_chip_clicked",
+      "t_ms": 33552
+    },
+    {
+      "name": "drawer_closed",
+      "t_ms": 36237
+    },
+    {
+      "name": "demo_switch_on",
+      "t_ms": 38113
+    },
+    {
+      "name": "scroll_rca_demo",
+      "t_ms": 40018
+    },
+    {
+      "name": "demo_switch_off",
+      "t_ms": 46219
+    },
+    {
+      "name": "dt_switch_2026_12_17",
+      "t_ms": 48374
+    },
+    {
+      "name": "dt_switch_2026_12_21",
+      "t_ms": 51880
+    },
+    {
+      "name": "scroll_footnotes",
+      "t_ms": 53018
+    },
+    {
+      "name": "scroll_top_final",
+      "t_ms": 57268
+    }
+  ],
+  "db_cleanup": {
+    "deleted_drill_rows": 4,
+    "deleted_run_ids": [
+      "t10-ui-analyze-20261223064305-dzbm",
+      "t10-ui-demo-20261223064325-qol6",
+      "t10-ui-demo-20261223064333-29ff",
+      "t9-verify-20261223002447"
+    ],
+    "note": "含 3 条录制产生的 t10-ui-* DRILL 记录与 1 条历史 t9-verify 验证记录；清理后 gov_rca_reports: PROD=2、DRILL=1、VERIFY=2（共 5 行，与 T10 基线一致）",
+    "remaining_t10_t11_rows": 0,
+    "gov_rca_reports_after": {
+      "PROD": 2,
+      "DRILL": 1,
+      "VERIFY": 2,
+      "total": 5
+    }
+  },
+  "tooling": {
+    "capture_script": "web-dashboard/capture_t11_demo.cjs (playwright-core + headless Chrome)",
+    "build_script": "web-dashboard/build_demo_gif.py (Pillow quantize/save_all)",
+    "offline_playable": true
+  }
+}

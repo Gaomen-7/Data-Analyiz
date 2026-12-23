@@ -1,0 +1,633 @@
+{
+  "task": "T11",
+  "title": "T11 端到端全链路回归与核心不变量验收（6 容器 / 看板反代接口 / 37 条质量门禁 / 跨源对账 / 降级 / PG 隔离）",
+  "generated_at": "2026-12-23T14:49:54+08:00",
+  "web_base_url": "http://localhost:8080",
+  "run_prefix": "t11-e2e-20261223144954",
+  "checks": {
+    "container_pg-meta-source_healthy": {
+      "passed": true,
+      "detail": "status=running health=healthy"
+    },
+    "container_pg-meta-source_mem_limit_0.7g": {
+      "passed": true,
+      "detail": "751619276 bytes"
+    },
+    "container_pg-meta-source_mem_limit_unchanged": {
+      "passed": true,
+      "detail": "prev=751619276 now=751619276"
+    },
+    "infra_pg-meta-source_not_rebuilt_in_t11": {
+      "passed": true,
+      "detail": "id=042d109ed7b1 prev=042d109ed7b1"
+    },
+    "container_mssql-source_healthy": {
+      "passed": true,
+      "detail": "status=running health=healthy"
+    },
+    "container_mssql-source_mem_limit_2.0g": {
+      "passed": true,
+      "detail": "2147483648 bytes"
+    },
+    "container_mssql-source_mem_limit_unchanged": {
+      "passed": true,
+      "detail": "prev=2147483648 now=2147483648"
+    },
+    "infra_mssql-source_not_rebuilt_in_t11": {
+      "passed": true,
+      "detail": "id=fdddd0c4915b prev=fdddd0c4915b"
+    },
+    "container_mongo-source_healthy": {
+      "passed": true,
+      "detail": "status=running health=healthy"
+    },
+    "container_mongo-source_mem_limit_0.8g": {
+      "passed": true,
+      "detail": "858993459 bytes"
+    },
+    "container_mongo-source_mem_limit_unchanged": {
+      "passed": true,
+      "detail": "prev=858993459 now=858993459"
+    },
+    "infra_mongo-source_not_rebuilt_in_t11": {
+      "passed": true,
+      "detail": "id=3eecf3320c99 prev=3eecf3320c99"
+    },
+    "container_mage-etl_healthy": {
+      "passed": true,
+      "detail": "status=running health=healthy"
+    },
+    "container_mage-etl_mem_limit_4.5g": {
+      "passed": true,
+      "detail": "4831838208 bytes"
+    },
+    "container_mage-etl_mem_limit_unchanged": {
+      "passed": true,
+      "detail": "prev=4831838208 now=4831838208"
+    },
+    "infra_mage-etl_not_rebuilt_in_t11": {
+      "passed": true,
+      "detail": "id=3a13036344ae prev=3a13036344ae"
+    },
+    "container_ai-rca_healthy": {
+      "passed": true,
+      "detail": "status=running health=healthy"
+    },
+    "container_ai-rca_mem_limit_1.5g": {
+      "passed": true,
+      "detail": "1610612736 bytes"
+    },
+    "container_ai-rca_mem_limit_unchanged": {
+      "passed": true,
+      "detail": "prev=1610612736 now=1610612736"
+    },
+    "t11_ai-rca_rebuilt_for_audit_fix": {
+      "passed": true,
+      "detail": "id=1cec91f26d64 prev=1772c7e0a964"
+    },
+    "container_web-dashboard_healthy": {
+      "passed": true,
+      "detail": "status=running health=healthy"
+    },
+    "container_web-dashboard_mem_limit_0.5g": {
+      "passed": true,
+      "detail": "536870912 bytes"
+    },
+    "container_web-dashboard_mem_limit_unchanged": {
+      "passed": true,
+      "detail": "prev=536870912 now=536870912"
+    },
+    "t11_web-dashboard_rebuilt_for_audit_fix": {
+      "passed": true,
+      "detail": "id=bc0a68d829d0 prev=885873f993e5"
+    },
+    "stack_mem_limit_10gib": {
+      "passed": true,
+      "detail": "10737418239 bytes"
+    },
+    "all_six_containers_healthy": {
+      "passed": true,
+      "detail": ""
+    },
+    "static_healthz_200": {
+      "passed": true,
+      "detail": "200 'ok'"
+    },
+    "api_health_200_ok": {
+      "passed": true,
+      "detail": 200
+    },
+    "kb_chunk_count_45": {
+      "passed": true,
+      "detail": 45
+    },
+    "llm_not_configured_default": {
+      "passed": true,
+      "detail": false
+    },
+    "demo_fallback_inactive_initially": {
+      "passed": true,
+      "detail": false
+    },
+    "overview_200_keys": {
+      "passed": true,
+      "detail": "[\"dt\", \"etl_runs\", \"generated_at\", \"latest_rca\", \"quality_scores\", \"spark_benchmark\", \"trend_series\"]"
+    },
+    "overview_etl_runs_40": {
+      "passed": true,
+      "detail": 40
+    },
+    "overview_quality_100_health": {
+      "passed": true,
+      "detail": "100.0 36/36"
+    },
+    "overview_trend_30_days_3_anomalies": {
+      "passed": true,
+      "detail": "[\"2026-11-24\", \"2026-12-05\", \"2026-12-17\"]"
+    },
+    "overview_spark_benchmark_present": {
+      "passed": true,
+      "detail": "SYNTHETIC_OLIST_SCHEMA"
+    },
+    "overview_latest_rca_prod_rule_fallback": {
+      "passed": true,
+      "detail": "2 RULE_FALLBACK PROD"
+    },
+    "overview_invalid_dt_400": {
+      "passed": true,
+      "detail": 400
+    },
+    "rca_default_200_rule_fallback": {
+      "passed": true,
+      "detail": "200 RULE_FALLBACK"
+    },
+    "rca_default_fallback_reason_llm_not_configured": {
+      "passed": true,
+      "detail": "llm_not_configured"
+    },
+    "rca_default_degraded_notice": {
+      "passed": true,
+      "detail": "## 结论（规则模板降级）\n分区 2026-10-26 的 `dwd_order_wide` 判定为「履约延迟率飙升」异"
+    },
+    "rca_default_sql_guardrail_pass": {
+      "passed": true,
+      "detail": "PASS"
+    },
+    "rca_default_citations_present": {
+      "passed": true,
+      "detail": "[\"DOC-METRIC-04\", \"SOP-007\", \"CASE-006\"]"
+    },
+    "rca_force_200_rule_fallback": {
+      "passed": true,
+      "detail": "200 RULE_FALLBACK"
+    },
+    "rca_force_treeshap_evidence": {
+      "passed": true,
+      "detail": "T8_MODEL_SHAP ['row_count', 'delay_rate', 'null_rate']"
+    },
+    "rca_force_fallback_reason_demo_force": {
+      "passed": true,
+      "detail": "demo_force_fallback"
+    },
+    "rca_ads_order_daily_no_dwd_treeshap": {
+      "passed": true,
+      "detail": "ads_order_daily MINIMAL_EVIDENCE shap=0"
+    },
+    "demo_switch_on_200_active": {
+      "passed": true,
+      "detail": "200 True"
+    },
+    "demo_switch_on_analyze_reason": {
+      "passed": true,
+      "detail": "RULE_FALLBACK demo_fallback_switch_active"
+    },
+    "demo_switch_off_recovered": {
+      "passed": true,
+      "detail": "200 False"
+    },
+    "quality_gate_exit_0": {
+      "passed": true,
+      "detail": 0
+    },
+    "quality_gate_37_of_37_pass": {
+      "passed": true,
+      "detail": "{\"total_rules_configured\": 37, \"evaluated_rules\": 37, \"passed\": 37, \"warn_failed\": 0, \"block_failed\": 0, \"skipped_rules\": 0}"
+    },
+    "quality_gate_no_pg_write": {
+      "passed": true,
+      "detail": false
+    },
+    "recon_total_payment_15081711_48": {
+      "passed": true,
+      "detail": "{\"pg_order_items_price_plus_freight\": \"15081711.48\", \"mssql_order_payments_payment_value\": \"15081711.48\", \"dwd_total_item_amount\": \"15081711.48\", \"dwd_total_payment_value\": \"15081711.48\", \"ads_total_payment_value\": \"15081711.48\", \"ads_gmv_delivered\": \"14576143.85\", \"expected_total_payment\": \"15081711.48\", \"expected_gmv\": \"14576143.85\", \"diff\": \"0.00\"}"
+    },
+    "recon_diff_0_00": {
+      "passed": true,
+      "detail": "0.00"
+    },
+    "recon_gmv_14576143_85": {
+      "passed": true,
+      "detail": "14576143.85"
+    },
+    "db_t11_rows_cleaned": {
+      "passed": true,
+      "detail": "{\"deleted_rows\": 7, \"remaining_t11_rows\": 0}"
+    },
+    "db_prod_rows_preserved": {
+      "passed": true,
+      "detail": "2->2 latest=2"
+    },
+    "db_etl_runs_unchanged": {
+      "passed": true,
+      "detail": "1313->1313"
+    },
+    "db_quality_results_unchanged": {
+      "passed": true,
+      "detail": "1322->1322"
+    }
+  },
+  "errors": [],
+  "containers": [
+    {
+      "name": "pg-meta-source",
+      "container_id": "042d109ed7b1",
+      "t10_container_id": "042d109ed7b1",
+      "image": "postgres:16",
+      "status": "running",
+      "health": "healthy",
+      "created": "2026-12-22T09:19:00.999766231Z",
+      "started_at": "2026-12-23T05:41:08.59504782Z",
+      "restart_count": null,
+      "mem_limit_bytes": 751619276,
+      "mem_limit_gib": 0.7,
+      "expected_mem_limit_gib": 0.7,
+      "mem_limit_unchanged_since_t10": true,
+      "rebuilt_in_t11": false
+    },
+    {
+      "name": "mssql-source",
+      "container_id": "fdddd0c4915b",
+      "t10_container_id": "fdddd0c4915b",
+      "image": "mcr.microsoft.com/mssql/server:2022-latest",
+      "status": "running",
+      "health": "healthy",
+      "created": "2026-12-22T09:19:00.937576354Z",
+      "started_at": "2026-12-23T05:41:08.575785329Z",
+      "restart_count": null,
+      "mem_limit_bytes": 2147483648,
+      "mem_limit_gib": 2.0,
+      "expected_mem_limit_gib": 2.0,
+      "mem_limit_unchanged_since_t10": true,
+      "rebuilt_in_t11": false
+    },
+    {
+      "name": "mongo-source",
+      "container_id": "3eecf3320c99",
+      "t10_container_id": "3eecf3320c99",
+      "image": "mongo:7.0",
+      "status": "running",
+      "health": "healthy",
+      "created": "2026-12-22T10:04:47.415132259Z",
+      "started_at": "2026-12-23T05:41:08.5978239Z",
+      "restart_count": null,
+      "mem_limit_bytes": 858993459,
+      "mem_limit_gib": 0.8,
+      "expected_mem_limit_gib": 0.8,
+      "mem_limit_unchanged_since_t10": true,
+      "rebuilt_in_t11": false
+    },
+    {
+      "name": "mage-etl",
+      "container_id": "3a13036344ae",
+      "t10_container_id": "3a13036344ae",
+      "image": "mageai/mageai:latest",
+      "status": "running",
+      "health": "healthy",
+      "created": "2026-12-22T09:55:00.473578649Z",
+      "started_at": "2026-12-23T05:41:08.614383377Z",
+      "restart_count": null,
+      "mem_limit_bytes": 4831838208,
+      "mem_limit_gib": 4.5,
+      "expected_mem_limit_gib": 4.5,
+      "mem_limit_unchanged_since_t10": true,
+      "rebuilt_in_t11": false
+    },
+    {
+      "name": "ai-rca",
+      "container_id": "1cec91f26d64",
+      "t10_container_id": "1772c7e0a964",
+      "image": "ai-rca-service:t9",
+      "status": "running",
+      "health": "healthy",
+      "created": "2026-12-23T06:29:57.258419284Z",
+      "started_at": "2026-12-23T06:39:18.683519016Z",
+      "restart_count": null,
+      "mem_limit_bytes": 1610612736,
+      "mem_limit_gib": 1.5,
+      "expected_mem_limit_gib": 1.5,
+      "mem_limit_unchanged_since_t10": true,
+      "rebuilt_in_t11": true
+    },
+    {
+      "name": "web-dashboard",
+      "container_id": "bc0a68d829d0",
+      "t10_container_id": "885873f993e5",
+      "image": "web-dashboard:t10",
+      "status": "running",
+      "health": "healthy",
+      "created": "2026-12-23T06:30:00.43827464Z",
+      "started_at": "2026-12-23T06:30:06.862496678Z",
+      "restart_count": null,
+      "mem_limit_bytes": 536870912,
+      "mem_limit_gib": 0.5,
+      "expected_mem_limit_gib": 0.5,
+      "mem_limit_unchanged_since_t10": true,
+      "rebuilt_in_t11": true
+    }
+  ],
+  "stack_memory": {
+    "mem_limit_total_bytes": 10737418239,
+    "mem_limit_total_gib": 10.0,
+    "budget_gib": 10.0,
+    "within_budget_bytes_diff": -1,
+    "stack_budget_ok": true,
+    "all_six_healthy": true
+  },
+  "http_e2e": {
+    "healthz": {
+      "status": 200,
+      "body": "ok",
+      "ms": 19.62
+    },
+    "api_health": {
+      "status": 200,
+      "ms": 17.83,
+      "body": {
+        "status": "ok",
+        "service": "ai-rca",
+        "kb": {
+          "collection": "gov_knowledge_base",
+          "chunk_count": 45,
+          "chunks_by_doc": {
+            "docs/metrics_dictionary.md": 31,
+            "docs/fault_cases.md": 6,
+            "docs/governance_sop.md": 8
+          },
+          "embedding_method": "deterministic_hash_char_ngram_lexicon_v1",
+          "embedding_dim": 1024,
+          "corpus_fingerprint": "7210cac5c00fd8cc4c374bfa86b34d0edbf47e0a0afd38c7ab483882115ad17f"
+        },
+        "llm": {
+          "configured": false,
+          "api_base": "https://api.openai.com/v1",
+          "model": "gpt-4o-mini",
+          "timeout_sec": 8.0
+        },
+        "breaker": {
+          "state": "closed",
+          "consecutive_failures": 0,
+          "open_count": 0,
+          "failure_threshold": 2,
+          "cooldown_sec": 60.0,
+          "last_error": null
+        },
+        "demo_fallback_active": false,
+        "pg": {
+          "enabled": true,
+          "host": "pg-meta-source",
+          "port": 5432,
+          "dbname": "bigdata_gov"
+        }
+      }
+    },
+    "overview_dt_2026_12_21": {
+      "status": 200,
+      "ms": 398.45,
+      "top_keys": [
+        "dt",
+        "etl_runs",
+        "generated_at",
+        "latest_rca",
+        "quality_scores",
+        "spark_benchmark",
+        "trend_series"
+      ],
+      "etl_runs_count": 40,
+      "quality": {
+        "dt": "2026-12-21",
+        "run_id": "prod-full-20261222204705-c8fff4",
+        "overall_health": 100.0,
+        "rule_count": 36,
+        "passed_count": 36
+      },
+      "dimensions": [
+        {
+          "dimension": "COMPLETENESS",
+          "score": 100.0,
+          "rules_total": 9,
+          "rules_passed": 9
+        },
+        {
+          "dimension": "ACCURACY",
+          "score": 100.0,
+          "rules_total": 8,
+          "rules_passed": 8
+        },
+        {
+          "dimension": "CONSISTENCY",
+          "score": 100.0,
+          "rules_total": 5,
+          "rules_passed": 5
+        },
+        {
+          "dimension": "UNIQUENESS",
+          "score": 100.0,
+          "rules_total": 6,
+          "rules_passed": 6
+        },
+        {
+          "dimension": "STABILITY",
+          "score": 100.0,
+          "rules_total": 2,
+          "rules_passed": 2
+        },
+        {
+          "dimension": "TIMELINESS",
+          "score": 100.0,
+          "rules_total": 6,
+          "rules_passed": 6
+        }
+      ],
+      "trend_days": 30,
+      "anomaly_dts": [
+        "2026-11-24",
+        "2026-12-05",
+        "2026-12-17"
+      ],
+      "spark_source": "logs/spark_benchmark.json",
+      "spark_headline_1x": {
+        "label": "1x_real",
+        "equivalence_passed": true,
+        "pipeline_elapsed_sec": {
+          "baseline": 14.857,
+          "optimized": 12.467,
+          "speedup": 1.19,
+          "reduction_pct": 16.09
+        },
+        "partition_records_skew_max_over_median": {
+          "baseline": 11.31,
+          "optimized": 1.06
+        },
+        "output_part_files": {
+          "baseline": 32,
+          "optimized": 1
+        }
+      },
+      "latest_rca": {
+        "report_id": 2,
+        "mode": "RULE_FALLBACK",
+        "guardrail_status": "TIMEOUT_FALLBACK",
+        "dt": "2026-10-26",
+        "target_table": "dwd_order_wide",
+        "record_class": "PROD"
+      }
+    },
+    "overview_invalid_dt": {
+      "status": 400,
+      "ms": 3.65
+    },
+    "rca_default": {
+      "status": 200,
+      "ms": 64.38,
+      "report_id": 317,
+      "mode": "RULE_FALLBACK",
+      "guardrail_status": "TIMEOUT_FALLBACK",
+      "fallback_reason": "llm_not_configured",
+      "diagnosis_mode": "T8_MODEL_SHAP",
+      "attribution_source": "t8_treeshap",
+      "citations": [
+        "DOC-METRIC-04",
+        "SOP-007",
+        "CASE-006"
+      ],
+      "summary_head": "## 结论（规则模板降级）\n分区 2026-10-26 的 `dwd_order_wide` 判定为「履约延迟率飙升」异动（anomaly_type=`delay_spike`，overt=是，异常分 0.8405，评分来源 `t8_xgb",
+      "headers": {
+        "X-Record-Class": "DRILL",
+        "X-Run-Id": "t11-e2e-20261223144954-default"
+      }
+    },
+    "rca_force_fallback_2026_11_24": {
+      "status": 200,
+      "ms": 38.54,
+      "report_id": 318,
+      "mode": "RULE_FALLBACK",
+      "guardrail_status": "TIMEOUT_FALLBACK",
+      "fallback_reason": "demo_force_fallback",
+      "diagnosis_mode": "T8_MODEL_SHAP",
+      "attribution_source": "t8_treeshap",
+      "shap_top3_features": [
+        "row_count",
+        "delay_rate",
+        "null_rate"
+      ],
+      "fault_label": "分区行数骤降",
+      "citations": [
+        "SOP-006",
+        "CASE-005"
+      ]
+    },
+    "rca_ads_order_daily_table": {
+      "status": 200,
+      "ms": 55.78,
+      "table": "ads_order_daily",
+      "diagnosis_mode": "MINIMAL_EVIDENCE",
+      "attribution_source": "none",
+      "shap_top3_count": 0
+    },
+    "demo_fallback_switch": {
+      "enable_status": 200,
+      "enable_ms": 50.62,
+      "enable_response": {
+        "enabled": null,
+        "ttl_sec": null,
+        "demo_fallback_active": true,
+        "fallback_reason": null
+      },
+      "health_demo_fallback_active": true,
+      "analyze_fallback_reason": "demo_fallback_switch_active",
+      "analyze_mode": "RULE_FALLBACK",
+      "disable_status": 200,
+      "disable_response": {
+        "enabled": null,
+        "demo_fallback_active": false
+      },
+      "health_after_disable": false
+    }
+  },
+  "quality_gate": {
+    "exit_code": 0,
+    "wall_sec": 17.04,
+    "run_id": "prod-full-20261223144958-9d256b",
+    "dt": "2026-12-21",
+    "decision": "PASS",
+    "exit_code_declared": 0,
+    "source_provider_used": "mssql_live",
+    "pg_enabled": false,
+    "summary": {
+      "total_rules_configured": 37,
+      "evaluated_rules": 37,
+      "passed": 37,
+      "warn_failed": 0,
+      "block_failed": 0,
+      "skipped_rules": 0
+    },
+    "block_failed_rules": [],
+    "warn_rules": [],
+    "data_source_tag": "SYNTHETIC_OLIST_SCHEMA"
+  },
+  "reconciliation": {
+    "pg_order_items_price_plus_freight": "15081711.48",
+    "mssql_order_payments_payment_value": "15081711.48",
+    "dwd_total_item_amount": "15081711.48",
+    "dwd_total_payment_value": "15081711.48",
+    "ads_total_payment_value": "15081711.48",
+    "ads_gmv_delivered": "14576143.85",
+    "expected_total_payment": "15081711.48",
+    "expected_gmv": "14576143.85",
+    "diff": "0.00"
+  },
+  "db_isolation": {
+    "before": {
+      "gov_rca_reports_total": 11,
+      "gov_rca_reports_prod": 2,
+      "gov_rca_reports_latest_prod_id": 2,
+      "gov_rca_reports_t11_isolated": 6,
+      "gov_etl_runs": 1313,
+      "gov_quality_results": 1322
+    },
+    "after_tests": {
+      "gov_rca_reports_total": 5,
+      "gov_rca_reports_prod": 2,
+      "gov_rca_reports_latest_prod_id": 2,
+      "gov_rca_reports_t11_isolated": 0,
+      "gov_etl_runs": 1313,
+      "gov_quality_results": 1322
+    },
+    "deleted_t11_rows": 7,
+    "after_cleanup": {
+      "gov_rca_reports_total": 5,
+      "gov_rca_reports_prod": 2,
+      "gov_rca_reports_latest_prod_id": 2,
+      "gov_rca_reports_t11_isolated": 0,
+      "gov_etl_runs": 1313,
+      "gov_quality_results": 1322
+    }
+  },
+  "summary": {
+    "checks_passed": 60,
+    "checks_total": 60,
+    "all_passed": true,
+    "errors": 0
+  },
+  "finished_at": "2026-12-23T14:50:16+08:00"
+}
