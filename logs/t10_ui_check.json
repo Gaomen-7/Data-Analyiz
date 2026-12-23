@@ -1,0 +1,288 @@
+{
+  "base": "http://localhost:8080",
+  "console_errors": [],
+  "console_warnings": [],
+  "page_errors": [],
+  "request_failures": [],
+  "api_responses": [
+    {
+      "method": "GET",
+      "url": "/api/health",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "/api/dashboard/overview",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "url": "/api/rca/analyze",
+      "status": 200,
+      "headers": {
+        "x-record-class": "DRILL",
+        "x-run-id": "t10-ui-analyze-20261223055146-t9u5"
+      },
+      "post_body": {
+        "table": "dwd_order_wide",
+        "force_fallback": false,
+        "dt": "2026-11-24"
+      }
+    },
+    {
+      "method": "POST",
+      "url": "/api/demo/simulate-fallback",
+      "status": 200,
+      "headers": {
+        "x-record-class": "DRILL",
+        "x-run-id": "t10-ui-demo-20261223055147-vyzn"
+      },
+      "post_body": {
+        "table": "dwd_order_wide",
+        "enabled": true,
+        "ttl_sec": 60,
+        "dt": "2026-11-24"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/api/health",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "url": "/api/demo/simulate-fallback",
+      "status": 200,
+      "headers": {
+        "x-record-class": "DRILL",
+        "x-run-id": "t10-ui-demo-20261223055148-r12m"
+      },
+      "post_body": {
+        "table": "dwd_order_wide",
+        "enabled": false,
+        "ttl_sec": 60,
+        "dt": "2026-11-24"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "/api/health",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "/api/dashboard/overview?dt=2026-12-17",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "/api/dashboard/overview?dt=2026-12-21",
+      "status": 200
+    }
+  ],
+  "checks": {
+    "title_rendered": {
+      "passed": true,
+      "detail": ""
+    },
+    "etl_panel_rendered": {
+      "passed": true,
+      "detail": ""
+    },
+    "quality_panel_rendered": {
+      "passed": true,
+      "detail": ""
+    },
+    "trend_spark_rendered": {
+      "passed": true,
+      "detail": ""
+    },
+    "rca_panel_rendered": {
+      "passed": true,
+      "detail": ""
+    },
+    "guardrail_badges_rendered": {
+      "passed": true,
+      "detail": ""
+    },
+    "citation_rendered": {
+      "passed": true,
+      "detail": ""
+    },
+    "degraded_banner_rendered": {
+      "passed": true,
+      "detail": ""
+    },
+    "source_tag_rendered": {
+      "passed": true,
+      "detail": ""
+    },
+    "footnotes_rendered": {
+      "passed": true,
+      "detail": ""
+    },
+    "demo_switch_present": {
+      "passed": true,
+      "detail": ""
+    },
+    "canvas_count": {
+      "passed": true,
+      "detail": "canvas=4"
+    },
+    "analyze_http_200": {
+      "passed": true,
+      "detail": "status=200"
+    },
+    "analyze_record_class_drill": {
+      "passed": true,
+      "detail": "DRILL"
+    },
+    "analyze_run_id_isolated": {
+      "passed": true,
+      "detail": "t10-ui-analyze-20261223055146-t9u5"
+    },
+    "analyze_mode_rule_fallback": {
+      "passed": true,
+      "detail": ""
+    },
+    "analyze_evidence_shap": {
+      "passed": true,
+      "detail": ""
+    },
+    "analyze_citations": {
+      "passed": true,
+      "detail": "SOP-006,CASE-005"
+    },
+    "analyze_ui_live_tag": {
+      "passed": true,
+      "detail": ""
+    },
+    "analyze_ui_report_id": {
+      "passed": true,
+      "detail": ""
+    },
+    "analyze_ui_meta_normalized": {
+      "passed": true,
+      "detail": ""
+    },
+    "analyze_ui_summary": {
+      "passed": true,
+      "detail": ""
+    },
+    "analyze_ui_tree_shap_chart": {
+      "passed": true,
+      "detail": ""
+    },
+    "demo_on_http_200": {
+      "passed": true,
+      "detail": ""
+    },
+    "demo_on_active": {
+      "passed": true,
+      "detail": "ttl=60"
+    },
+    "demo_on_reason": {
+      "passed": true,
+      "detail": "demo_fallback_switch_active"
+    },
+    "demo_on_ui_banner": {
+      "passed": true,
+      "detail": ""
+    },
+    "demo_on_topbar_drill": {
+      "passed": true,
+      "detail": ""
+    },
+    "demo_off_http_200": {
+      "passed": true,
+      "detail": ""
+    },
+    "demo_off_inactive": {
+      "passed": true,
+      "detail": ""
+    },
+    "demo_off_ui_restored": {
+      "passed": true,
+      "detail": ""
+    },
+    "drawer_opened": {
+      "passed": true,
+      "detail": ""
+    },
+    "drawer_copy_button": {
+      "passed": true,
+      "detail": ""
+    },
+    "drawer_citation_detail": {
+      "passed": true,
+      "detail": ""
+    },
+    "dt_switch_overview_200": {
+      "passed": true,
+      "detail": ""
+    },
+    "dt_switch_quality_empty_hint": {
+      "passed": true,
+      "detail": ""
+    },
+    "dt_switch_etl_updated": {
+      "passed": true,
+      "detail": ""
+    },
+    "dt_back_quality_rendered": {
+      "passed": true,
+      "detail": ""
+    },
+    "no_console_errors": {
+      "passed": true,
+      "detail": ""
+    },
+    "no_page_errors": {
+      "passed": true,
+      "detail": ""
+    },
+    "no_request_failures": {
+      "passed": true,
+      "detail": ""
+    }
+  },
+  "interactions": {
+    "analyze": {
+      "status": 200,
+      "report_id": 67,
+      "mode": "RULE_FALLBACK",
+      "guardrail_status": "TIMEOUT_FALLBACK",
+      "citations": [
+        "SOP-006",
+        "CASE-005"
+      ],
+      "shap_top3_features": [
+        "row_count",
+        "delay_rate",
+        "null_rate"
+      ],
+      "headers": {
+        "record_class": "DRILL",
+        "run_id": "t10-ui-analyze-20261223055146-t9u5"
+      }
+    },
+    "demo_on": {
+      "status": 200,
+      "report_id": 68,
+      "demo_fallback_active": true,
+      "demo_ttl_sec": 60,
+      "fallback_reason": "demo_fallback_switch_active"
+    },
+    "demo_off": {
+      "status": 200,
+      "report_id": 69,
+      "demo_fallback_active": false
+    },
+    "dt_switch": {
+      "status": 200,
+      "dt": "2026-12-17"
+    }
+  },
+  "all_checks_passed": true,
+  "finished_at": "2026-12-23T05:51:55.916Z"
+}

@@ -1,0 +1,23 @@
+{
+  "name": "bigdata-governance-web-dashboard",
+  "private": true,
+  "version": "1.0.0",
+  "description": "BigData-Governance-AI-Ops T10 Vue3 四视图治理看板（Vue3 + Vite + ECharts + Element Plus）",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "echarts": "^6.1.0",
+    "element-plus": "^2.14.10",
+    "vue": "^3.5.48"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}

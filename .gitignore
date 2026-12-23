@@ -14,6 +14,8 @@ chroma_db/
 ai-rca-service/test_wheels/*.whl
 web-dashboard/node_modules/
 web-dashboard/dist/
+web-dashboard/.vite/
+web-dashboard/coverage/
 .DS_Store
 .vscode/
 .idea/

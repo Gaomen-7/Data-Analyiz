@@ -1,0 +1,8 @@
+# T10 web-dashboard 构建上下文排除项（node_modules / dist / 测试缓存不入镜像上下文）
+node_modules
+dist
+.vite
+coverage
+tests
+*.log
+.DS_Store

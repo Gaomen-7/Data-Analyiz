@@ -189,6 +189,36 @@ services:
     networks:
       - data-net
 
+# ---------- T10 web-dashboard：Vue3 四视图治理看板（Nginx 静态托管 + /api 反代 ai-rca） ----------
+  # 内存预算：web 0.5g（512MiB）封顶；mssql 2.0G + mongo 0.8G + pg 0.7G + mage 4.5G + ai-rca 1.5G + web 0.5G = 10.0G
+  # 注意：禁止重建 mage-etl / ai-rca 或修改既有 5 容器 mem_limit；仅 `docker compose up -d --no-deps --build web`
+  web:
+    build:
+      context: ./web-dashboard
+      dockerfile: Dockerfile
+      args:
+        NPM_REGISTRY: ${NPM_REGISTRY:-}
+    image: web-dashboard:t10
+    container_name: web-dashboard
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Shanghai
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    depends_on:
+      ai-rca:
+        condition: service_healthy
+    mem_limit: 0.5g
+    cpus: 1
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/healthz || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+    networks:
+      - data-net
+
 volumes:
   pg_data:
     name: bgov_pg_data

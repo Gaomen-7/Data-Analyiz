@@ -1,0 +1,361 @@
+{
+  "task": "T10",
+  "title": "T10 全栈 6 容器（含 web 0.5g）资源峰值与 10.0 GiB 预算证据",
+  "generated_at": "2026-12-23T13:54:16+08:00",
+  "environment": {
+    "host_os": "Windows / PowerShell 7.6.4",
+    "sampler_method": "后台线程约每 0.5s 执行 `docker stats --no-stream --format '{{.Name}}|{{.MemUsage}}|{{.MemPerc}}|{{.CPUPerc}}'`；采样窗口覆盖宿主机 4 并发经 Nginx 反代的 HTTP 压测（overview / analyze / 静态页）及窗口尾部等待；峰值内存 MiB 换算自 cgroup 限额（docker inspect HostConfig.Memory），峰值占限额比 = peak_bytes / mem_limit_bytes",
+    "web_base_url": "http://localhost:8080"
+  },
+  "http_load": {
+    "started_at": "2026-12-23T13:54:16+08:00",
+    "finished_at": "2026-12-23T13:54:25+08:00",
+    "elapsed_ms": 2272.4,
+    "concurrency": 4,
+    "requests_total": 52,
+    "status_counts": {
+      "200": 52
+    },
+    "all_200": true,
+    "workers_plan": "4 并发 × 12 轮混合（overview / analyze force_fallback / 静态页）+ 4 次 analyze 默认降级",
+    "run_id_prefix": "t10-load-20261223135416",
+    "by_kind": {
+      "overview": {
+        "status_200": 24,
+        "count": 24,
+        "min_ms": 246.95,
+        "avg_ms": 317.6,
+        "p95_ms": 356.33,
+        "max_ms": 378.97
+      },
+      "analyze": {
+        "status_200": 16,
+        "count": 16,
+        "min_ms": 32.67,
+        "avg_ms": 46.12,
+        "p95_ms": 61.21,
+        "max_ms": 72.17
+      },
+      "static_index": {
+        "status_200": 12,
+        "count": 12,
+        "min_ms": 2.31,
+        "avg_ms": 10.96,
+        "p95_ms": 22.75,
+        "max_ms": 36.02
+      }
+    }
+  },
+  "docker_stats": {
+    "sampler_interval_sec": 0.5,
+    "samples_count": 4,
+    "sampler_errors": [],
+    "samples": [
+      {
+        "ts": "2026-12-23T13:54:19+08:00",
+        "web-dashboard": 14.52,
+        "ai-rca": 125.1,
+        "mongo-source": 296.6,
+        "mage-etl": 635.8,
+        "pg-meta-source": 57.94,
+        "mssql-source": 1426.43
+      },
+      {
+        "ts": "2026-12-23T13:54:21+08:00",
+        "web-dashboard": 14.34,
+        "ai-rca": 124.7,
+        "mongo-source": 295.0,
+        "mage-etl": 635.6,
+        "pg-meta-source": 57.19,
+        "mssql-source": 1427.46
+      },
+      {
+        "ts": "2026-12-23T13:54:23+08:00",
+        "web-dashboard": 14.8,
+        "ai-rca": 124.2,
+        "mongo-source": 295.5,
+        "mage-etl": 635.5,
+        "pg-meta-source": 56.87,
+        "mssql-source": 1426.43
+      },
+      {
+        "ts": "2026-12-23T13:54:25+08:00",
+        "web-dashboard": 14.52,
+        "ai-rca": 124.0,
+        "mongo-source": 295.6,
+        "mage-etl": 635.2,
+        "pg-meta-source": 57.18,
+        "mssql-source": 1427.46
+      }
+    ]
+  },
+  "containers": {
+    "pg-meta-source": {
+      "container_name": "pg-meta-source",
+      "container_id": "042d109ed7b1",
+      "image": "postgres:16",
+      "status": "running",
+      "health": "healthy",
+      "restart_count": null,
+      "created": "2026-12-22T09:19:00.999766231Z",
+      "started_at": "2026-12-23T05:41:08.59504782Z",
+      "mem_limit_bytes": 751619276,
+      "mem_limit_gib": 0.7,
+      "expected_mem_limit_gib": 0.7,
+      "cpus": 1.0,
+      "healthcheck_configured": true,
+      "networks": [
+        "bgov_data_net"
+      ],
+      "ports_bindings": [
+        [
+          "5432/tcp",
+          [
+            {
+              "HostIp": "",
+              "HostPort": "5432"
+            }
+          ]
+        ]
+      ],
+      "peak_mem_mib": 57.94,
+      "peak_mem_bytes": 60754493,
+      "peak_cpu_pct": 36.98,
+      "samples": 4,
+      "peak_pct_of_limit": 8.08,
+      "t9_container_id": "042d109ed7b1",
+      "unchanged_since_t9": true,
+      "rebuilt_in_t10": false,
+      "created_before_web": true
+    },
+    "mssql-source": {
+      "container_name": "mssql-source",
+      "container_id": "fdddd0c4915b",
+      "image": "mcr.microsoft.com/mssql/server:2022-latest",
+      "status": "running",
+      "health": "healthy",
+      "restart_count": null,
+      "created": "2026-12-22T09:19:00.937576354Z",
+      "started_at": "2026-12-23T05:41:08.575785329Z",
+      "mem_limit_bytes": 2147483648,
+      "mem_limit_gib": 2.0,
+      "expected_mem_limit_gib": 2.0,
+      "cpus": 2.0,
+      "healthcheck_configured": true,
+      "networks": [
+        "bgov_data_net"
+      ],
+      "ports_bindings": [
+        [
+          "1433/tcp",
+          [
+            {
+              "HostIp": "",
+              "HostPort": "1433"
+            }
+          ]
+        ]
+      ],
+      "peak_mem_mib": 1427.46,
+      "peak_mem_bytes": 1496800297,
+      "peak_cpu_pct": 7.16,
+      "samples": 4,
+      "peak_pct_of_limit": 69.7,
+      "t9_container_id": "fdddd0c4915b",
+      "unchanged_since_t9": true,
+      "rebuilt_in_t10": false,
+      "created_before_web": true
+    },
+    "mongo-source": {
+      "container_name": "mongo-source",
+      "container_id": "3eecf3320c99",
+      "image": "mongo:7.0",
+      "status": "running",
+      "health": "healthy",
+      "restart_count": null,
+      "created": "2026-12-22T10:04:47.415132259Z",
+      "started_at": "2026-12-23T05:41:08.5978239Z",
+      "mem_limit_bytes": 858993459,
+      "mem_limit_gib": 0.8,
+      "expected_mem_limit_gib": 0.8,
+      "cpus": 1.0,
+      "healthcheck_configured": true,
+      "networks": [
+        "bgov_data_net"
+      ],
+      "ports_bindings": [
+        [
+          "27017/tcp",
+          [
+            {
+              "HostIp": "",
+              "HostPort": "27017"
+            }
+          ]
+        ]
+      ],
+      "peak_mem_mib": 296.6,
+      "peak_mem_bytes": 311007642,
+      "peak_cpu_pct": 59.43,
+      "samples": 4,
+      "peak_pct_of_limit": 36.21,
+      "t9_container_id": "3eecf3320c99",
+      "unchanged_since_t9": true,
+      "rebuilt_in_t10": false,
+      "created_before_web": true
+    },
+    "mage-etl": {
+      "container_name": "mage-etl",
+      "container_id": "3a13036344ae",
+      "image": "mageai/mageai:latest",
+      "status": "running",
+      "health": "healthy",
+      "restart_count": null,
+      "created": "2026-12-22T09:55:00.473578649Z",
+      "started_at": "2026-12-23T05:41:08.614383377Z",
+      "mem_limit_bytes": 4831838208,
+      "mem_limit_gib": 4.5,
+      "expected_mem_limit_gib": 4.5,
+      "cpus": 4.0,
+      "healthcheck_configured": true,
+      "networks": [
+        "bgov_data_net"
+      ],
+      "ports_bindings": [
+        [
+          "6789/tcp",
+          [
+            {
+              "HostIp": "",
+              "HostPort": "6789"
+            }
+          ]
+        ]
+      ],
+      "peak_mem_mib": 635.8,
+      "peak_mem_bytes": 666684621,
+      "peak_cpu_pct": 18.92,
+      "samples": 4,
+      "peak_pct_of_limit": 13.8,
+      "t9_container_id": "3a13036344ae",
+      "unchanged_since_t9": true,
+      "rebuilt_in_t10": false,
+      "created_before_web": true
+    },
+    "ai-rca": {
+      "container_name": "ai-rca",
+      "container_id": "1772c7e0a964",
+      "image": "ai-rca-service:t9",
+      "status": "running",
+      "health": "healthy",
+      "restart_count": null,
+      "created": "2026-12-22T16:24:35.722137086Z",
+      "started_at": "2026-12-23T05:41:08.607892849Z",
+      "mem_limit_bytes": 1610612736,
+      "mem_limit_gib": 1.5,
+      "expected_mem_limit_gib": 1.5,
+      "cpus": 1.0,
+      "healthcheck_configured": true,
+      "networks": [
+        "bgov_data_net"
+      ],
+      "ports_bindings": [
+        [
+          "8000/tcp",
+          [
+            {
+              "HostIp": "",
+              "HostPort": "8000"
+            }
+          ]
+        ]
+      ],
+      "peak_mem_mib": 125.1,
+      "peak_mem_bytes": 131176858,
+      "peak_cpu_pct": 78.86,
+      "samples": 4,
+      "peak_pct_of_limit": 8.14,
+      "t9_container_id": "1772c7e0a964",
+      "unchanged_since_t9": true,
+      "rebuilt_in_t10": false,
+      "created_before_web": true
+    },
+    "web-dashboard": {
+      "container_name": "web-dashboard",
+      "container_id": "885873f993e5",
+      "image": "web-dashboard:t10",
+      "status": "running",
+      "health": "healthy",
+      "restart_count": null,
+      "created": "2026-12-23T05:48:14.565309374Z",
+      "started_at": "2026-12-23T05:48:15.087600773Z",
+      "mem_limit_bytes": 536870912,
+      "mem_limit_gib": 0.5,
+      "expected_mem_limit_gib": 0.5,
+      "cpus": 1.0,
+      "healthcheck_configured": true,
+      "networks": [
+        "bgov_data_net"
+      ],
+      "ports_bindings": [
+        [
+          "80/tcp",
+          [
+            {
+              "HostIp": "",
+              "HostPort": "8080"
+            }
+          ]
+        ]
+      ],
+      "peak_mem_mib": 14.8,
+      "peak_mem_bytes": 15518925,
+      "peak_cpu_pct": 1.47,
+      "samples": 4,
+      "peak_pct_of_limit": 2.89
+    }
+  },
+  "stack_memory": {
+    "mem_limit_total_bytes": 10737418239,
+    "mem_limit_total_gib": 10.0,
+    "budget_gib": 10.0,
+    "within_budget_bytes_diff": -1,
+    "stack_budget_ok": true,
+    "breakdown_gib": {
+      "pg-meta-source": 0.7,
+      "mssql-source": 2.0,
+      "mongo-source": 0.8,
+      "mage-etl": 4.5,
+      "ai-rca": 1.5,
+      "web-dashboard": 0.5
+    },
+    "peak_mem_total_mib": 2557.7,
+    "peak_mem_total_gib": 2.498,
+    "peak_mem_total_pct_of_10gib": 24.98,
+    "all_peaks_under_85pct_of_limit": true,
+    "all_six_healthy": true
+  },
+  "db_cleanup": {
+    "load_drill_rows_created": 16,
+    "deleted_rows": 17,
+    "remaining_t10_rows": 0,
+    "prod_rows_before": 2,
+    "prod_rows_after": 2,
+    "prod_baseline_preserved": true
+  },
+  "verification": {
+    "web_mem_limit_le_0_5g": true,
+    "web_healthcheck_configured": true,
+    "existing_5_containers_unchanged_since_t9": true,
+    "existing_5_containers_created_before_web": true,
+    "all_six_healthy": true,
+    "stack_mem_limit_10gib": true,
+    "all_peaks_under_85pct_of_limit": true,
+    "http_load_all_200": true,
+    "sampler_samples_sufficient": true,
+    "no_docker_stats_errors": true,
+    "no_errors": true
+  },
+  "errors": [],
+  "finished_at": "2026-12-23T13:54:26+08:00"
+}

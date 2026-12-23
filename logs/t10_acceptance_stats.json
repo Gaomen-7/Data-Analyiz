@@ -1,0 +1,599 @@
+{
+  "task": "T10",
+  "title": "Vue3 四视图治理看板联调验收",
+  "generated_at": "2026-12-23T13:53:32+08:00",
+  "web_base_url": "http://localhost:8080",
+  "checks": {
+    "container_pg-meta-source_healthy": {
+      "passed": true,
+      "detail": "status=running health=healthy"
+    },
+    "container_pg-meta-source_mem_limit": {
+      "passed": true,
+      "detail": "751619276 bytes = 0.7000 GiB"
+    },
+    "container_mssql-source_healthy": {
+      "passed": true,
+      "detail": "status=running health=healthy"
+    },
+    "container_mssql-source_mem_limit": {
+      "passed": true,
+      "detail": "2147483648 bytes = 2.0000 GiB"
+    },
+    "container_mongo-source_healthy": {
+      "passed": true,
+      "detail": "status=running health=healthy"
+    },
+    "container_mongo-source_mem_limit": {
+      "passed": true,
+      "detail": "858993459 bytes = 0.8000 GiB"
+    },
+    "container_mage-etl_healthy": {
+      "passed": true,
+      "detail": "status=running health=healthy"
+    },
+    "container_mage-etl_mem_limit": {
+      "passed": true,
+      "detail": "4831838208 bytes = 4.5000 GiB"
+    },
+    "container_ai-rca_healthy": {
+      "passed": true,
+      "detail": "status=running health=healthy"
+    },
+    "container_ai-rca_mem_limit": {
+      "passed": true,
+      "detail": "1610612736 bytes = 1.5000 GiB"
+    },
+    "container_web-dashboard_healthy": {
+      "passed": true,
+      "detail": "status=running health=healthy"
+    },
+    "container_web-dashboard_mem_limit": {
+      "passed": true,
+      "detail": "536870912 bytes = 0.5000 GiB"
+    },
+    "stack_mem_limit_within_10gib": {
+      "passed": true,
+      "detail": {
+        "mem_limit_total_bytes": 10737418239,
+        "mem_limit_total_gib": 10.0,
+        "budget_gib": 10.0,
+        "within_budget": true,
+        "breakdown_gib": {
+          "pg-meta-source": 0.7,
+          "mssql-source": 2.0,
+          "mongo-source": 0.8,
+          "mage-etl": 4.5,
+          "ai-rca": 1.5,
+          "web-dashboard": 0.5
+        }
+      }
+    },
+    "web_mem_limit_le_512mib": {
+      "passed": true,
+      "detail": "web mem_limit=536870912"
+    },
+    "static_index_200": {
+      "passed": true,
+      "detail": "status=200"
+    },
+    "index_no_external_cdn": {
+      "passed": true,
+      "detail": "refs=[\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231a73e8'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='sans-serif'%3EB%3C/text%3E%3C/svg%3E\", '/assets/index-5sTZyVwg.js', '/assets/index-D3UApxgB.css']"
+    },
+    "index_has_hashed_assets": {
+      "passed": true,
+      "detail": "assets=['/assets/index-5sTZyVwg.js', '/assets/index-D3UApxgB.css']"
+    },
+    "js_bundle_contains_contract_markers": {
+      "passed": true,
+      "detail": "missing=[]"
+    },
+    "asset_200_index-5sTZyVwg.js": {
+      "passed": true,
+      "detail": ""
+    },
+    "asset_200_index-D3UApxgB.css": {
+      "passed": true,
+      "detail": ""
+    },
+    "static_healthz_200": {
+      "passed": true,
+      "detail": "status=200 body='ok\\n'"
+    },
+    "proxy_health_200": {
+      "passed": true,
+      "detail": "status=200"
+    },
+    "proxy_health_kb_45": {
+      "passed": true,
+      "detail": 45
+    },
+    "health_demo_initially_off": {
+      "passed": true,
+      "detail": false
+    },
+    "proxy_overview_200": {
+      "passed": true,
+      "detail": ""
+    },
+    "overview_top_keys": {
+      "passed": true,
+      "detail": [
+        "dt",
+        "etl_runs",
+        "generated_at",
+        "latest_rca",
+        "quality_scores",
+        "spark_benchmark",
+        "trend_series"
+      ]
+    },
+    "overview_quality_contract": {
+      "passed": true,
+      "detail": {
+        "rules": 36,
+        "dims": 6,
+        "health": 100.0
+      }
+    },
+    "overview_trend_30": {
+      "passed": true,
+      "detail": ""
+    },
+    "overview_trend_has_anomalies": {
+      "passed": true,
+      "detail": ""
+    },
+    "overview_spark_benchmark": {
+      "passed": true,
+      "detail": {
+        "headline": true,
+        "runs": 2
+      }
+    },
+    "overview_latest_rca_prod": {
+      "passed": true,
+      "detail": {
+        "id": 2,
+        "mode": "RULE_FALLBACK",
+        "record_class": "PROD"
+      }
+    },
+    "overview_invalid_dt_400": {
+      "passed": true,
+      "detail": "status=400"
+    },
+    "analyze_force_200": {
+      "passed": true,
+      "detail": "status=200"
+    },
+    "analyze_force_rule_fallback": {
+      "passed": true,
+      "detail": {
+        "mode": "RULE_FALLBACK",
+        "guard": "TIMEOUT_FALLBACK"
+      }
+    },
+    "analyze_force_reason": {
+      "passed": true,
+      "detail": "demo_force_fallback"
+    },
+    "analyze_has_shap_top3": {
+      "passed": true,
+      "detail": 3
+    },
+    "analyze_citations_valid": {
+      "passed": true,
+      "detail": [
+        "SOP-006",
+        "CASE-005"
+      ]
+    },
+    "analyze_summary_not_llm": {
+      "passed": true,
+      "detail": "## 结论（规则模板降级）\n分区 2026-11-24 的 `dwd_order_wide` 判定为「分区行数骤降」异动"
+    },
+    "analyze_sql_readonly_select": {
+      "passed": true,
+      "detail": "SELECT dt, COUNT(*) AS row_count FROM dwd_order_wide WHERE dt BETWEEN '2026-11-18' AND '2026-11-24' GROUP BY dt ORDER BY"
+    },
+    "analyze_rag_hits": {
+      "passed": true,
+      "detail": 2
+    },
+    "analyze_default_200": {
+      "passed": true,
+      "detail": ""
+    },
+    "analyze_default_fallback_no_key": {
+      "passed": true,
+      "detail": "llm_not_configured"
+    },
+    "demo_on_200": {
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "active": true,
+        "ttl": 60.0
+      }
+    },
+    "demo_on_reason": {
+      "passed": true,
+      "detail": "demo_fallback_switch_active"
+    },
+    "demo_on_health_flag": {
+      "passed": true,
+      "detail": true
+    },
+    "demo_off_200": {
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "active": false
+      }
+    },
+    "demo_off_health_flag": {
+      "passed": true,
+      "detail": ""
+    },
+    "interactions_created_isolated_rows": {
+      "passed": true,
+      "detail": {
+        "created": 4,
+        "t10_rows": 7
+      }
+    },
+    "prod_baseline_untouched_by_tests": {
+      "passed": true,
+      "detail": {
+        "before": {
+          "gov_rca_reports_total": 8,
+          "gov_rca_reports_prod": 2,
+          "gov_rca_reports_latest_prod_id": 2,
+          "gov_rca_reports_t10_isolated": 3,
+          "gov_etl_runs": 1313,
+          "gov_quality_results": 1322
+        },
+        "after": {
+          "gov_rca_reports_total": 12,
+          "gov_rca_reports_prod": 2,
+          "gov_rca_reports_latest_prod_id": 2,
+          "gov_rca_reports_t10_isolated": 7,
+          "gov_etl_runs": 1313,
+          "gov_quality_results": 1322
+        }
+      }
+    },
+    "etl_quality_tables_untouched": {
+      "passed": true,
+      "detail": ""
+    },
+    "cleanup_removes_t10_rows": {
+      "passed": true,
+      "detail": {
+        "deleted": 8
+      }
+    },
+    "prod_baseline_restored": {
+      "passed": true,
+      "detail": {
+        "before_total": 8,
+        "before_t10_rows": 3,
+        "expected_after_total": 5,
+        "after_total": 5,
+        "prod_before": 2,
+        "prod_after": 2
+      }
+    },
+    "overview_latest_rca_still_prod_after_cleanup": {
+      "passed": true,
+      "detail": {
+        "report_id": 2,
+        "record_class": "PROD"
+      }
+    },
+    "ui_browser_check_all_passed": {
+      "passed": true,
+      "detail": {
+        "failed": []
+      }
+    },
+    "ui_browser_zero_console_page_errors": {
+      "passed": true,
+      "detail": ""
+    }
+  },
+  "errors": [],
+  "interactions": {
+    "analyze_force_fallback": {
+      "status": 200,
+      "latency_ms": 42.53,
+      "report_id": 70,
+      "mode": "RULE_FALLBACK",
+      "guardrail_status": "TIMEOUT_FALLBACK",
+      "fallback_reason": "demo_force_fallback",
+      "citations": [
+        "SOP-006",
+        "CASE-005"
+      ],
+      "shap_top3_features": [
+        "row_count",
+        "delay_rate",
+        "null_rate"
+      ],
+      "rag_hit_count": 2,
+      "sql_status": "PASS",
+      "sql_checks": [
+        "no_comments",
+        "single_statement",
+        "select_only",
+        "no_write_operation",
+        "functions_allowed",
+        "tables_whitelisted:dwd_order_wide",
+        "limit_ok"
+      ],
+      "run_id": "t10-accept-20261223135332-analyze-force",
+      "record_class": "DRILL"
+    },
+    "analyze_default_no_llm_key": {
+      "status": 200,
+      "latency_ms": 49.69,
+      "report_id": 71,
+      "mode": "RULE_FALLBACK",
+      "guardrail_status": "TIMEOUT_FALLBACK",
+      "fallback_reason": "llm_not_configured",
+      "citations": [
+        "DOC-METRIC-04",
+        "SOP-007",
+        "CASE-006"
+      ],
+      "run_id": "t10-accept-20261223135332-analyze-default"
+    },
+    "demo_fallback_on": {
+      "status": 200,
+      "latency_ms": 32.96,
+      "report_id": 72,
+      "demo_fallback_active": true,
+      "demo_ttl_sec": 60.0,
+      "fallback_reason": "demo_fallback_switch_active",
+      "run_id": "t10-accept-20261223135332-demo-on"
+    },
+    "demo_fallback_off": {
+      "status": 200,
+      "latency_ms": 31.56,
+      "report_id": 73,
+      "demo_fallback_active": false,
+      "run_id": "t10-accept-20261223135332-demo-off"
+    }
+  },
+  "db_isolation": {
+    "before": {
+      "gov_rca_reports_total": 8,
+      "gov_rca_reports_prod": 2,
+      "gov_rca_reports_latest_prod_id": 2,
+      "gov_rca_reports_t10_isolated": 3,
+      "gov_etl_runs": 1313,
+      "gov_quality_results": 1322
+    },
+    "after_tests": {
+      "gov_rca_reports_total": 12,
+      "gov_rca_reports_prod": 2,
+      "gov_rca_reports_latest_prod_id": 2,
+      "gov_rca_reports_t10_isolated": 7,
+      "gov_etl_runs": 1313,
+      "gov_quality_results": 1322
+    },
+    "deleted_t10_rows": 8,
+    "after_cleanup": {
+      "gov_rca_reports_total": 5,
+      "gov_rca_reports_prod": 2,
+      "gov_rca_reports_latest_prod_id": 2,
+      "gov_rca_reports_t10_isolated": 0,
+      "gov_etl_runs": 1313,
+      "gov_quality_results": 1322
+    },
+    "expected_baseline_after_cleanup": 5
+  },
+  "containers": [
+    {
+      "name": "pg-meta-source",
+      "container_id": "042d109ed7b1",
+      "image": "postgres:16",
+      "status": "running",
+      "health": "healthy",
+      "started_at": "2026-12-23T05:41:08.59504782Z",
+      "created": "2026-12-22T09:19:00.999766231Z",
+      "mem_limit_bytes": 751619276,
+      "mem_limit_gib": 0.7,
+      "expected_mem_limit_gib": 0.7
+    },
+    {
+      "name": "mssql-source",
+      "container_id": "fdddd0c4915b",
+      "image": "mcr.microsoft.com/mssql/server:2022-latest",
+      "status": "running",
+      "health": "healthy",
+      "started_at": "2026-12-23T05:41:08.575785329Z",
+      "created": "2026-12-22T09:19:00.937576354Z",
+      "mem_limit_bytes": 2147483648,
+      "mem_limit_gib": 2.0,
+      "expected_mem_limit_gib": 2.0
+    },
+    {
+      "name": "mongo-source",
+      "container_id": "3eecf3320c99",
+      "image": "mongo:7.0",
+      "status": "running",
+      "health": "healthy",
+      "started_at": "2026-12-23T05:41:08.5978239Z",
+      "created": "2026-12-22T10:04:47.415132259Z",
+      "mem_limit_bytes": 858993459,
+      "mem_limit_gib": 0.8,
+      "expected_mem_limit_gib": 0.8
+    },
+    {
+      "name": "mage-etl",
+      "container_id": "3a13036344ae",
+      "image": "mageai/mageai:latest",
+      "status": "running",
+      "health": "healthy",
+      "started_at": "2026-12-23T05:41:08.614383377Z",
+      "created": "2026-12-22T09:55:00.473578649Z",
+      "mem_limit_bytes": 4831838208,
+      "mem_limit_gib": 4.5,
+      "expected_mem_limit_gib": 4.5
+    },
+    {
+      "name": "ai-rca",
+      "container_id": "1772c7e0a964",
+      "image": "ai-rca-service:t9",
+      "status": "running",
+      "health": "healthy",
+      "started_at": "2026-12-23T05:41:08.607892849Z",
+      "created": "2026-12-22T16:24:35.722137086Z",
+      "mem_limit_bytes": 1610612736,
+      "mem_limit_gib": 1.5,
+      "expected_mem_limit_gib": 1.5
+    },
+    {
+      "name": "web-dashboard",
+      "container_id": "885873f993e5",
+      "image": "web-dashboard:t10",
+      "status": "running",
+      "health": "healthy",
+      "started_at": "2026-12-23T05:48:15.087600773Z",
+      "created": "2026-12-23T05:48:14.565309374Z",
+      "mem_limit_bytes": 536870912,
+      "mem_limit_gib": 0.5,
+      "expected_mem_limit_gib": 0.5
+    }
+  ],
+  "stack_memory": {
+    "mem_limit_total_bytes": 10737418239,
+    "mem_limit_total_gib": 10.0,
+    "budget_gib": 10.0,
+    "within_budget": true,
+    "breakdown_gib": {
+      "pg-meta-source": 0.7,
+      "mssql-source": 2.0,
+      "mongo-source": 0.8,
+      "mage-etl": 4.5,
+      "ai-rca": 1.5,
+      "web-dashboard": 0.5
+    }
+  },
+  "static_assets": {
+    "index": {
+      "status": 200,
+      "bytes": 848,
+      "latency_ms": 38.22
+    },
+    "assets": [
+      {
+        "path": "/assets/index-5sTZyVwg.js",
+        "status": 200,
+        "bytes": 2164351,
+        "latency_ms": 19.56,
+        "missing_markers": []
+      },
+      {
+        "path": "/assets/index-D3UApxgB.css",
+        "status": 200,
+        "bytes": 373483,
+        "latency_ms": 21.87
+      }
+    ],
+    "healthz": {
+      "status": 200,
+      "body": "ok"
+    }
+  },
+  "api_contract": {
+    "health": {
+      "status": 200,
+      "latency_ms": 14.71,
+      "chunk_count": 45,
+      "llm_configured": false,
+      "demo_fallback_active": false
+    },
+    "overview": {
+      "status": 200,
+      "latency_ms": 376.09,
+      "top_keys": [
+        "dt",
+        "etl_runs",
+        "generated_at",
+        "latest_rca",
+        "quality_scores",
+        "spark_benchmark",
+        "trend_series"
+      ],
+      "dt": "2026-12-21",
+      "etl_runs_count": 40,
+      "quality_rule_count": 36,
+      "quality_passed_count": 36,
+      "quality_dimensions": 6,
+      "overall_health": 100.0,
+      "trend_len": 30,
+      "trend_anomaly_days": 3,
+      "spark_headline_speedup": 1.19,
+      "spark_runs": 2,
+      "latest_rca_report_id": 2,
+      "latest_rca_mode": "RULE_FALLBACK",
+      "latest_rca_record_class": "PROD"
+    }
+  },
+  "ui_browser_check": {
+    "all_checks_passed": true,
+    "checks_total": 41,
+    "checks_failed": [],
+    "console_errors": 0,
+    "page_errors": 0,
+    "request_failures": 0,
+    "interactions": {
+      "analyze": {
+        "status": 200,
+        "report_id": 67,
+        "mode": "RULE_FALLBACK",
+        "guardrail_status": "TIMEOUT_FALLBACK",
+        "citations": [
+          "SOP-006",
+          "CASE-005"
+        ],
+        "shap_top3_features": [
+          "row_count",
+          "delay_rate",
+          "null_rate"
+        ],
+        "headers": {
+          "record_class": "DRILL",
+          "run_id": "t10-ui-analyze-20261223055146-t9u5"
+        }
+      },
+      "demo_on": {
+        "status": 200,
+        "report_id": 68,
+        "demo_fallback_active": true,
+        "demo_ttl_sec": 60,
+        "fallback_reason": "demo_fallback_switch_active"
+      },
+      "demo_off": {
+        "status": 200,
+        "report_id": 69,
+        "demo_fallback_active": false
+      },
+      "dt_switch": {
+        "status": 200,
+        "dt": "2026-12-17"
+      }
+    },
+    "finished_at": "2026-12-23T05:51:55.916Z"
+  },
+  "summary": {
+    "checks_passed": 55,
+    "checks_total": 55,
+    "all_passed": true
+  },
+  "finished_at": "2026-12-23T13:53:36+08:00"
+}
