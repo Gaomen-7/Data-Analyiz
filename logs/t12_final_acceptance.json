@@ -1,7 +1,7 @@
 {
   "task": "T12",
   "title": "T12 代码冻结终验（mage-etl 镜像固化 / 6 端口 127.0.0.1 / 重建后数据无损 / 37 条门禁 / HTTP / 仓库洁净）",
-  "generated_at": "2026-12-23T15:44:07+08:00",
+  "generated_at": "2026-12-23T15:44:37+08:00",
   "web_base_url": "http://127.0.0.1:8080",
   "baseline_path": "D:\\Project\\Data Analyist\\bigdata-governance-ai-ops\\logs\\t12_pre_rebuild_baseline.json",
   "checks": {
@@ -476,8 +476,8 @@
   },
   "quality_gate": {
     "exit_code": 0,
-    "wall_sec": 17.24,
-    "run_id": "prod-full-20261223154415-59dfd1",
+    "wall_sec": 17.12,
+    "run_id": "prod-full-20261223154445-552cf6",
     "dt": "2026-12-21",
     "decision": "PASS",
     "source_provider_used": "mssql_live",
@@ -495,24 +495,24 @@
   "http_e2e": {
     "index": {
       "status": 200,
-      "ms": 17.66,
+      "ms": 16.52,
       "contains_app_mount": true,
       "bytes": 813
     },
     "healthz": {
       "status": 200,
-      "ms": 16.74,
+      "ms": 1.23,
       "body": "ok"
     },
     "api_health": {
       "status": 200,
-      "ms": 16.54,
+      "ms": 3.27,
       "body_status": "ok",
       "kb_chunks": 45
     },
     "overview_2026_12_21": {
       "status": 200,
-      "ms": 391.41,
+      "ms": 374.61,
       "keys": [
         "dt",
         "etl_runs",
@@ -705,6 +705,76 @@
         "match_head": "sk-t9-verify-valid-key-0..."
       },
       {
+        "file": "logs/t12_final_acceptance.json",
+        "rule": "openai_or_sk_key",
+        "match_head": "sk-t9-verify-valid-key-0..."
+      },
+      {
+        "file": "logs/t12_final_acceptance.json",
+        "rule": "openai_or_sk_key",
+        "match_head": "sk-t9-verify-valid-key-0..."
+      },
+      {
+        "file": "logs/t12_final_acceptance.json",
+        "rule": "openai_or_sk_key",
+        "match_head": "sk-t9-verify-valid-key-0..."
+      },
+      {
+        "file": "logs/t12_final_acceptance.json",
+        "rule": "openai_or_sk_key",
+        "match_head": "sk-t9-verify-valid-key-0..."
+      },
+      {
+        "file": "logs/t12_final_acceptance.json",
+        "rule": "openai_or_sk_key",
+        "match_head": "sk-t9-verify-valid-key-0..."
+      },
+      {
+        "file": "logs/t12_final_acceptance.json",
+        "rule": "openai_or_sk_key",
+        "match_head": "sk-t9-verify-valid-key-0..."
+      },
+      {
+        "file": "logs/t12_final_acceptance.json",
+        "rule": "openai_or_sk_key",
+        "match_head": "sk-t9-verify-valid-key-0..."
+      },
+      {
+        "file": "logs/t12_final_acceptance.json",
+        "rule": "openai_or_sk_key",
+        "match_head": "sk-t9-verify-valid-key-0..."
+      },
+      {
+        "file": "logs/t12_final_acceptance.json",
+        "rule": "openai_or_sk_key",
+        "match_head": "sk-t9-verify-valid-key-0..."
+      },
+      {
+        "file": "logs/t12_final_acceptance.json",
+        "rule": "openai_or_sk_key",
+        "match_head": "sk-t9-verify-valid-key-0..."
+      },
+      {
+        "file": "logs/t12_final_acceptance.json",
+        "rule": "openai_or_sk_key",
+        "match_head": "sk-t9-verify-valid-key-0..."
+      },
+      {
+        "file": "logs/t12_final_acceptance.json",
+        "rule": "openai_or_sk_key",
+        "match_head": "sk-t9-verify-valid-key-0..."
+      },
+      {
+        "file": "logs/t12_final_acceptance.json",
+        "rule": "openai_or_sk_key",
+        "match_head": "sk-t9-verify-valid-key-0..."
+      },
+      {
+        "file": "logs/t12_final_acceptance.json",
+        "rule": "openai_or_sk_key",
+        "match_head": "sk-t9-verify-valid-key-0..."
+      },
+      {
         "file": "web-dashboard/verify_t12.py",
         "rule": "openai_or_sk_key",
         "match_head": "sk-t9-verify-valid-key-0..."
@@ -715,15 +785,13 @@
         "match_head": "sk-t9-verify-valid-key-0..."
       }
     ],
-    "working_tree_status_lines": [
-      " M logs/t12_final_acceptance.json"
-    ],
-    "working_tree_clean": false,
+    "working_tree_status_lines": [],
+    "working_tree_clean": true,
     "tracked_demo_gif_bytes": 7998265,
     "gitignore_ignores_env": true
   },
   "repo_hygiene_notes": {
-    "secret_placeholder_matches_ignored_count": 34,
+    "secret_placeholder_matches_ignored_count": 48,
     "secret_placeholder_matches_ignored_sample": [
       {
         "file": "README.md",
@@ -749,5 +817,5 @@
     "all_passed": true,
     "errors": 0
   },
-  "finished_at": "2026-12-23T15:44:30+08:00"
+  "finished_at": "2026-12-23T15:45:01+08:00"
 }
