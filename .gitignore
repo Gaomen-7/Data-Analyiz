@@ -7,6 +7,8 @@ __pycache__/
 venv/
 .pytest_cache/
 data/raw/
+# OPT-REAL-1：外部真实数据集（REES46 2019-Dec CSV/压缩包，约 396MB），严禁入库
+data/external/
 warehouse_hdfs/
 logs/*.log
 chroma_db/

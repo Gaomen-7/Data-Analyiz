@@ -1,0 +1,1 @@
+"""OPT-REAL-1：REES46 2019-Dec 真实电商事件流独立验证模块（隔离于 P0 主线 `warehouse_hdfs/{ods,dwd,dws,ads}`）。"""

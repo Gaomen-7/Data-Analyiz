@@ -474,3 +474,69 @@ T11 通过 `web-dashboard/verify_t11.py` 重新逐项实算：`diff = 0.00`（�
 ## 17. License
 
 本项目采用仓库根目录 `LICENSE` 所列许可；第三方组件与数据声明见 `NOTICE`。
+
+---
+
+## 18. 可选扩展：百万级真实电商数据（REES46 2019-Dec，353 万行）验证（OPT-REAL-1）
+
+> 该模块是 `v1.0.0-mvp`（tag `0474a6e`）之后的**独立可选增强分支**，与 P0 主线物理隔离：只读写 `warehouse_hdfs/_opt_rees46/` 与 `logs/opt_rees46_*.json`，不写 PG 元数据表、不碰 Derby metastore、不改 6 容器配置/镜像/端口，也不影响主数仓 `warehouse_hdfs/{ods,dwd,dws,ads}`（2,165 个文件）与 `v1.0.0-mvp` 的验收口径。原始 CSV 位于 `.gitignore` 管控的 `data/external/`，不入 Git。
+
+### 18.1 数据源与真实脏数据
+
+- 数据源：Kaggle REES46 Cosmetics Shop 2019-Dec 单月事件流 `2019-Dec.csv`（415,302,972 字节，CSV SHA256 `ebf98f50...d2008e`；任务给定 zip 基准 SHA256 `2cbd4915...d8e3e1`）。
+- 真实规模与锚点（0 偏差）：3,533,286 行 / 31 个日分区（`2019-12-01`~`2019-12-31`）；`view 1,728,331`、`cart 927,124`、`remove_from_cart 664,655`、`purchase 213,176`。
+- 真实脏数据：`category_code` 缺失 3,474,821（98.35%）、`brand` 缺失 1,510,289（42.74%）、`user_session` 缺失 779（0.022%）、`price < 0` 18 行（全在 `purchase`，合计 -539.68）、`price == 0` 7,589 行。
+
+### 18.2 独立流水线（`etl/opt_rees46/`）
+
+- `rees46_etl.py`：PySpark `local[2]` / `driver.memory=1536m` / `maxResultSize=512m`，流式读取 CSV → ODS → DWD → DIM/DWS/ADS（Snappy Parquet，独立目录 `warehouse_hdfs/_opt_rees46/`）。
+- 清洗规则（行数守恒，不静默丢行）：
+  - `price < 0` 的 18 行隔离到 `dwd_events_quarantine`（`quarantine_reason='NEGATIVE_PRICE'`），不计入正向 GMV；
+  - `user_session` 缺失 779 行保留并打 `session_missing=true`；
+  - `brand` / `category_code` 缺失归一化为 `'UNKNOWN'` 并保留 `brand_missing` / `category_missing` 标志列；
+  - 守恒断言：`3,533,268 (DWD 有效) + 18 (隔离) = 3,533,286 (ODS)`。
+
+| 表 | 行数 | 分区/文件 | 大小 | 说明 |
+| :--- | ---: | :--- | ---: | :--- |
+| `ods/ods_rees46_events` | 3,533,286 | 31 分区 | 81.9 MB | 原始事件流，`dt`=UTC 日期 |
+| `dwd/dwd_events` | 3,533,268 | 31 分区 | 90.9 MB | 有效事件；`purchase=213,158` |
+| `dwd/dwd_events_quarantine` | 18 | 10 分区 | 32.8 KB | 全为 `NEGATIVE_PRICE`，全为 `purchase` |
+| `dim/dim_brand` | 253 | 1 文件 | 4.3 KB | 252 真实品牌 + `UNKNOWN` |
+| `dws/dws_rees46_brand_daily` | 6,684 | 31 分区 | 262.7 KB | `dt × brand_key` 日级品牌汇总 |
+| `ads/ads_rees46_daily_funnel` | 31 | 1 文件 | 6.2 KB | 日级漏斗（view/cart/remove/purchase、转化率、正向 GMV） |
+
+- 正向购买 GMV（`event_type='purchase' AND price >= 0`）：ODS / DWD / DWS / ADS 四层均为 **`1,078,164.53`**（107,816,453 分，与锚点 diff = `0.00`）。
+- 独立质量门禁（`verify_opt_rees46.py` → `logs/opt_rees46_quality_report.json`）：**53/53 通过**（31 天连续无缺口、行数守恒、负价隔离、GMV 对账、维度归一化等）。
+- 本次 ETL 耗时 `67.5s`（ODS 26.2s / DWD 23.1s / DIM 5.2s / DWS 8.4s / ADS 4.5s），进程总耗时 `72.8s`。
+
+### 18.3 353 万行真实 NULL 倾斜 PySpark A/B 压测（`rees46_skew_benchmark.py`）
+
+利用 `brand` 缺失 42.74% 归一化为 `brand_key='UNKNOWN'` 的天然热点键（1,510,271 行，占有效 DWD 42.7443%，正向购买 GMV `440,747.25`）：
+
+- **Baseline**：关 AQE、关自动广播，`brand_key` SortMerge Join 维表 + 单相 `groupBy` 聚合；
+- **Optimized**：开 AQE + `broadcast(dim_brand)` + 两阶段 Salting（`xxhash64(user_id, product_id, event_time) % 16` 加盐 → 局部聚合 → 去盐全局汇总）。
+
+| 指标 | Baseline | Optimized | 变化 |
+| :--- | ---: | ---: | ---: |
+| 端到端 pipeline 耗时 | 5.425 s | 4.663 s | -14.05%（1.16x） |
+| Action 窗口 Jobs 跨度 | 4.214 s | 3.821 s | -9.33% |
+| 倾斜/聚合 Stage 耗时 | 2.215 s（stage 4，32 tasks） | 2.643 s（stage 3，2 tasks） | 见下方读数说明 |
+| Task 耗时 max / median / p95 | 794 / 84.5 / 629 ms | 2,629 / 2,529.5 / 2,629 ms | — |
+| Task 耗时倾斜比（max/median） | 9.40x | 1.04x | 9.40x → 1.04x |
+| 分区行数 max（热点分区） | 1,530,204 | 3,612 | -99.76% |
+| 分区行数倾斜比（max/median） | 46.04x | 1.00x | 46.04x → 1.00x |
+| Shuffle Read / Write 字节 | 26,922,801 / 26,922,801 | 361,683 / 361,683 | -98.66% |
+| Shuffle Read / Write 记录数 | 3,533,521 | 7,464 | -99.79% |
+| Spill（内存+磁盘） | 0 B | 0 B | 0 |
+| 输出 part 文件数 | 32 | 1 | — |
+| 物理计划关键算子 | SortMergeJoin ×1、Sort ×2、Exchange ×2、HashAggregate ×2 | BroadcastHashJoin ×1、Exchange ×2、HashAggregate ×4 | 消除维表 Shuffle 与热点排序 |
+
+- **100% 数值等价**：253 个品牌逐品牌比对 8 个字段（`is_unknown`、`category_cnt`、四类事件计数、`purchase_cnt`、`purchase_gmv`）**0 差异**；总量 `total_events=3,533,268`、`purchase_gmv=1,078,164.53`、`diff=0.00`。
+- 读数说明：Optimized 在 AQE 下把中间 Shuffle 合并为 2 个分区（`local[2]`），所以**单 Task 更重**（每个任务读完约一半输入并完成带盐局部聚合，max 2.63s），牺牲了部分并行度；换来的是 Task 倾斜比 9.40x → 1.04x、分区行数倾斜比 46.04x → 1.00x、Shuffle 量 -98.66%，端到端仍快 14.05%。Baseline 的 Stage 指标取倾斜最重的 Stage 4；Optimized 打散后没有 Stage 触发倾斜阈值，回退取最慢 Stage 3（`skewed_stage_source=slowest_stage_fallback`）。
+
+### 18.4 资源与零破坏核验（`logs/opt_rees46_resource_peak.json`）
+
+- `mage-etl` 全程峰值 **2,998.27 MiB / 4.5 GiB（65.07%）** < 85% 红线，无 OOM、Spill 0；ETL 阶段 2,998.27 MiB、质检 1,123.33 MiB、压测 2,036.74 MiB；全栈 6 容器峰值合计 4.96 GiB / 10.0 GiB（49.62%）。
+- 隔离核验：主数仓 2,165 个文件 SHA256 树指纹不变（`37f21688...`）；PG 计数不变（`gov_etl_runs=1313` / `gov_quality_results=1322` / `gov_rca_reports=5`）；T5/T11/T12 证据 SHA256 不变；6 容器 healthy、ID 不变、mem_limit 合计 10.0 GiB、端口全部 `127.0.0.1`。
+- 复现（宿主机、仓库根目录）：`.\.venv\Scripts\python.exe etl\opt_rees46\run_opt_rees46.py`（依次在 `mage-etl` 内执行 ETL → 质检 → 压测，并做前后快照校验）。
+- 单测：`tests/test_opt_rees46.py`（合成 8 行夹具，不依赖 396 MB 大文件）；四端回归结果见 `logs/opt_rees46_regression_tests.json`。

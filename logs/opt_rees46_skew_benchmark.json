@@ -1,0 +1,1785 @@
+{
+  "task": "OPT-REAL-1",
+  "stage": "REES46_SKEW_BENCHMARK",
+  "node": "OPT-REAL-1",
+  "generated_at": "2026-12-24T15:41:55+08:00",
+  "script": "etl/opt_rees46/rees46_skew_benchmark.py",
+  "data_source_tag": "REES46_COSMETICS_2019_DEC_REAL",
+  "data_source": "REES46 Cosmetics Shop 2019-12（公开真实电商事件流）",
+  "data_source_note": "真实公开电商事件流（REES46 2019-12），非仿真数据；输入为 OPT 独立 DWD 有效表 3,533,268 行（原始 3,533,286 行中 18 行负价已隔离）",
+  "description": "同口径 A/B：Baseline（AQE/广播关闭，按 brand_key SortMerge Join 维表 + 单相分组聚合）vs Optimized（AQE + 显式 Broadcast 维表 + brand_key 两阶段 Salting 聚合，行级盐源 user_id/product_id/event_time）",
+  "environment": {
+    "spark_master": "local[2]",
+    "spark_version": "3.5.3",
+    "driver_memory": "1536m",
+    "driver_max_result_size": "512m",
+    "shuffle_partitions": 32,
+    "salt_buckets": 16,
+    "hive_enabled": false,
+    "execution_model": "每个场景独立子进程 + 独立 SparkSession 顺序执行；Action 写 /tmp 临时 Parquet；每轮 spark.stop() 且子进程退出释放 JVM；mage-etl mem_limit=4.5GiB 未调整",
+    "metrics_source": "Spark UI REST API（AppStatusStore，与 SparkListener 同源）+ time.perf_counter 精确计时",
+    "baseline_config": {
+      "spark.driver.maxResultSize": "512m",
+      "spark.driver.memory": "1536m",
+      "spark.sql.adaptive.advisoryPartitionSizeInBytes": "1m",
+      "spark.sql.adaptive.coalescePartitions.enabled": "false",
+      "spark.sql.adaptive.enabled": "false",
+      "spark.sql.adaptive.skewJoin.enabled": "false",
+      "spark.sql.autoBroadcastJoinThreshold": "-1",
+      "spark.sql.shuffle.partitions": "32"
+    },
+    "optimized_config": {
+      "spark.driver.maxResultSize": "512m",
+      "spark.driver.memory": "1536m",
+      "spark.sql.adaptive.advisoryPartitionSizeInBytes": "1m",
+      "spark.sql.adaptive.coalescePartitions.enabled": "true",
+      "spark.sql.adaptive.enabled": "true",
+      "spark.sql.adaptive.skewJoin.enabled": "true",
+      "spark.sql.autoBroadcastJoinThreshold": "10485760",
+      "spark.sql.shuffle.partitions": "32"
+    }
+  },
+  "reference_anchors": {
+    "brand_cnt": 253,
+    "total_events": 3533268,
+    "view_cnt": 1728331,
+    "cart_cnt": 927124,
+    "remove_from_cart_cnt": 664655,
+    "purchase_cnt": 213158,
+    "purchase_gmv_cents": "1078164.53"
+  },
+  "runs": [
+    {
+      "label": "real_1x_rees46_2019_dec",
+      "data_scope": "真实数据 REES46 2019-Dec：DWD 有效表 3,533,268 行 × dim_brand 253 行（brand 缺失归一化 UNKNOWN 为天然热点键）",
+      "worker_windows": {
+        "baseline": {
+          "start_epoch": 1798098087.93,
+          "end_epoch": 1798098102.239
+        },
+        "optimized": {
+          "start_epoch": 1798098102.24,
+          "end_epoch": 1798098115.409
+        }
+      },
+      "scenarios": {
+        "baseline": {
+          "scenario": "baseline",
+          "app_id": "local-1798098090805",
+          "spark_version": "3.5.3",
+          "spark_config": {
+            "spark.sql.adaptive.skewJoin.enabled": "false",
+            "spark.sql.shuffle.partitions": "32",
+            "spark.driver.host": "b7cff78bffc8",
+            "spark.sql.adaptive.coalescePartitions.enabled": "false",
+            "spark.driver.memory": "1536m",
+            "spark.sql.autoBroadcastJoinThreshold": "-1",
+            "spark.sql.adaptive.enabled": "false",
+            "spark.driver.port": "39237",
+            "spark.driver.extraJavaOptions": "-Djava.net.preferIPv6Addresses=false -XX:+IgnoreUnrecognizedVMOptions --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.lang.reflect=ALL-UNNAMED --add-opens=java.base/java.io=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.base/java.nio=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED --add-opens=java.base/jdk.internal.ref=ALL-UNNAMED --add-opens=java.base/sun.nio.ch=ALL-UNNAMED --add-opens=java.base/sun.nio.cs=ALL-UNNAMED --add-opens=java.base/sun.security.action=ALL-UNNAMED --add-opens=java.base/sun.util.calendar=ALL-UNNAMED --add-opens=java.security.jgss/sun.security.krb5=ALL-UNNAMED -Djdk.reflect.useDirectMethodHandle=false",
+            "spark.driver.maxResultSize": "512m",
+            "spark.master": "local[2]",
+            "spark.sql.adaptive.advisoryPartitionSizeInBytes": "1m"
+          },
+          "timings": {
+            "session_boot_sec": 2.756,
+            "pipeline_elapsed_sec": 5.425,
+            "session_boot_plus_pipeline_sec": 8.18,
+            "spark_stop_sec": 0.521,
+            "worker_total_sec": 13.637
+          },
+          "physical_plan": {
+            "operator_counts": {
+              "Exchange": 2,
+              "HashAggregate": 2,
+              "Sort": 2,
+              "SortMergeJoin": 1
+            },
+            "exchange_count": 2,
+            "broadcast_join_count": 0,
+            "sort_merge_join_count": 1,
+            "aggregate_count": 2,
+            "plan_outline": [
+              "*(5) HashAggregate(keys=[brand_key#8, is_unknown#40, category_cnt#41L], functions=[count(1), sum(_is_view#64L), sum(_is_cart#65L), sum(_is_remove#66L), sum(_is_purchase#67L), sum(_purchase_gmv#68)], output=[brand_key#8, ",
+              "+- *(5) HashAggregate(keys=[brand_key#8, is_unknown#40, category_cnt#41L], functions=[partial_count(1), partial_sum(_is_view#64L), partial_sum(_is_cart#65L), partial_sum(_is_remove#66L), partial_sum(_is_purchase#67L), pa",
+              "+- *(5) SortMergeJoin [brand_key#8], [brand_key#39], Inner",
+              ":- *(2) Sort [brand_key#8 ASC NULLS FIRST], false, 0",
+              ":  +- Exchange hashpartitioning(brand_key#8, 32), ENSURE_REQUIREMENTS, [plan_id=176]",
+              "+- *(4) Sort [brand_key#39 ASC NULLS FIRST], false, 0",
+              "+- Exchange hashpartitioning(brand_key#39, 32), ENSURE_REQUIREMENTS, [plan_id=185]"
+            ]
+          },
+          "spark_metrics": {
+            "jobs": [
+              {
+                "job_id": 0,
+                "status": "SUCCEEDED",
+                "name": "parquet at NativeMethodAccessorImpl.java:0",
+                "num_tasks": 1,
+                "num_completed_tasks": 1,
+                "stage_ids": [
+                  0
+                ],
+                "submission_time": "2026-12-24T07:41:33.605GMT",
+                "completion_time": "2026-12-24T07:41:34.044GMT",
+                "duration_sec": 0.439
+              },
+              {
+                "job_id": 1,
+                "status": "SUCCEEDED",
+                "name": "parquet at NativeMethodAccessorImpl.java:0",
+                "num_tasks": 1,
+                "num_completed_tasks": 1,
+                "stage_ids": [
+                  1
+                ],
+                "submission_time": "2026-12-24T07:41:34.656GMT",
+                "completion_time": "2026-12-24T07:41:34.724GMT",
+                "duration_sec": 0.068
+              },
+              {
+                "job_id": 2,
+                "status": "SUCCEEDED",
+                "name": "parquet at NativeMethodAccessorImpl.java:0",
+                "num_tasks": 35,
+                "num_completed_tasks": 35,
+                "stage_ids": [
+                  2,
+                  3,
+                  4
+                ],
+                "submission_time": "2026-12-24T07:41:36.188GMT",
+                "completion_time": "2026-12-24T07:41:40.402GMT",
+                "duration_sec": 4.214
+              }
+            ],
+            "jobs_span_sec": 6.797,
+            "jobs_sum_sec": 4.721,
+            "stage_count": 5,
+            "stages": [
+              {
+                "stage_id": 0,
+                "attempt_id": 0,
+                "name": "parquet at NativeMethodAccessorImpl.java:0",
+                "status": "COMPLETE",
+                "num_tasks": 1,
+                "stage_duration_sec": 0.427,
+                "stage_exec_sec": 0.221,
+                "executor_run_time_ms": 221,
+                "task_duration_ms": {
+                  "count": 1,
+                  "min": 319.0,
+                  "median": 319.0,
+                  "p95": 319.0,
+                  "max": 319.0,
+                  "mean": 319.0,
+                  "max_over_median": 1.0
+                },
+                "records_basis": null,
+                "records": {
+                  "count": 0,
+                  "min": null,
+                  "median": null,
+                  "p95": null,
+                  "max": null,
+                  "mean": null,
+                  "max_over_median": null
+                },
+                "top_partitions": [],
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "shuffle_read_records": 0,
+                "shuffle_write_records": 0,
+                "input_records": 0,
+                "output_records": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0
+              },
+              {
+                "stage_id": 1,
+                "attempt_id": 0,
+                "name": "parquet at NativeMethodAccessorImpl.java:0",
+                "status": "COMPLETE",
+                "num_tasks": 1,
+                "stage_duration_sec": 0.066,
+                "stage_exec_sec": 0.035,
+                "executor_run_time_ms": 35,
+                "task_duration_ms": {
+                  "count": 1,
+                  "min": 52.0,
+                  "median": 52.0,
+                  "p95": 52.0,
+                  "max": 52.0,
+                  "mean": 52.0,
+                  "max_over_median": 1.0
+                },
+                "records_basis": null,
+                "records": {
+                  "count": 0,
+                  "min": null,
+                  "median": null,
+                  "p95": null,
+                  "max": null,
+                  "mean": null,
+                  "max_over_median": null
+                },
+                "top_partitions": [],
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "shuffle_read_records": 0,
+                "shuffle_write_records": 0,
+                "input_records": 0,
+                "output_records": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0
+              },
+              {
+                "stage_id": 2,
+                "attempt_id": 0,
+                "name": "parquet at NativeMethodAccessorImpl.java:0",
+                "status": "COMPLETE",
+                "num_tasks": 1,
+                "stage_duration_sec": 0.412,
+                "stage_exec_sec": 0.369,
+                "executor_run_time_ms": 369,
+                "task_duration_ms": {
+                  "count": 1,
+                  "min": 397.0,
+                  "median": 397.0,
+                  "p95": 397.0,
+                  "max": 397.0,
+                  "mean": 397.0,
+                  "max_over_median": 1.0
+                },
+                "records_basis": "shuffleWriteRecords",
+                "records": {
+                  "count": 1,
+                  "min": 253.0,
+                  "median": 253.0,
+                  "p95": 253.0,
+                  "max": 253.0,
+                  "mean": 253.0,
+                  "max_over_median": 1.0
+                },
+                "top_partitions": [
+                  {
+                    "partition": 0,
+                    "task_id": 2,
+                    "duration_ms": 397,
+                    "records": 253
+                  }
+                ],
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 6375,
+                "shuffle_read_records": 0,
+                "shuffle_write_records": 253,
+                "input_records": 253,
+                "output_records": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0
+              },
+              {
+                "stage_id": 3,
+                "attempt_id": 0,
+                "name": "parquet at NativeMethodAccessorImpl.java:0",
+                "status": "COMPLETE",
+                "num_tasks": 2,
+                "stage_duration_sec": 1.972,
+                "stage_exec_sec": 3.499,
+                "executor_run_time_ms": 3499,
+                "task_duration_ms": {
+                  "count": 2,
+                  "min": 1560.0,
+                  "median": 1763.5,
+                  "p95": 1967.0,
+                  "max": 1967.0,
+                  "mean": 1763.5,
+                  "max_over_median": 1.12
+                },
+                "records_basis": "shuffleWriteRecords",
+                "records": {
+                  "count": 2,
+                  "min": 1521152.0,
+                  "median": 1766634.0,
+                  "p95": 2012116.0,
+                  "max": 2012116.0,
+                  "mean": 1766634.0,
+                  "max_over_median": 1.14
+                },
+                "top_partitions": [
+                  {
+                    "partition": 0,
+                    "task_id": 3,
+                    "duration_ms": 1967,
+                    "records": 2012116
+                  },
+                  {
+                    "partition": 1,
+                    "task_id": 4,
+                    "duration_ms": 1560,
+                    "records": 1521152
+                  }
+                ],
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 26916426,
+                "shuffle_read_records": 0,
+                "shuffle_write_records": 3533268,
+                "input_records": 3533268,
+                "output_records": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0
+              },
+              {
+                "stage_id": 4,
+                "attempt_id": 0,
+                "name": "parquet at NativeMethodAccessorImpl.java:0",
+                "status": "COMPLETE",
+                "num_tasks": 32,
+                "stage_duration_sec": 2.215,
+                "stage_exec_sec": 3.681,
+                "executor_run_time_ms": 3681,
+                "task_duration_ms": {
+                  "count": 32,
+                  "min": 42.0,
+                  "median": 84.5,
+                  "p95": 629.0,
+                  "max": 794.0,
+                  "mean": 137.22,
+                  "max_over_median": 9.4
+                },
+                "records_basis": "shuffleReadRecords",
+                "records": {
+                  "count": 32,
+                  "min": 4502.0,
+                  "median": 33239.5,
+                  "p95": 303851.0,
+                  "max": 1530204.0,
+                  "mean": 110422.53,
+                  "max_over_median": 46.04
+                },
+                "top_partitions": [
+                  {
+                    "partition": 12,
+                    "task_id": 17,
+                    "duration_ms": 794,
+                    "records": 1530204
+                  },
+                  {
+                    "partition": 0,
+                    "task_id": 5,
+                    "duration_ms": 629,
+                    "records": 303851
+                  },
+                  {
+                    "partition": 23,
+                    "task_id": 28,
+                    "duration_ms": 187,
+                    "records": 277927
+                  }
+                ],
+                "shuffle_read_bytes": 26922801,
+                "shuffle_write_bytes": 0,
+                "shuffle_read_records": 3533521,
+                "shuffle_write_records": 0,
+                "input_records": 0,
+                "output_records": 253,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0
+              }
+            ],
+            "slowest_stage_id": 4,
+            "slowest_stage": {
+              "stage_id": 4,
+              "attempt_id": 0,
+              "name": "parquet at NativeMethodAccessorImpl.java:0",
+              "status": "COMPLETE",
+              "num_tasks": 32,
+              "stage_duration_sec": 2.215,
+              "stage_exec_sec": 3.681,
+              "executor_run_time_ms": 3681,
+              "task_duration_ms": {
+                "count": 32,
+                "min": 42.0,
+                "median": 84.5,
+                "p95": 629.0,
+                "max": 794.0,
+                "mean": 137.22,
+                "max_over_median": 9.4
+              },
+              "records_basis": "shuffleReadRecords",
+              "records": {
+                "count": 32,
+                "min": 4502.0,
+                "median": 33239.5,
+                "p95": 303851.0,
+                "max": 1530204.0,
+                "mean": 110422.53,
+                "max_over_median": 46.04
+              },
+              "top_partitions": [
+                {
+                  "partition": 12,
+                  "task_id": 17,
+                  "duration_ms": 794,
+                  "records": 1530204
+                },
+                {
+                  "partition": 0,
+                  "task_id": 5,
+                  "duration_ms": 629,
+                  "records": 303851
+                },
+                {
+                  "partition": 23,
+                  "task_id": 28,
+                  "duration_ms": 187,
+                  "records": 277927
+                }
+              ],
+              "shuffle_read_bytes": 26922801,
+              "shuffle_write_bytes": 0,
+              "shuffle_read_records": 3533521,
+              "shuffle_write_records": 0,
+              "input_records": 0,
+              "output_records": 253,
+              "memory_bytes_spilled": 0,
+              "disk_bytes_spilled": 0
+            },
+            "slowest_stage_rank_basis": "stage_exec_sec = executorRunTime/1000（全部 Task 执行耗时之和，不含调度排队）",
+            "most_skewed_stage_id": 4,
+            "most_skewed_stage": {
+              "stage_id": 4,
+              "attempt_id": 0,
+              "name": "parquet at NativeMethodAccessorImpl.java:0",
+              "status": "COMPLETE",
+              "num_tasks": 32,
+              "stage_duration_sec": 2.215,
+              "stage_exec_sec": 3.681,
+              "executor_run_time_ms": 3681,
+              "task_duration_ms": {
+                "count": 32,
+                "min": 42.0,
+                "median": 84.5,
+                "p95": 629.0,
+                "max": 794.0,
+                "mean": 137.22,
+                "max_over_median": 9.4
+              },
+              "records_basis": "shuffleReadRecords",
+              "records": {
+                "count": 32,
+                "min": 4502.0,
+                "median": 33239.5,
+                "p95": 303851.0,
+                "max": 1530204.0,
+                "mean": 110422.53,
+                "max_over_median": 46.04
+              },
+              "top_partitions": [
+                {
+                  "partition": 12,
+                  "task_id": 17,
+                  "duration_ms": 794,
+                  "records": 1530204
+                },
+                {
+                  "partition": 0,
+                  "task_id": 5,
+                  "duration_ms": 629,
+                  "records": 303851
+                },
+                {
+                  "partition": 23,
+                  "task_id": 28,
+                  "duration_ms": 187,
+                  "records": 277927
+                }
+              ],
+              "shuffle_read_bytes": 26922801,
+              "shuffle_write_bytes": 0,
+              "shuffle_read_records": 3533521,
+              "shuffle_write_records": 0,
+              "input_records": 0,
+              "output_records": 253,
+              "memory_bytes_spilled": 0,
+              "disk_bytes_spilled": 0
+            },
+            "totals": {
+              "shuffle_read_bytes": 26922801,
+              "shuffle_write_bytes": 26922801,
+              "shuffle_read_records": 3533521,
+              "shuffle_write_records": 3533521,
+              "input_records": 3533521,
+              "output_records": 253,
+              "memory_bytes_spilled": 0,
+              "disk_bytes_spilled": 0,
+              "stage_count": 5,
+              "task_count": 37
+            },
+            "metrics_source": "Spark UI REST API /api/v1/applications/{appId}/{jobs,stages,stages/{stageId}/{attemptId}/taskList}（AppStatusStore，与 SparkListener 同源的任务级指标；taskList 传 offset=0&length=100000 拉全量任务）",
+            "action_window": {
+              "start_epoch": 1798098095.006,
+              "end_epoch": 1798098100.43,
+              "job_ids": [
+                2
+              ],
+              "job_count": 1,
+              "jobs_span_sec": 4.214,
+              "jobs_sum_sec": 4.214,
+              "note": "仅统计 write Action 窗口内提交的 Spark Job（按 submissionTime >= action_start_epoch 过滤）"
+            }
+          },
+          "output_path": "/tmp/opt_rees46_bench/baseline_out",
+          "output_part_files": 32,
+          "worker_started_epoch": 1798098088.411,
+          "worker_finished_epoch": 1798098102.048,
+          "brand_summary": {
+            "totals": {
+              "brand_cnt": 253,
+              "category_cnt": 308,
+              "total_events": 3533268,
+              "view_cnt": 1728331,
+              "cart_cnt": 927124,
+              "remove_from_cart_cnt": 664655,
+              "purchase_cnt": 213158,
+              "purchase_gmv": "1078164.53"
+            },
+            "hot_key": {
+              "brand_key": "UNKNOWN",
+              "total_events": 1510271,
+              "share_pct": 42.7443,
+              "purchase_gmv": "440747.25"
+            }
+          },
+          "anchor_check": {
+            "passed": true,
+            "failed_metrics": [],
+            "checks": [
+              {
+                "metric": "brand_cnt",
+                "expected": 253,
+                "actual": 253,
+                "passed": true
+              },
+              {
+                "metric": "total_events",
+                "expected": 3533268,
+                "actual": 3533268,
+                "passed": true
+              },
+              {
+                "metric": "view_cnt",
+                "expected": 1728331,
+                "actual": 1728331,
+                "passed": true
+              },
+              {
+                "metric": "cart_cnt",
+                "expected": 927124,
+                "actual": 927124,
+                "passed": true
+              },
+              {
+                "metric": "remove_from_cart_cnt",
+                "expected": 664655,
+                "actual": 664655,
+                "passed": true
+              },
+              {
+                "metric": "purchase_cnt",
+                "expected": 213158,
+                "actual": 213158,
+                "passed": true
+              },
+              {
+                "metric": "purchase_gmv_cents",
+                "expected": "1078164.53",
+                "actual": "1078164.53",
+                "passed": true
+              }
+            ]
+          }
+        },
+        "optimized": {
+          "scenario": "optimized",
+          "app_id": "local-1798098104984",
+          "spark_version": "3.5.3",
+          "spark_config": {
+            "spark.sql.autoBroadcastJoinThreshold": "10485760",
+            "spark.sql.shuffle.partitions": "32",
+            "spark.driver.host": "b7cff78bffc8",
+            "spark.driver.memory": "1536m",
+            "spark.driver.extraJavaOptions": "-Djava.net.preferIPv6Addresses=false -XX:+IgnoreUnrecognizedVMOptions --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.lang.reflect=ALL-UNNAMED --add-opens=java.base/java.io=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.base/java.nio=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED --add-opens=java.base/jdk.internal.ref=ALL-UNNAMED --add-opens=java.base/sun.nio.ch=ALL-UNNAMED --add-opens=java.base/sun.nio.cs=ALL-UNNAMED --add-opens=java.base/sun.security.action=ALL-UNNAMED --add-opens=java.base/sun.util.calendar=ALL-UNNAMED --add-opens=java.security.jgss/sun.security.krb5=ALL-UNNAMED -Djdk.reflect.useDirectMethodHandle=false",
+            "spark.sql.adaptive.enabled": "true",
+            "spark.sql.adaptive.skewJoin.enabled": "true",
+            "spark.sql.adaptive.coalescePartitions.enabled": "true",
+            "spark.driver.port": "37657",
+            "spark.driver.maxResultSize": "512m",
+            "spark.master": "local[2]",
+            "spark.sql.adaptive.advisoryPartitionSizeInBytes": "1m"
+          },
+          "timings": {
+            "session_boot_sec": 2.581,
+            "pipeline_elapsed_sec": 4.663,
+            "session_boot_plus_pipeline_sec": 7.244,
+            "spark_stop_sec": 0.159,
+            "worker_total_sec": 12.483
+          },
+          "physical_plan": {
+            "operator_counts": {
+              "BroadcastHashJoin": 1,
+              "Exchange": 2,
+              "HashAggregate": 4
+            },
+            "exchange_count": 2,
+            "broadcast_join_count": 1,
+            "sort_merge_join_count": 0,
+            "aggregate_count": 4,
+            "plan_outline": [
+              "AdaptiveSparkPlan isFinalPlan=false",
+              "+- HashAggregate(keys=[brand_key#8, is_unknown#40, category_cnt#41L], functions=[sum(total_events#94L), sum(view_cnt#98L), sum(cart_cnt#102L), sum(remove_from_cart_cnt#106L), sum(purchase_cnt#110L), sum(purchase_gmv#114)",
+              "+- Exchange hashpartitioning(brand_key#8, is_unknown#40, category_cnt#41L, 32), ENSURE_REQUIREMENTS, [plan_id=324]",
+              "+- HashAggregate(keys=[brand_key#8, is_unknown#40, category_cnt#41L], functions=[partial_sum(total_events#94L), partial_sum(view_cnt#98L), partial_sum(cart_cnt#102L), partial_sum(remove_from_cart_cnt#106L), partial_sum(p",
+              "+- HashAggregate(keys=[brand_key#8, is_unknown#40, category_cnt#41L, _salt#80], functions=[count(1), sum(_is_view#64L), sum(_is_cart#65L), sum(_is_remove#66L), sum(_is_purchase#67L), sum(_purchase_gmv#68)], output=[brand",
+              "+- Exchange hashpartitioning(brand_key#8, is_unknown#40, category_cnt#41L, _salt#80, 32), ENSURE_REQUIREMENTS, [plan_id=320]",
+              "+- HashAggregate(keys=[brand_key#8, is_unknown#40, category_cnt#41L, _salt#80], functions=[partial_count(1), partial_sum(_is_view#64L), partial_sum(_is_cart#65L), partial_sum(_is_remove#66L), partial_sum(_is_purchase#67L",
+              "+- BroadcastHashJoin [brand_key#8], [brand_key#39], Inner, BuildRight, false",
+              "+- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=315]"
+            ]
+          },
+          "spark_metrics": {
+            "jobs": [
+              {
+                "job_id": 0,
+                "status": "SUCCEEDED",
+                "name": "parquet at NativeMethodAccessorImpl.java:0",
+                "num_tasks": 1,
+                "num_completed_tasks": 1,
+                "stage_ids": [
+                  0
+                ],
+                "submission_time": "2026-12-24T07:41:47.710GMT",
+                "completion_time": "2026-12-24T07:41:48.162GMT",
+                "duration_sec": 0.452
+              },
+              {
+                "job_id": 1,
+                "status": "SUCCEEDED",
+                "name": "parquet at NativeMethodAccessorImpl.java:0",
+                "num_tasks": 1,
+                "num_completed_tasks": 1,
+                "stage_ids": [
+                  1
+                ],
+                "submission_time": "2026-12-24T07:41:48.807GMT",
+                "completion_time": "2026-12-24T07:41:48.875GMT",
+                "duration_sec": 0.068
+              },
+              {
+                "job_id": 2,
+                "status": "SUCCEEDED",
+                "name": "$anonfun$withThreadLocalCaptured$1 at FutureTask.java:264",
+                "num_tasks": 1,
+                "num_completed_tasks": 1,
+                "stage_ids": [
+                  2
+                ],
+                "submission_time": "2026-12-24T07:41:50.098GMT",
+                "completion_time": "2026-12-24T07:41:50.452GMT",
+                "duration_sec": 0.354
+              },
+              {
+                "job_id": 3,
+                "status": "SUCCEEDED",
+                "name": "parquet at NativeMethodAccessorImpl.java:0",
+                "num_tasks": 2,
+                "num_completed_tasks": 2,
+                "stage_ids": [
+                  3
+                ],
+                "submission_time": "2026-12-24T07:41:50.743GMT",
+                "completion_time": "2026-12-24T07:41:53.392GMT",
+                "duration_sec": 2.649
+              },
+              {
+                "job_id": 4,
+                "status": "SUCCEEDED",
+                "name": "parquet at NativeMethodAccessorImpl.java:0",
+                "num_tasks": 3,
+                "num_completed_tasks": 1,
+                "stage_ids": [
+                  5,
+                  4
+                ],
+                "submission_time": "2026-12-24T07:41:53.488GMT",
+                "completion_time": "2026-12-24T07:41:53.642GMT",
+                "duration_sec": 0.154
+              },
+              {
+                "job_id": 5,
+                "status": "SUCCEEDED",
+                "name": "parquet at NativeMethodAccessorImpl.java:0",
+                "num_tasks": 4,
+                "num_completed_tasks": 1,
+                "stage_ids": [
+                  6,
+                  7,
+                  8
+                ],
+                "submission_time": "2026-12-24T07:41:53.737GMT",
+                "completion_time": "2026-12-24T07:41:53.919GMT",
+                "duration_sec": 0.182
+              }
+            ],
+            "jobs_span_sec": 6.209,
+            "jobs_sum_sec": 3.859,
+            "stage_count": 9,
+            "stages": [
+              {
+                "stage_id": 0,
+                "attempt_id": 0,
+                "name": "parquet at NativeMethodAccessorImpl.java:0",
+                "status": "COMPLETE",
+                "num_tasks": 1,
+                "stage_duration_sec": 0.439,
+                "stage_exec_sec": 0.215,
+                "executor_run_time_ms": 215,
+                "task_duration_ms": {
+                  "count": 1,
+                  "min": 315.0,
+                  "median": 315.0,
+                  "p95": 315.0,
+                  "max": 315.0,
+                  "mean": 315.0,
+                  "max_over_median": 1.0
+                },
+                "records_basis": null,
+                "records": {
+                  "count": 0,
+                  "min": null,
+                  "median": null,
+                  "p95": null,
+                  "max": null,
+                  "mean": null,
+                  "max_over_median": null
+                },
+                "top_partitions": [],
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "shuffle_read_records": 0,
+                "shuffle_write_records": 0,
+                "input_records": 0,
+                "output_records": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0
+              },
+              {
+                "stage_id": 1,
+                "attempt_id": 0,
+                "name": "parquet at NativeMethodAccessorImpl.java:0",
+                "status": "COMPLETE",
+                "num_tasks": 1,
+                "stage_duration_sec": 0.067,
+                "stage_exec_sec": 0.035,
+                "executor_run_time_ms": 35,
+                "task_duration_ms": {
+                  "count": 1,
+                  "min": 53.0,
+                  "median": 53.0,
+                  "p95": 53.0,
+                  "max": 53.0,
+                  "mean": 53.0,
+                  "max_over_median": 1.0
+                },
+                "records_basis": null,
+                "records": {
+                  "count": 0,
+                  "min": null,
+                  "median": null,
+                  "p95": null,
+                  "max": null,
+                  "mean": null,
+                  "max_over_median": null
+                },
+                "top_partitions": [],
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "shuffle_read_records": 0,
+                "shuffle_write_records": 0,
+                "input_records": 0,
+                "output_records": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0
+              },
+              {
+                "stage_id": 2,
+                "attempt_id": 0,
+                "name": "$anonfun$withThreadLocalCaptured$1 at FutureTask.java:264",
+                "status": "COMPLETE",
+                "num_tasks": 1,
+                "stage_duration_sec": 0.347,
+                "stage_exec_sec": 0.313,
+                "executor_run_time_ms": 313,
+                "task_duration_ms": {
+                  "count": 1,
+                  "min": 338.0,
+                  "median": 338.0,
+                  "p95": 338.0,
+                  "max": 338.0,
+                  "mean": 338.0,
+                  "max_over_median": 1.0
+                },
+                "records_basis": "inputRecords",
+                "records": {
+                  "count": 1,
+                  "min": 253.0,
+                  "median": 253.0,
+                  "p95": 253.0,
+                  "max": 253.0,
+                  "mean": 253.0,
+                  "max_over_median": 1.0
+                },
+                "top_partitions": [
+                  {
+                    "partition": 0,
+                    "task_id": 2,
+                    "duration_ms": 338,
+                    "records": 253
+                  }
+                ],
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "shuffle_read_records": 0,
+                "shuffle_write_records": 0,
+                "input_records": 253,
+                "output_records": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0
+              },
+              {
+                "stage_id": 3,
+                "attempt_id": 0,
+                "name": "parquet at NativeMethodAccessorImpl.java:0",
+                "status": "COMPLETE",
+                "num_tasks": 2,
+                "stage_duration_sec": 2.643,
+                "stage_exec_sec": 5.016,
+                "executor_run_time_ms": 5016,
+                "task_duration_ms": {
+                  "count": 2,
+                  "min": 2430.0,
+                  "median": 2529.5,
+                  "p95": 2629.0,
+                  "max": 2629.0,
+                  "mean": 2529.5,
+                  "max_over_median": 1.04
+                },
+                "records_basis": "shuffleWriteRecords",
+                "records": {
+                  "count": 2,
+                  "min": 3599.0,
+                  "median": 3605.5,
+                  "p95": 3612.0,
+                  "max": 3612.0,
+                  "mean": 3605.5,
+                  "max_over_median": 1.0
+                },
+                "top_partitions": [
+                  {
+                    "partition": 1,
+                    "task_id": 4,
+                    "duration_ms": 2430,
+                    "records": 3612
+                  },
+                  {
+                    "partition": 0,
+                    "task_id": 3,
+                    "duration_ms": 2629,
+                    "records": 3599
+                  }
+                ],
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 345966,
+                "shuffle_read_records": 0,
+                "shuffle_write_records": 7211,
+                "input_records": 3533268,
+                "output_records": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0
+              },
+              {
+                "stage_id": 4,
+                "attempt_id": 0,
+                "name": "parquet at NativeMethodAccessorImpl.java:0",
+                "status": "SKIPPED",
+                "num_tasks": 2,
+                "stage_duration_sec": null,
+                "stage_exec_sec": 0.0,
+                "executor_run_time_ms": 0,
+                "task_duration_ms": {
+                  "count": 0,
+                  "min": null,
+                  "median": null,
+                  "p95": null,
+                  "max": null,
+                  "mean": null,
+                  "max_over_median": null
+                },
+                "records_basis": null,
+                "records": {
+                  "count": 0,
+                  "min": null,
+                  "median": null,
+                  "p95": null,
+                  "max": null,
+                  "mean": null,
+                  "max_over_median": null
+                },
+                "top_partitions": [],
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "shuffle_read_records": 0,
+                "shuffle_write_records": 0,
+                "input_records": 0,
+                "output_records": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0
+              },
+              {
+                "stage_id": 5,
+                "attempt_id": 0,
+                "name": "parquet at NativeMethodAccessorImpl.java:0",
+                "status": "COMPLETE",
+                "num_tasks": 1,
+                "stage_duration_sec": 0.148,
+                "stage_exec_sec": 0.126,
+                "executor_run_time_ms": 126,
+                "task_duration_ms": {
+                  "count": 1,
+                  "min": 137.0,
+                  "median": 137.0,
+                  "p95": 137.0,
+                  "max": 137.0,
+                  "mean": 137.0,
+                  "max_over_median": 1.0
+                },
+                "records_basis": "shuffleReadRecords",
+                "records": {
+                  "count": 1,
+                  "min": 7211.0,
+                  "median": 7211.0,
+                  "p95": 7211.0,
+                  "max": 7211.0,
+                  "mean": 7211.0,
+                  "max_over_median": 1.0
+                },
+                "top_partitions": [
+                  {
+                    "partition": 0,
+                    "task_id": 5,
+                    "duration_ms": 137,
+                    "records": 7211
+                  }
+                ],
+                "shuffle_read_bytes": 345966,
+                "shuffle_write_bytes": 15717,
+                "shuffle_read_records": 7211,
+                "shuffle_write_records": 253,
+                "input_records": 0,
+                "output_records": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0
+              },
+              {
+                "stage_id": 6,
+                "attempt_id": 0,
+                "name": "parquet at NativeMethodAccessorImpl.java:0",
+                "status": "SKIPPED",
+                "num_tasks": 2,
+                "stage_duration_sec": null,
+                "stage_exec_sec": 0.0,
+                "executor_run_time_ms": 0,
+                "task_duration_ms": {
+                  "count": 0,
+                  "min": null,
+                  "median": null,
+                  "p95": null,
+                  "max": null,
+                  "mean": null,
+                  "max_over_median": null
+                },
+                "records_basis": null,
+                "records": {
+                  "count": 0,
+                  "min": null,
+                  "median": null,
+                  "p95": null,
+                  "max": null,
+                  "mean": null,
+                  "max_over_median": null
+                },
+                "top_partitions": [],
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "shuffle_read_records": 0,
+                "shuffle_write_records": 0,
+                "input_records": 0,
+                "output_records": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0
+              },
+              {
+                "stage_id": 7,
+                "attempt_id": 0,
+                "name": "parquet at NativeMethodAccessorImpl.java:0",
+                "status": "SKIPPED",
+                "num_tasks": 1,
+                "stage_duration_sec": null,
+                "stage_exec_sec": 0.0,
+                "executor_run_time_ms": 0,
+                "task_duration_ms": {
+                  "count": 0,
+                  "min": null,
+                  "median": null,
+                  "p95": null,
+                  "max": null,
+                  "mean": null,
+                  "max_over_median": null
+                },
+                "records_basis": null,
+                "records": {
+                  "count": 0,
+                  "min": null,
+                  "median": null,
+                  "p95": null,
+                  "max": null,
+                  "mean": null,
+                  "max_over_median": null
+                },
+                "top_partitions": [],
+                "shuffle_read_bytes": 0,
+                "shuffle_write_bytes": 0,
+                "shuffle_read_records": 0,
+                "shuffle_write_records": 0,
+                "input_records": 0,
+                "output_records": 0,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0
+              },
+              {
+                "stage_id": 8,
+                "attempt_id": 0,
+                "name": "parquet at NativeMethodAccessorImpl.java:0",
+                "status": "COMPLETE",
+                "num_tasks": 1,
+                "stage_duration_sec": 0.18,
+                "stage_exec_sec": 0.134,
+                "executor_run_time_ms": 134,
+                "task_duration_ms": {
+                  "count": 1,
+                  "min": 163.0,
+                  "median": 163.0,
+                  "p95": 163.0,
+                  "max": 163.0,
+                  "mean": 163.0,
+                  "max_over_median": 1.0
+                },
+                "records_basis": "shuffleReadRecords",
+                "records": {
+                  "count": 1,
+                  "min": 253.0,
+                  "median": 253.0,
+                  "p95": 253.0,
+                  "max": 253.0,
+                  "mean": 253.0,
+                  "max_over_median": 1.0
+                },
+                "top_partitions": [
+                  {
+                    "partition": 0,
+                    "task_id": 6,
+                    "duration_ms": 163,
+                    "records": 253
+                  }
+                ],
+                "shuffle_read_bytes": 15717,
+                "shuffle_write_bytes": 0,
+                "shuffle_read_records": 253,
+                "shuffle_write_records": 0,
+                "input_records": 0,
+                "output_records": 253,
+                "memory_bytes_spilled": 0,
+                "disk_bytes_spilled": 0
+              }
+            ],
+            "slowest_stage_id": 3,
+            "slowest_stage": {
+              "stage_id": 3,
+              "attempt_id": 0,
+              "name": "parquet at NativeMethodAccessorImpl.java:0",
+              "status": "COMPLETE",
+              "num_tasks": 2,
+              "stage_duration_sec": 2.643,
+              "stage_exec_sec": 5.016,
+              "executor_run_time_ms": 5016,
+              "task_duration_ms": {
+                "count": 2,
+                "min": 2430.0,
+                "median": 2529.5,
+                "p95": 2629.0,
+                "max": 2629.0,
+                "mean": 2529.5,
+                "max_over_median": 1.04
+              },
+              "records_basis": "shuffleWriteRecords",
+              "records": {
+                "count": 2,
+                "min": 3599.0,
+                "median": 3605.5,
+                "p95": 3612.0,
+                "max": 3612.0,
+                "mean": 3605.5,
+                "max_over_median": 1.0
+              },
+              "top_partitions": [
+                {
+                  "partition": 1,
+                  "task_id": 4,
+                  "duration_ms": 2430,
+                  "records": 3612
+                },
+                {
+                  "partition": 0,
+                  "task_id": 3,
+                  "duration_ms": 2629,
+                  "records": 3599
+                }
+              ],
+              "shuffle_read_bytes": 0,
+              "shuffle_write_bytes": 345966,
+              "shuffle_read_records": 0,
+              "shuffle_write_records": 7211,
+              "input_records": 3533268,
+              "output_records": 0,
+              "memory_bytes_spilled": 0,
+              "disk_bytes_spilled": 0
+            },
+            "slowest_stage_rank_basis": "stage_exec_sec = executorRunTime/1000（全部 Task 执行耗时之和，不含调度排队）",
+            "most_skewed_stage_id": null,
+            "most_skewed_stage": null,
+            "totals": {
+              "shuffle_read_bytes": 361683,
+              "shuffle_write_bytes": 361683,
+              "shuffle_read_records": 7464,
+              "shuffle_write_records": 7464,
+              "input_records": 3533521,
+              "output_records": 253,
+              "memory_bytes_spilled": 0,
+              "disk_bytes_spilled": 0,
+              "stage_count": 9,
+              "task_count": 12
+            },
+            "metrics_source": "Spark UI REST API /api/v1/applications/{appId}/{jobs,stages,stages/{stageId}/{attemptId}/taskList}（AppStatusStore，与 SparkListener 同源的任务级指标；taskList 传 offset=0&length=100000 拉全量任务）",
+            "action_window": {
+              "start_epoch": 1798098109.275,
+              "end_epoch": 1798098113.938,
+              "job_ids": [
+                2,
+                3,
+                4,
+                5
+              ],
+              "job_count": 4,
+              "jobs_span_sec": 3.821,
+              "jobs_sum_sec": 3.339,
+              "note": "仅统计 write Action 窗口内提交的 Spark Job（按 submissionTime >= action_start_epoch 过滤）"
+            }
+          },
+          "output_path": "/tmp/opt_rees46_bench/optimized_out",
+          "output_part_files": 1,
+          "worker_started_epoch": 1798098102.727,
+          "worker_finished_epoch": 1798098115.21,
+          "brand_summary": {
+            "totals": {
+              "brand_cnt": 253,
+              "category_cnt": 308,
+              "total_events": 3533268,
+              "view_cnt": 1728331,
+              "cart_cnt": 927124,
+              "remove_from_cart_cnt": 664655,
+              "purchase_cnt": 213158,
+              "purchase_gmv": "1078164.53"
+            },
+            "hot_key": {
+              "brand_key": "UNKNOWN",
+              "total_events": 1510271,
+              "share_pct": 42.7443,
+              "purchase_gmv": "440747.25"
+            }
+          },
+          "anchor_check": {
+            "passed": true,
+            "failed_metrics": [],
+            "checks": [
+              {
+                "metric": "brand_cnt",
+                "expected": 253,
+                "actual": 253,
+                "passed": true
+              },
+              {
+                "metric": "total_events",
+                "expected": 3533268,
+                "actual": 3533268,
+                "passed": true
+              },
+              {
+                "metric": "view_cnt",
+                "expected": 1728331,
+                "actual": 1728331,
+                "passed": true
+              },
+              {
+                "metric": "cart_cnt",
+                "expected": 927124,
+                "actual": 927124,
+                "passed": true
+              },
+              {
+                "metric": "remove_from_cart_cnt",
+                "expected": 664655,
+                "actual": 664655,
+                "passed": true
+              },
+              {
+                "metric": "purchase_cnt",
+                "expected": 213158,
+                "actual": 213158,
+                "passed": true
+              },
+              {
+                "metric": "purchase_gmv_cents",
+                "expected": "1078164.53",
+                "actual": "1078164.53",
+                "passed": true
+              }
+            ]
+          }
+        }
+      },
+      "equivalence": {
+        "rows_baseline": 253,
+        "rows_optimized": 253,
+        "key_set_equal": true,
+        "only_in_baseline_count": 0,
+        "only_in_baseline_sample": [],
+        "only_in_optimized_count": 0,
+        "only_in_optimized_sample": [],
+        "rows_compared": 253,
+        "mismatched_rows": 0,
+        "field_mismatches": {
+          "is_unknown": 0,
+          "category_cnt": 0,
+          "total_events": 0,
+          "view_cnt": 0,
+          "cart_cnt": 0,
+          "remove_from_cart_cnt": 0,
+          "purchase_cnt": 0,
+          "purchase_gmv_cents": 0
+        },
+        "mismatch_examples": [],
+        "totals_baseline": {
+          "brand_cnt": 253,
+          "category_cnt": 308,
+          "total_events": 3533268,
+          "view_cnt": 1728331,
+          "cart_cnt": 927124,
+          "remove_from_cart_cnt": 664655,
+          "purchase_cnt": 213158,
+          "purchase_gmv": "1078164.53"
+        },
+        "totals_optimized": {
+          "brand_cnt": 253,
+          "category_cnt": 308,
+          "total_events": 3533268,
+          "view_cnt": 1728331,
+          "cart_cnt": 927124,
+          "remove_from_cart_cnt": 664655,
+          "purchase_cnt": 213158,
+          "purchase_gmv": "1078164.53"
+        },
+        "diff": {
+          "brand_cnt": 0,
+          "category_cnt": 0,
+          "total_events": 0,
+          "view_cnt": 0,
+          "cart_cnt": 0,
+          "remove_from_cart_cnt": 0,
+          "purchase_cnt": 0,
+          "purchase_gmv": "0.00",
+          "purchase_gmv_cents": 0
+        },
+        "diff_zero": true,
+        "exact_match": true,
+        "anchor_check_baseline": {
+          "passed": true,
+          "failed_metrics": [],
+          "checks": [
+            {
+              "metric": "brand_cnt",
+              "expected": 253,
+              "actual": 253,
+              "passed": true
+            },
+            {
+              "metric": "total_events",
+              "expected": 3533268,
+              "actual": 3533268,
+              "passed": true
+            },
+            {
+              "metric": "view_cnt",
+              "expected": 1728331,
+              "actual": 1728331,
+              "passed": true
+            },
+            {
+              "metric": "cart_cnt",
+              "expected": 927124,
+              "actual": 927124,
+              "passed": true
+            },
+            {
+              "metric": "remove_from_cart_cnt",
+              "expected": 664655,
+              "actual": 664655,
+              "passed": true
+            },
+            {
+              "metric": "purchase_cnt",
+              "expected": 213158,
+              "actual": 213158,
+              "passed": true
+            },
+            {
+              "metric": "purchase_gmv_cents",
+              "expected": "1078164.53",
+              "actual": "1078164.53",
+              "passed": true
+            }
+          ]
+        },
+        "anchor_check_optimized": {
+          "passed": true,
+          "failed_metrics": [],
+          "checks": [
+            {
+              "metric": "brand_cnt",
+              "expected": 253,
+              "actual": 253,
+              "passed": true
+            },
+            {
+              "metric": "total_events",
+              "expected": 3533268,
+              "actual": 3533268,
+              "passed": true
+            },
+            {
+              "metric": "view_cnt",
+              "expected": 1728331,
+              "actual": 1728331,
+              "passed": true
+            },
+            {
+              "metric": "cart_cnt",
+              "expected": 927124,
+              "actual": 927124,
+              "passed": true
+            },
+            {
+              "metric": "remove_from_cart_cnt",
+              "expected": 664655,
+              "actual": 664655,
+              "passed": true
+            },
+            {
+              "metric": "purchase_cnt",
+              "expected": 213158,
+              "actual": 213158,
+              "passed": true
+            },
+            {
+              "metric": "purchase_gmv_cents",
+              "expected": "1078164.53",
+              "actual": "1078164.53",
+              "passed": true
+            }
+          ]
+        },
+        "passed": true
+      },
+      "comparison": {
+        "pipeline_elapsed_sec": {
+          "baseline": 5.425,
+          "optimized": 4.663,
+          "speedup": 1.16,
+          "reduction_pct": 14.05
+        },
+        "jobs_span_sec": {
+          "baseline": 4.214,
+          "optimized": 3.821,
+          "speedup": 1.1,
+          "reduction_pct": 9.33
+        },
+        "slowest_stage": {
+          "baseline": {
+            "stage_id": 4,
+            "name": "parquet at NativeMethodAccessorImpl.java:0",
+            "num_tasks": 32,
+            "stage_duration_sec": 2.215,
+            "stage_exec_sec": 3.681,
+            "task_duration_ms": {
+              "count": 32,
+              "min": 42.0,
+              "median": 84.5,
+              "p95": 629.0,
+              "max": 794.0,
+              "mean": 137.22,
+              "max_over_median": 9.4
+            },
+            "records_basis": "shuffleReadRecords",
+            "records": {
+              "count": 32,
+              "min": 4502.0,
+              "median": 33239.5,
+              "p95": 303851.0,
+              "max": 1530204.0,
+              "mean": 110422.53,
+              "max_over_median": 46.04
+            },
+            "top_partitions": [
+              {
+                "partition": 12,
+                "task_id": 17,
+                "duration_ms": 794,
+                "records": 1530204
+              },
+              {
+                "partition": 0,
+                "task_id": 5,
+                "duration_ms": 629,
+                "records": 303851
+              },
+              {
+                "partition": 23,
+                "task_id": 28,
+                "duration_ms": 187,
+                "records": 277927
+              }
+            ],
+            "shuffle_read_bytes": 26922801,
+            "shuffle_write_bytes": 0,
+            "memory_bytes_spilled": 0,
+            "disk_bytes_spilled": 0
+          },
+          "optimized": {
+            "stage_id": 3,
+            "name": "parquet at NativeMethodAccessorImpl.java:0",
+            "num_tasks": 2,
+            "stage_duration_sec": 2.643,
+            "stage_exec_sec": 5.016,
+            "task_duration_ms": {
+              "count": 2,
+              "min": 2430.0,
+              "median": 2529.5,
+              "p95": 2629.0,
+              "max": 2629.0,
+              "mean": 2529.5,
+              "max_over_median": 1.04
+            },
+            "records_basis": "shuffleWriteRecords",
+            "records": {
+              "count": 2,
+              "min": 3599.0,
+              "median": 3605.5,
+              "p95": 3612.0,
+              "max": 3612.0,
+              "mean": 3605.5,
+              "max_over_median": 1.0
+            },
+            "top_partitions": [
+              {
+                "partition": 1,
+                "task_id": 4,
+                "duration_ms": 2430,
+                "records": 3612
+              },
+              {
+                "partition": 0,
+                "task_id": 3,
+                "duration_ms": 2629,
+                "records": 3599
+              }
+            ],
+            "shuffle_read_bytes": 0,
+            "shuffle_write_bytes": 345966,
+            "memory_bytes_spilled": 0,
+            "disk_bytes_spilled": 0
+          }
+        },
+        "most_skewed_stage": {
+          "baseline": {
+            "stage_id": 4,
+            "name": "parquet at NativeMethodAccessorImpl.java:0",
+            "num_tasks": 32,
+            "stage_duration_sec": 2.215,
+            "stage_exec_sec": 3.681,
+            "task_duration_ms": {
+              "count": 32,
+              "min": 42.0,
+              "median": 84.5,
+              "p95": 629.0,
+              "max": 794.0,
+              "mean": 137.22,
+              "max_over_median": 9.4
+            },
+            "records_basis": "shuffleReadRecords",
+            "records": {
+              "count": 32,
+              "min": 4502.0,
+              "median": 33239.5,
+              "p95": 303851.0,
+              "max": 1530204.0,
+              "mean": 110422.53,
+              "max_over_median": 46.04
+            },
+            "top_partitions": [
+              {
+                "partition": 12,
+                "task_id": 17,
+                "duration_ms": 794,
+                "records": 1530204
+              },
+              {
+                "partition": 0,
+                "task_id": 5,
+                "duration_ms": 629,
+                "records": 303851
+              },
+              {
+                "partition": 23,
+                "task_id": 28,
+                "duration_ms": 187,
+                "records": 277927
+              }
+            ],
+            "shuffle_read_bytes": 26922801,
+            "shuffle_write_bytes": 0,
+            "memory_bytes_spilled": 0,
+            "disk_bytes_spilled": 0
+          },
+          "optimized": {
+            "stage_id": 3,
+            "name": "parquet at NativeMethodAccessorImpl.java:0",
+            "num_tasks": 2,
+            "stage_duration_sec": 2.643,
+            "stage_exec_sec": 5.016,
+            "task_duration_ms": {
+              "count": 2,
+              "min": 2430.0,
+              "median": 2529.5,
+              "p95": 2629.0,
+              "max": 2629.0,
+              "mean": 2529.5,
+              "max_over_median": 1.04
+            },
+            "records_basis": "shuffleWriteRecords",
+            "records": {
+              "count": 2,
+              "min": 3599.0,
+              "median": 3605.5,
+              "p95": 3612.0,
+              "max": 3612.0,
+              "mean": 3605.5,
+              "max_over_median": 1.0
+            },
+            "top_partitions": [
+              {
+                "partition": 1,
+                "task_id": 4,
+                "duration_ms": 2430,
+                "records": 3612
+              },
+              {
+                "partition": 0,
+                "task_id": 3,
+                "duration_ms": 2629,
+                "records": 3599
+              }
+            ],
+            "shuffle_read_bytes": 0,
+            "shuffle_write_bytes": 345966,
+            "memory_bytes_spilled": 0,
+            "disk_bytes_spilled": 0
+          }
+        },
+        "skewed_stage_source": {
+          "baseline": "most_skewed_stage",
+          "optimized": "slowest_stage_fallback"
+        },
+        "partition_records_basis": {
+          "baseline": "shuffleReadRecords",
+          "optimized": "shuffleWriteRecords"
+        },
+        "skewed_stage_task_duration_ms": {
+          "baseline": {
+            "max": 794.0,
+            "median": 84.5,
+            "p95": 629.0,
+            "max_over_median": 9.4
+          },
+          "optimized": {
+            "max": 2629.0,
+            "median": 2529.5,
+            "p95": 2629.0,
+            "max_over_median": 1.04
+          }
+        },
+        "task_duration_max_ms": {
+          "baseline": 794.0,
+          "optimized": 2629.0
+        },
+        "task_duration_skew_max_over_median": {
+          "baseline": 9.4,
+          "optimized": 1.04
+        },
+        "partition_records_skew_max_over_median": {
+          "baseline": 46.04,
+          "optimized": 1.0
+        },
+        "top_partition_records": {
+          "baseline": 1530204.0,
+          "optimized": 3612.0
+        },
+        "top1_partition_share_pct": {
+          "baseline": 43.31,
+          "optimized": 50.09
+        },
+        "shuffle_read_bytes": {
+          "baseline": 26922801,
+          "optimized": 361683
+        },
+        "shuffle_write_bytes": {
+          "baseline": 26922801,
+          "optimized": 361683
+        },
+        "shuffle_read_records": {
+          "baseline": 3533521,
+          "optimized": 7464
+        },
+        "shuffle_write_records": {
+          "baseline": 3533521,
+          "optimized": 7464
+        },
+        "spill_bytes": {
+          "baseline": 0,
+          "optimized": 0,
+          "memory_bytes_spilled": {
+            "baseline": 0,
+            "optimized": 0
+          },
+          "disk_bytes_spilled": {
+            "baseline": 0,
+            "optimized": 0
+          }
+        },
+        "output_part_files": {
+          "baseline": 32,
+          "optimized": 1
+        },
+        "physical_plan_operators": {
+          "baseline": {
+            "Exchange": 2,
+            "HashAggregate": 2,
+            "Sort": 2,
+            "SortMergeJoin": 1
+          },
+          "optimized": {
+            "BroadcastHashJoin": 1,
+            "Exchange": 2,
+            "HashAggregate": 4
+          }
+        }
+      }
+    }
+  ],
+  "passed": true,
+  "errors": [],
+  "headline": {
+    "equivalence_passed": true,
+    "exact_match": true,
+    "diff_zero": true,
+    "brand_cnt": 253,
+    "total_events": 3533268,
+    "purchase_gmv": "1078164.53",
+    "hot_key": {
+      "brand_key": "UNKNOWN",
+      "total_events": 1510271,
+      "share_pct": 42.7443,
+      "purchase_gmv": "440747.25"
+    },
+    "pipeline_elapsed_sec": {
+      "baseline": 5.425,
+      "optimized": 4.663,
+      "speedup": 1.16,
+      "reduction_pct": 14.05
+    },
+    "jobs_span_sec": {
+      "baseline": 4.214,
+      "optimized": 3.821,
+      "speedup": 1.1,
+      "reduction_pct": 9.33
+    },
+    "task_duration_max_ms": {
+      "baseline": 794.0,
+      "optimized": 2629.0
+    },
+    "task_duration_skew_max_over_median": {
+      "baseline": 9.4,
+      "optimized": 1.04
+    },
+    "partition_records_skew_max_over_median": {
+      "baseline": 46.04,
+      "optimized": 1.0
+    },
+    "top_partition_records": {
+      "baseline": 1530204.0,
+      "optimized": 3612.0
+    },
+    "shuffle_read_bytes": {
+      "baseline": 26922801,
+      "optimized": 361683
+    },
+    "shuffle_write_bytes": {
+      "baseline": 26922801,
+      "optimized": 361683
+    },
+    "spill_bytes": {
+      "baseline": 0,
+      "optimized": 0,
+      "memory_bytes_spilled": {
+        "baseline": 0,
+        "optimized": 0
+      },
+      "disk_bytes_spilled": {
+        "baseline": 0,
+        "optimized": 0
+      }
+    },
+    "output_part_files": {
+      "baseline": 32,
+      "optimized": 1
+    }
+  }
+}

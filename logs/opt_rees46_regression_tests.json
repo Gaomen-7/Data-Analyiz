@@ -1,0 +1,112 @@
+{
+  "task": "T12",
+  "title": "T12 四端全量测试结果（host / ai-rca / mage-etl(含 Spark 集成) / web-dashboard Vitest）",
+  "generated_at": "2026-12-24T15:45:37+08:00",
+  "ends": {
+    "host": {
+      "exit_code": 0,
+      "duration_sec": 75.29,
+      "output_tail": "..........................................ss............................ [ 33%]\n........................................................................ [ 66%]\n.......................................................................  [100%]\n=========================== short test summary info ===========================\nSKIPPED [1] tests\\test_skew_ops_spark.py:12: could not import 'pyspark': No module named 'pyspark'\nSKIPPED [1] tests\\test_spark_dwd_build_spark.py:14: could not import 'pyspark': No module named 'pyspark'\nSKIPPED [1] tests\\test_opt_rees46.py:425: could not import 'pyspark': No module named 'pyspark'\nSKIPPED [1] tests\\test_opt_rees46.py:456: could not import 'pyspark': No module named 'pyspark'\n213 passed, 4 skipped in 73.76s (0:01:13)",
+      "command": ".venv\\Scripts\\python.exe -m pytest tests -q -rs",
+      "parsed": {
+        "passed": 213,
+        "failed": 0,
+        "skipped": 4,
+        "errors": 0,
+        "xfailed": 0,
+        "deselected": 0,
+        "summary_line": "213 passed, 4 skipped in 73.76s (0:01:13)"
+      },
+      "passed": true
+    },
+    "ai-rca": {
+      "exit_code": 0,
+      "duration_sec": 23.67,
+      "output_tail": "..........................................ss............................ [ 33%]\n................................................................ssssssss [ 66%]\n.....ssssssss..........................................................  [100%]\n=============================== warnings summary ===============================\ntests/test_ml_anomaly.py::test_evaluate_feature_dataset_end_to_end_and_deterministic\n  /usr/local/lib/python3.11/site-packages/xgboost/core.py:265: FutureWarning: Your system has an old version of glibc (< 2.28). We will stop supporting Linux distros with glibc older than 2.28 after **May 31, 2025**. Please upgrade to a recent Linux distro (with glibc 2.28+) to use future versions of XGBoost.\n  Note: You have installed the 'manylinux2014' variant of XGBoost. Certain features such as GPU algorithms or federated learning are not available. To use these features, please upgrade to a recent Linux distro with glibc 2.28+, and install the 'manylinux_2_28' variant.\n    warnings.warn(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nSKIPPED [1] tests/test_skew_ops_spark.py:12: could not import 'pyspark': No module named 'pyspark'\nSKIPPED [1] tests/test_spark_dwd_build_spark.py:14: could not import 'pyspark': No module named 'pyspark'\nSKIPPED [1] tests/test_opt_rees46.py:425: could not import 'pyspark': No module named 'pyspark'\nSKIPPED [1] tests/test_opt_rees46.py:456: could not import 'pyspark': No module named 'pyspark'\nSKIPPED [1] tests/test_t10_dashboard_contract.py:53: web-dashboard 未挂载到当前运行环境（如 ai-rca 容器内全量 pytest），跳过 T10 契约测试\nSKIPPED [1] tests/test_t10_dashboard_contract.py:73: web-dashboard 未挂载到当前运行环境（如 ai-rca 容器内全量 pytest），跳过 T10 契约测试\nSKIPPED [1] tests/test_t10_dashboard_contract.py:87: web-dashboard 未挂载到当前运行环境（如 ai-rca 容器内全量 pytest），跳过 T10 契约测试\nSKIPPED [1] tests/test_t10_dashboard_contract.py:97: web-dashboard 未挂载到当前运行环境（如 ai-rca 容器内全量 pytest），跳过 T10 契约测试\nSKIPPED [1] tests/test_t10_dashboard_contract.py:103: web-dashboard 未挂载到当前运行环境（如 ai-rca 容器内全量 pytest），跳过 T10 契约测试\nSKIPPED [1] tests/test_t10_dashboard_contract.py:114: web-dashboard 未挂载到当前运行环境（如 ai-rca 容器内全量 pytest），跳过 T10 契约测试\nSKIPPED [1] tests/test_t10_dashboard_contract.py:176: web-dashboard 未挂载到当前运行环境（如 ai-rca 容器内全量 pytest），跳过 T10 契约测试\nSKIPPED [1] tests/test_t10_dashboard_contract.py:185: web-dashboard 未挂载到当前运行环境（如 ai-rca 容器内全量 pytest），跳过 T10 契约测试\nSKIPPED [1] tests/test_t11_audit_fixes.py:74: web-dashboard 未挂载到当前运行环境（如 ai-rca 容器内全量 pytest）\nSKIPPED [1] tests/test_t11_audit_fixes.py:94: web-dashboard 未挂载到当前运行环境（如 ai-rca 容器内全量 pytest）\nSKIPPED [1] tests/test_t12_freeze_contract.py:24: docker-compose.yml / docker 目录未挂载到当前运行环境（如 ai-rca 容器内全量 pytest），跳过 T12 契约测试\nSKIPPED [1] tests/test_t12_freeze_contract.py:43: docker-compose.yml / docker 目录未挂载到当前运行环境（如 ai-rca 容器内全量 pytest），跳过 T12 契约测试\nSKIPPED [1] tests/test_t12_freeze_contract.py:52: docker-compose.yml / docker 目录未挂载到当前运行环境（如 ai-rca 容器内全量 pytest），跳过 T12 契约测试\nSKIPPED [1] tests/test_t12_freeze_contract.py:66: docker-compose.yml / docker 目录未挂载到当前运行环境（如 ai-rca 容器内全量 pytest），跳过 T12 契约测试\nSKIPPED [1] tests/test_t12_freeze_contract.py:76: docker-compose.yml / docker 目录未挂载到当前运行环境（如 ai-rca 容器内全量 pytest），跳过 T12 契约测试\nSKIPPED [1] tests/test_t12_freeze_contract.py:84: docker-compose.yml / docker 目录未挂载到当前运行环境（如 ai-rca 容器内全量 pytest），跳过 T12 契约测试\n197 passed, 20 skipped, 1 warning in 21.84s",
+      "command": "docker exec ai-rca python -m pytest /app/tests -q -rs -p no:cacheprovider",
+      "parsed": {
+        "passed": 197,
+        "failed": 0,
+        "skipped": 20,
+        "errors": 0,
+        "xfailed": 0,
+        "deselected": 0,
+        "summary_line": "197 passed, 20 skipped, 1 warning in 21.84s"
+      },
+      "passed": true
+    },
+    "mage-etl": {
+      "exit_code": 0,
+      "duration_sec": 75.33,
+      "output_tail": "........................................................................ [ 30%]\n........................................................................ [ 61%]\n............................ssssss...................................... [ 91%]\n....................                                                     [100%]\n=============================== warnings summary ===============================\n../../usr/local/lib/python3.10/site-packages/sqlglot/tokens.py:24\n  /usr/local/lib/python3.10/site-packages/sqlglot/tokens.py:24: UserWarning: sqlglot[rs] is deprecated and no longer compatible with sqlglot. Please use sqlglotc instead for faster parsing: pip install sqlglot[c]\n    warnings.warn(\n\n../../usr/local/lib/python3.10/site-packages/fastapi/telemetry/_api.py:10\n  /usr/local/lib/python3.10/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.\n    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber\n\n../../usr/local/lib/python3.10/site-packages/fastapi/testclient.py:1\n  /usr/local/lib/python3.10/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\ntests/test_ml_anomaly.py::test_historical_envelope_transformer_maps_envelope_and_outliers\n  /tmp/t12_pytest/tests/test_ml_anomaly.py:132: DeprecationWarning: In a future version, `df.iloc[:, i] = newvals` will attempt to set the values inplace instead of always setting a new array. To retain the old behavior, use either `df[df.columns[i]] = newvals` or, if columns are non-unique, `df.isetitem(i, newvals)`\n    probe.loc[:, \"row_count\"] = float(frame[\"row_count\"].min()) - 100.0\n\ntests/test_ml_anomaly.py::test_historical_envelope_transformer_maps_envelope_and_outliers\n  /tmp/t12_pytest/tests/test_ml_anomaly.py:145: DeprecationWarning: In a future version, `df.iloc[:, i] = newvals` will attempt to set the values inplace instead of always setting a new array. To retain the old behavior, use either `df[df.columns[i]] = newvals` or, if columns are non-unique, `df.isetitem(i, newvals)`\n    probe_high.loc[:, \"row_count\"] = float(frame[\"row_count\"].max()) + 200.0\n\ntests/test_ml_anomaly.py: 32 warnings\n  /usr/local/lib/python3.10/site-packages/pandas/core/dtypes/cast.py:1641: DeprecationWarning: np.find_common_type is deprecated.  Please use `np.result_type` or `np.promote_types`.\n  See https://numpy.org/devdocs/release/1.25.0-notes.html and the docs for more information.  (Deprecated NumPy 1.25)\n    return np.find_common_type(types, [])\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nSKIPPED [1] tests/test_t12_freeze_contract.py:24: docker-compose.yml / docker 目录未挂载到当前运行环境（如 ai-rca 容器内全量 pytest），跳过 T12 契约测试\nSKIPPED [1] tests/test_t12_freeze_contract.py:43: docker-compose.yml / docker 目录未挂载到当前运行环境（如 ai-rca 容器内全量 pytest），跳过 T12 契约测试\nSKIPPED [1] tests/test_t12_freeze_contract.py:52: docker-compose.yml / docker 目录未挂载到当前运行环境（如 ai-rca 容器内全量 pytest），跳过 T12 契约测试\nSKIPPED [1] tests/test_t12_freeze_contract.py:66: docker-compose.yml / docker 目录未挂载到当前运行环境（如 ai-rca 容器内全量 pytest），跳过 T12 契约测试\nSKIPPED [1] tests/test_t12_freeze_contract.py:76: docker-compose.yml / docker 目录未挂载到当前运行环境（如 ai-rca 容器内全量 pytest），跳过 T12 契约测试\nSKIPPED [1] tests/test_t12_freeze_contract.py:84: docker-compose.yml / docker 目录未挂载到当前运行环境（如 ai-rca 容器内全量 pytest），跳过 T12 契约测试\n230 passed, 6 skipped, 37 warnings in 73.39s (0:01:13)",
+      "command": "docker exec mage-etl bash -lc 'cd /tmp/t12_pytest && PYTHONPATH=... python -m pytest tests -q -rs'",
+      "staged_repo_subset": {
+        "files": 154,
+        "bytes": 11471866,
+        "tar_bytes": 11755520
+      },
+      "parsed": {
+        "passed": 230,
+        "failed": 0,
+        "skipped": 6,
+        "errors": 0,
+        "xfailed": 0,
+        "deselected": 0,
+        "summary_line": "230 passed, 6 skipped, 37 warnings in 73.39s (0:01:13)"
+      },
+      "passed": true
+    },
+    "web": {
+      "exit_code": 0,
+      "duration_sec": 6.8,
+      "output_tail": "> bigdata-governance-web-dashboard@1.0.0 test\n> vitest run --run\n\n\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv5.1.2 \u001b[39m\u001b[90mD:/Project/Data Analyist/bigdata-governance-ai-ops/web-dashboard\u001b[39m\n\n \u001b[32m✓\u001b[39m tests/tooltip.test.js \u001b[2m(\u001b[22m\u001b[2m5 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 4\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/markdown.test.js \u001b[2m(\u001b[22m\u001b[2m6 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 6\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/labels.test.js \u001b[2m(\u001b[22m\u001b[2m7 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 7\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/client.test.js \u001b[2m(\u001b[22m\u001b[2m6 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 9\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/format.test.js \u001b[2m(\u001b[22m\u001b[2m7 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 55\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m5 passed\u001b[39m\u001b[22m\u001b[90m (5)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m31 passed\u001b[39m\u001b[22m\u001b[90m (31)\u001b[39m\n\u001b[2m   Start at \u001b[22m 15:45:36\n\u001b[2m   Duration \u001b[22m 748ms\u001b[2m (worker 34%, transform 33%, import 20%, tests 12%)\u001b[22m",
+      "command": "cd web-dashboard && npm test -- --run",
+      "parsed": {
+        "test_files_passed": 5,
+        "test_files_total": 5,
+        "tests_passed": 31,
+        "tests_failed": 0,
+        "tests_total": 31
+      },
+      "passed": true
+    }
+  },
+  "errors": [],
+  "summary": {
+    "all_four_passed": true,
+    "host": {
+      "passed": 213,
+      "failed": 0,
+      "skipped": 4,
+      "errors": 0,
+      "xfailed": 0,
+      "deselected": 0,
+      "summary_line": "213 passed, 4 skipped in 73.76s (0:01:13)"
+    },
+    "ai_rca": {
+      "passed": 197,
+      "failed": 0,
+      "skipped": 20,
+      "errors": 0,
+      "xfailed": 0,
+      "deselected": 0,
+      "summary_line": "197 passed, 20 skipped, 1 warning in 21.84s"
+    },
+    "mage_etl": {
+      "passed": 230,
+      "failed": 0,
+      "skipped": 6,
+      "errors": 0,
+      "xfailed": 0,
+      "deselected": 0,
+      "summary_line": "230 passed, 6 skipped, 37 warnings in 73.39s (0:01:13)"
+    },
+    "web": {
+      "test_files_passed": 5,
+      "test_files_total": 5,
+      "tests_passed": 31,
+      "tests_failed": 0,
+      "tests_total": 31
+    }
+  }
+}
