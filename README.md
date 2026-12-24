@@ -48,7 +48,7 @@ flowchart LR
   MS --> ODS
   MG --> ODS
 
-  ODS -->|PySpark spark_dwd_build.py<br/>local[2] / AQE| DWD["DWD dwd_order_wide 100,000 行<br/>dwd_order_quarantine 0 行"]
+  ODS -->|"PySpark spark_dwd_build.py<br/>local[2] / AQE"| DWD["DWD dwd_order_wide 100,000 行<br/>dwd_order_quarantine 0 行"]
   DWD --> DWS["DWS dws_seller_daily 50,136 行"]
   DWD --> ADS["ADS ads_order_daily 180 行<br/>ads_payment_daily 720 行"]
   DWS --> ADS
