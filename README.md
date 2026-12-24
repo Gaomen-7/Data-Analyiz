@@ -6,6 +6,7 @@
 > - 仓库全部订单 / 支付 / 评价 / 商品等业务数据均为按 Olist 表结构生成的**脱敏仿真数据 `SYNTHETIC_OLIST_SCHEMA`**（`seed=42`、`scale=1.0`、180 个日分区 `2026-06-25` ~ `2026-12-21`），**不是真实 Olist 交易统计**；`init_sources.py --mode raw` 可切换为真实 CSV（届时标注 `OLIST_RAW_CSV`）。
 > - 本文所有数字均来自本机实测，结构化证据落盘于 `logs/*.json`；其中 Spark 对比明确区分 **1x 真实仿真基线**、**5x 内存受控放大**（T5）与 **10x 内存受控放大**（T11 扩量压测），受控放大/单轮波动不代表真实业务数据。
 > - AI 归因在未配置 LLM API Key 时默认走 **`RULE_FALLBACK`（护栏 `TIMEOUT_FALLBACK`）**：确定性规则模板 + TreeSHAP 证据 + 限源 RAG 引用，**不是大模型生成的结论**；降级结果在接口与看板中均显式标注。
+> - **可选扩展 OPT-REAL-1（2026-12-24 验收 PASS，commit `c772b2a`）**：在 `v1.0.0-mvp` 主线之外独立交付的**真实公开数据集**验证模块（Kaggle REES46 Cosmetics Shop 2019-Dec，353 万行事件流）：独立目录 `warehouse_hdfs/_opt_rees46/` + `etl/opt_rees46/`，不写 PG、不改容器/镜像/端口、不触碰主数仓；与本节 P0 仿真基线互不影响，详见 §18。
 
 ![T11 60 秒离线演示（无头 Chrome 真实交互采集）](docs/assets/demo_60s.gif)
 
@@ -29,6 +30,7 @@
 | 全栈压测与资源 | 8 并发 × 36 轮 = **288 请求全部 HTTP 200**，26.54 rps（10.85s）；10x Spark 压测时全栈 6 容器峰值 **4.208 GiB / 10.0 GiB（42.08%）**；HTTP 压测窗口峰值 **2.842 GiB（28.42%）**；任意容器峰值均 < 85% 限额 | `logs/t11_resource_peak.json`、`logs/t11_skew_resource_peak.json` |
 | 自动化测试（四端） | 宿主机 `pytest tests -q`：**205 passed, 2 skipped**；`ai-rca` 容器：**189 passed, 18 skipped**；`mage-etl` 固化容器（含 Spark 集成）：**220 passed, 6 skipped**；前端 `npm test`：**5 文件 31 passed** | `logs/t12_test_results.json` |
 | T12 冻结与加固 | `mage-etl:t12` 镜像由 Dockerfile 固化重建；6 服务宿主端口全部仅监听 **`127.0.0.1`**；6 容器 healthy、`mem_limit` 合计 **10.0 GiB**；重建前后 2,165 个数仓文件 SHA256 树指纹一致、PG 计数不变、对账 diff=0.00、只读门禁 **37/37 PASS**、`/`+`/api/health`+`/api/dashboard/overview` 全 200；仓库无敏感/大体积产物被跟踪 | `logs/t12_final_acceptance.json`、`logs/t12_resource_peak.json` |
+| 可选扩展 OPT-REAL-1（真实电商 353 万行，2026-12-24 验收 PASS） | REES46 2019-Dec **3,533,286 行 / 31 天**入湖清洗：18 行负价隔离、`UNKNOWN` 归一化、行数守恒 `3,533,268 + 18`；ODS/DWD/DWS/ADS 四层正向购买 GMV **`1,078,164.53`**（diff=0.00）；独立质检 **53/53**；353 万行真实 NULL（`brand` 缺失 42.74%）倾斜 A/B：热点分区 **1,530,204→3,612**、Task 倾斜 **9.40x→1.04x**、Shuffle **-98.66%**、端到端 **-14.05%**、253 品牌逐行 **0 差异**；`mage-etl` 峰值 **65.07%**；P0 数仓/PG/容器零破坏；四端回归 **213 / 197 / 230 / 31** | `logs/opt_rees46_{etl_stats,quality_report,skew_benchmark,resource_peak,regression_tests}.json` |
 
 ---
 
@@ -79,7 +81,7 @@ flowchart LR
 | AI-RCA | FastAPI + ChromaDB + 确定性字符 n-gram 词向量 + sqlglot 30.x + OpenAI 兼容客户端（可选） | 无 API Key / 超时 / 熔断自动 `RULE_FALLBACK` |
 | 前端 | Vue 3 + Vite 6 + ECharts + Element Plus（中文 locale） | 零外网 CDN/字体；`src/api/client.js` 统一 `DRILL` 头与 40s 超时 |
 | 部署 | Docker Compose（6 容器，合计 10.0 GiB；宿主端口全部绑定 `127.0.0.1:`）、Nginx 1.27-alpine 静态托管 + `/api` 反代 | 全容器 healthcheck；`mage-etl:t12` 由 `docker/mage-etl/Dockerfile` 构建固化（Java 17 + PySpark 3.5.3 + pytest + ML/测试依赖）；web 多阶段构建（`node:22-alpine` → nginx） |
-| 测试 | pytest 9.x（宿主机 + ai-rca 容器 + mage-etl 固化容器含 Spark 集成）、Vitest 5.x、Playwright-core 无头 Chrome 验收 | 四端合计 **205 + 189 + 220 + 31** 项自动化测试通过；脚本化验收证据 |
+| 测试 | pytest 9.x（宿主机 + ai-rca 容器 + mage-etl 固化容器含 Spark 集成）、Vitest 5.x、Playwright-core 无头 Chrome 验收 | 四端合计 **205 + 189 + 220 + 31** 项自动化测试通过（T12 冻结基线）；含 OPT-REAL-1 新增单测后为 **213 + 197 + 230 + 31**（`logs/opt_rees46_regression_tests.json`）；脚本化验收证据 |
 
 ---
 
@@ -452,6 +454,11 @@ T11 通过 `web-dashboard/verify_t11.py` 重新逐项实算：`diff = 0.00`（�
 | `t12_test_results.json` | T12 四端全量测试：host 205 passed / ai-rca 189 passed / mage-etl(含 Spark) 220 passed / web 31 passed |
 | `t12_resource_peak.json` | T12 只读负载 96/96 HTTP 200 + 6 容器健康/端口/限额/副本峰值 + PG 零写入 |
 | `t12_verify_t11_rerun.json` | T12 重建后 T11 端到端回归复跑（`--rebuild-expectation t12`）：60/60 通过 |
+| `opt_rees46_etl_stats.json` | OPT-REAL-1 REES46 353 万行 ODS→DWD→DIM/DWS/ADS 清洗统计、行数守恒与四层 GMV 对账 |
+| `opt_rees46_quality_report.json` | OPT-REAL-1 独立质检 53/53（31 天连续、行数守恒、负价隔离、GMV 对账、归一化标志） |
+| `opt_rees46_skew_benchmark.json` | OPT-REAL-1 353 万行真实 NULL 倾斜 A/B（Baseline vs Optimized、逐品牌等价、Shuffle/Spill/Stage 指标） |
+| `opt_rees46_resource_peak.json` | OPT-REAL-1 三阶段执行 + docker stats 峰值（mage-etl 65.07%）+ P0 零破坏校验 |
+| `opt_rees46_regression_tests.json` | OPT-REAL-1 四端回归：host 213 / ai-rca 197 / mage-etl 230 / web 31 |
 
 ---
 
@@ -479,6 +486,8 @@ T11 通过 `web-dashboard/verify_t11.py` 重新逐项实算：`diff = 0.00`（�
 
 ## 18. 可选扩展：百万级真实电商数据（REES46 2019-Dec，353 万行）验证（OPT-REAL-1）
 
+> **状态：2026-12-24 总设计师验收 PASS（commit `c772b2a`）**；四端回归 host **213 passed / 4 skipped**、ai-rca **197 passed / 20 skipped**、mage-etl（含 Spark）**230 passed / 6 skipped**、web **31 passed**（`logs/opt_rees46_regression_tests.json`）。
+>
 > 该模块是 `v1.0.0-mvp`（tag `0474a6e`）之后的**独立可选增强分支**，与 P0 主线物理隔离：只读写 `warehouse_hdfs/_opt_rees46/` 与 `logs/opt_rees46_*.json`，不写 PG 元数据表、不碰 Derby metastore、不改 6 容器配置/镜像/端口，也不影响主数仓 `warehouse_hdfs/{ods,dwd,dws,ads}`（2,165 个文件）与 `v1.0.0-mvp` 的验收口径。原始 CSV 位于 `.gitignore` 管控的 `data/external/`，不入 Git。
 
 ### 18.1 数据源与真实脏数据
@@ -539,4 +548,4 @@ T11 通过 `web-dashboard/verify_t11.py` 重新逐项实算：`diff = 0.00`（�
 - `mage-etl` 全程峰值 **2,998.27 MiB / 4.5 GiB（65.07%）** < 85% 红线，无 OOM、Spill 0；ETL 阶段 2,998.27 MiB、质检 1,123.33 MiB、压测 2,036.74 MiB；全栈 6 容器峰值合计 4.96 GiB / 10.0 GiB（49.62%）。
 - 隔离核验：主数仓 2,165 个文件 SHA256 树指纹不变（`37f21688...`）；PG 计数不变（`gov_etl_runs=1313` / `gov_quality_results=1322` / `gov_rca_reports=5`）；T5/T11/T12 证据 SHA256 不变；6 容器 healthy、ID 不变、mem_limit 合计 10.0 GiB、端口全部 `127.0.0.1`。
 - 复现（宿主机、仓库根目录）：`.\.venv\Scripts\python.exe etl\opt_rees46\run_opt_rees46.py`（依次在 `mage-etl` 内执行 ETL → 质检 → 压测，并做前后快照校验）。
-- 单测：`tests/test_opt_rees46.py`（合成 8 行夹具，不依赖 396 MB 大文件）；四端回归结果见 `logs/opt_rees46_regression_tests.json`。
+- 单测：`tests/test_opt_rees46.py`（合成 8 行夹具，不依赖 396 MB 大文件）；宿主机 **8 passed / 2 skipped**，`mage-etl` 容器内含 2 个 Spark 用例共 **10 passed**；四端零退化回归见 `logs/opt_rees46_regression_tests.json`（213 / 197 / 230 / 31，全绿）。
